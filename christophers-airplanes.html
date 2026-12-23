@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Christopher's Airplanes</title>
-<meta name="claude:search" content="A small browser flight toy: land a wireframe aircraft on a lit runway at dusk. Fly a locked 3° glide path, or switch to free play: work the elevator and thrust yourself, and take off from the runway. Pick a Cessna 172, a Piper J-3 Cub, a Lancair Columbia 400, a twin-engine Piper PA-31 Navajo, a four-engine C-130 Hercules, a McDonnell Douglas F/A-18 Hornet, F-15 Eagle, F-22 Raptor, Northrop YF-23, Eurofighter Typhoon or AV-8B Harrier II jet, the forward-swept Grumman X-29, the F-117 Nighthawk stealth jet, the B-52 Stratofortress bomber, the Grob 103 glider, the MQ-9 Reaper drone, Virgin Galactic's twin-fuselage VMS Eve carrying SpaceShipTwo Unity, the B-2 Spirit flying wing, the tandem-wing Rutan Proteus, Concorde with its droop nose, the disc-winged Vought V-173 Flying Pancake, the barrel-shaped Caproni Stipa of 1932, the Messerschmitt Bf 109 fighter, the Airbus Beluga outsize freighter, the SNECMA Coléoptère tail-sitter (a vertical landing), the Grumman F-14 Tomcat with wings that sweep with airspeed, the F-16 Fighting Falcon, a Boeing 747 airliner, the F-104 Starfighter, the A-10 Warthog, the 1903 Wright Flyer with its wing warping, a Lockheed U-2, an SR-71 Blackbird or the Space Shuttle gliding down its 19° slope; each approaches at its own speed and handles differently. Speed and glide path are fixed; set a held bank angle and rudder deflection from the keyboard, mouse or buttons to line up and land, with any wind set on a round dial. Resembles a retro vector-graphics flight simulator.">
+<meta name="claude:search" content="A small browser flight toy: land a wireframe aircraft on a lit runway at dusk. Fly a locked 3° glide path, or switch to free play: work the elevator and thrust yourself, and take off from the runway. Pick a Cessna 172, a Piper J-3 Cub, a Lancair Columbia 400, a twin-engine Piper PA-31 Navajo, the push-pull Cessna 337 Skymaster, a four-engine C-130 Hercules, the triple-tailed Lockheed Constellation airliner, a McDonnell Douglas F/A-18 Hornet, F-15 Eagle, F-22 Raptor, Northrop YF-23, Eurofighter Typhoon or AV-8B Harrier II jet, the forward-swept Grumman X-29, the F-117 Nighthawk stealth jet, the B-52 Stratofortress bomber, the Grob 103 glider, the MQ-9 Reaper drone, Virgin Galactic's twin-fuselage VMS Eve carrying SpaceShipTwo Unity, the B-2 Spirit flying wing, the tandem-wing Rutan Proteus, Concorde with its droop nose, the disc-winged Vought V-173 Flying Pancake, the barrel-shaped Caproni Stipa of 1932, the Messerschmitt Bf 109 fighter, the Airbus Beluga outsize freighter, the SNECMA Coléoptère tail-sitter (a vertical landing), the Grumman F-14 Tomcat with wings that sweep with airspeed, the F-16 Fighting Falcon, a Boeing 747 airliner, the F-104 Starfighter, the A-10 Warthog, the 1903 Wright Flyer with its wing warping, a Lockheed U-2, an SR-71 Blackbird or the Space Shuttle gliding down its 19° slope; each approaches at its own speed and handles differently. Speed and glide path are fixed; set a held bank angle and rudder deflection from the keyboard, mouse or buttons to line up and land, with any wind set on a round dial. Resembles a retro vector-graphics flight simulator.">
 <style>
 /* VOICE: calm night-flight, instrument-like, quiet
    IDEA: a vector-display flight trainer, like an early cockpit CRT
@@ -369,17 +369,17 @@ const hollow = (ring, depth, k = .92, color = 0x0b1018) => { const r = ring.map(
 // exhaust glow: the hot face deep in a jet pipe (a ring), lit white-orange at its centre, and a flame from the exit ring along dir that
 // grows with thrust, the afterburner's long plume coming in from about 70% (ab: false for engines without one: just the hot turbine and
 // a short haze; len: 0 for no haze either). Additive light, so it shows in both drawing styles
-const glow = (face, exit, {dir = [0,0,1], len = 4, lift = .02, diamonds = 0, ab:burner = true} = {}) => {
+const glow = (face, exit, {dir = [0,0,1], len = 4, lift = .02, diamonds = 0, ab:burner = true, parent = plane} = {}) => {
   const D = new V3(...dir).normalize(), m = mid(exit), g = new THREE.Group(), qi = new Q().setFromUnitVectors(new V3(0,0,1), D), qo = qi.clone().invert();
   const mk = (tris, cols) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(), 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cols.flat(), 3));
     const me = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide, fog:false})); me.renderOrder = 3; me.visible = false; return me; };
   const fc = mid(face), F = face.map(p => p.map((v, i) => v + D.getComponent(i)*lift)), c = fc.map((v, i) => v + D.getComponent(i)*lift), hot = [1,.86,.6], rim = [.9,.32,.06], dt = [], dc = [];
   for (let i=0;i<F.length;i++) { dt.push(c, F[i], F[(i+1)%F.length]); dc.push(hot, rim, rim); }
-  const disc = mk(dt, dc); plane.add(disc);
+  const disc = mk(dt, dc); parent.add(disc);
   // flames: built in a frame whose z runs along dir from the exit's centre, so they can be stretched along it
   const loc = p => new V3(p[0]-m[0], p[1]-m[1], p[2]-m[2]).applyQuaternion(qo), cone = (k, L, col) => { const b = exit.map(p => loc(p).multiplyScalar(k)), t = [], cs = [], tip = [0,0,L];
     for (let i=0;i<b.length;i++) { const p = b[i].toArray(), q = b[(i+1)%b.length].toArray(); t.push(p, q, tip); cs.push(col, col, [0,0,0]); } return mk(t, cs); };
-  const core = cone(.7, len*.35, [1,.8,.45]), flame = cone(.85, len, [.95,.42,.12]); g.add(core, flame); g.position.set(...m); g.quaternion.copy(qi); plane.add(g);
+  const core = cone(.7, len*.35, [1,.8,.45]), flame = cone(.85, len, [.95,.42,.12]); g.add(core, flame); g.position.set(...m); g.quaternion.copy(qi); parent.add(g);
   // shock diamonds in the afterburner flame: bright discs across it, shrinking downstream
   const rr = Math.max(...exit.map(p => Math.hypot(...loc(p).toArray().slice(0, 2)))), dia = [];
   for (let i=0;i<diamonds;i++) { const z = len*(.1 + .13*i), k = rr*(.5 - .06*i), t = [], cs = []; for (let j=0;j<16;j++) { const a = j/16*2*Math.PI, b = (j+1)/16*2*Math.PI; t.push([0,0,z], [k*Math.cos(a), k*Math.sin(a), z], [k*Math.cos(b), k*Math.sin(b), z]); cs.push([1,.95,.8], [.5,.25,.05], [.5,.25,.05]); }
@@ -929,11 +929,11 @@ return done({ail, elev:turn('x', ...st), rud:turn('y', ...rd), props:[], discs:[
 }
 // ---------- the AV-8B Harrier II (metres; nose toward -Z, main wheels touch y = -1.75) ----------
 // 14.1 m long, 9.25 m span, 3.55 m tall; shoulder wing with strong anhedral, big side intakes, four vectoring nozzles
-// (drawn turned down for a slow landing), tandem main gear with outrigger wheels under the wings
+// (they turn with the airspeed, see vector), tandem main gear with outrigger wheels under the wings
 function buildAV8B() {
 WIRES = []; LEGS = [];
-const HW = 0xc9d2c9, {plane, DARK, part, loft, along, finish, patch, fill, lamp, heading, hull, box, wing, fixed, slab, moving, turn, fuse, shrink, glow, pod, pipe, canopy, gear, flap, done} = airframe(1.3, HW);
-const B = part(), PI = Math.PI, ail = {}, st = [];
+const HW = 0xc9d2c9, {plane, DARK, part, loft, along, finish, patch, fill, lamp, heading, hull, box, wing, fixed, slab, hang, moving, turn, fuse, shrink, glow, pod, pipe, canopy, gear, flap, done} = airframe(1.3, HW);
+const B = part(), PI = Math.PI, ail = {}, st = [], noz = [];
 const F = hull([[-7.0,.02,-.03,-.05,-.07],[-6.8,.12,.07,-.05,-.17],[-6.2,.30,.26,-.05,-.38],[-5.4,.44,.44,-.03,-.53,.95,.92],[-4.5,.54,.58,0,-.62,.9,.85],[-3.5,.62,.70,.02,-.68,.88,.8],[-2.4,.72,.90,.05,-.74,.85,.75],[-1,.82,.98,.06,-.82,.85,.7],[.4,.86,.92,.05,-.84,.85,.7],[1.6,.82,.82,.05,-.78,.85,.7],[2.8,.66,.72,.08,-.60,.9,.8],[4.2,.45,.62,.12,-.32,.95,.9],[5.6,.26,.50,.18,-.06],[6.6,.10,.36,.22,.08],[7.05,.03,.28,.22,.16]], 40);
 fuse(B, F, [-7,-6.95,-6.8,-6.5,-6.2,-5.8,-5.4,-4.95,-4.5,-4,-3.5,-2.95,-2.4,-1.7,-1,-.3,.4,1,1.6,2.2,2.8,3.5,4.2,4.9,5.6,6.1,6.6,6.85,7.05], {s:[-6.35], d:[-5.3,-4.1,2.5,3.6,4.8,5.9], ls:[[PI/2,-7,-5.0,4],[PI/2,-1.4,4.0,8],[-PI/2,-7,7.05,18]], ld:[[.2,-6.35,-3.4,5],[-.75,-6.35,-3.4,5],[.15,2.4,6.9,8],[-.8,2.4,6.4,7]]});
 poly(B.S, [[0,-.05,-7],[0,-.05,-7.42]]); poly(B.S, [[.04,.2,-6.5],[.04,.36,-6.42],[-.04,.36,-6.42],[-.04,.2,-6.5]]);                                 // probe, wind vane ahead of the windscreen
@@ -943,9 +943,11 @@ for (const sd of [-1, 1]) {
   const I = hull([[-3.15,.46,.58,.02,-.56],[-3.08,.53,.65,.02,-.63],[-2.8,.59,.70,.02,-.68],[-2.1,.60,.71,.02,-.70],[-1.1,.54,.66,.0,-.68],[.2,.42,.55,-.02,-.62],[1.6,.26,.36,-.05,-.48],[2.7,.06,.1,-.05,-.2]], 28, sd*.76);
   fuse(B, I, [-3.15,-3.12,-3.08,-2.95,-2.8,-2.45,-2.1,-1.6,-1.1,-.4,.2,.9,1.6,2.2,2.7], {s:[-3.15,-2.75], d:[-2.1,-.35,.9]}); patch(fill(shrink(I.ring(-3.15), .94)), DARK); poly(B.S, I.run(-2.75,2.7,10,sd > 0 ? 0 : PI));
   for (const a of [-1.0,-.6,-.2,.2,.6,1.0]) { const q = sd > 0 ? a : PI-a; poly(B.D, I.run(-2.72,-2.14,3,q)); }
-  // nozzles: cold pair ahead (fan air), hot pair behind (turbine exhaust, which glows), each an elbow turned down and slightly back
-  for (const [z, r, y] of [[-.95,.30,-.30],[1.35,.27,-.32]]) { const g = pipe(B, [[sd*.72,y,z],[sd*1.02,y,z],[sd*1.14,y-.05,z+.03],[sd*1.2,y-.2,z+.11],[sd*1.2,y-.42,z+.24],[sd*1.2,y-.60,z+.34]], [r,r,r*1.02,r*.98,r*.88,r*.8], {n:14, ks:[0, .25, .5, .75], kd:[.125,.375,.625,.875], s:[1, 3, 5], caps:1, up:[0,.5,.87]}); patch(fill(g[5]), DARK);
-    if (z > 0) glow(shrink(g[5], .94), g[5], {dir:[0,-.87,.49], len:2.4, ab:false}); }
+  // nozzles: a pair ahead and a pair behind, each an elbow that turns about its root, drawn here pointing 60.6° down. In the real one the front pair
+  // blows only cool fan air; here all four glow
+  for (const [z, r, y, X] of [[-.95,.30,-.30,1.44],[1.35,.27,-.32,1.24]]) { const P = part(), O = [sd*.72,y,z], rel = g => g.map(p => p.map((v, i) => v - O[i]));
+    const g = pipe(P, [O,[sd*(X-.2),y,z],[sd*(X-.07),y-.05,z+.03],[sd*X,y-.2,z+.11],[sd*X,y-.42,z+.24],[sd*X,y-.60,z+.34]], [r,r,r*1.02,r*.98,r*.88,r*.8], {n:14, ks:[0, .25, .5, .75], kd:[.125,.375,.625,.875], s:[1, 3, 5], caps:1, up:[0,.5,.87]}), f = hang(P, O, [sd*X,y,z], 'x'), e = rel(g[5]);
+    noz.push(f); patch(fill(e), DARK, f.group); glow(shrink(e, .94), e, {dir:[0,-.87,.49], len:2.4, ab:false, parent:f.group}); }
   F.pane(B.D, box(1.75,2.5,-.45,.35,.08), sd, 2); F.pane(B.D, box(-5.9,-5.45,-.25,.1,.05), sd, 2);
   const w = wing(sd, {le:x => -1.62 + .84*(x-.75), te:x => 2.22 + .165*(x-.75), y:x => .78 - .208*(x-.75), t:x => .10 - .008*x, inc:x => 1.5 - .5*x, rib:4.48, tip:4.625});
   fixed(B, w, [[0,.82,1,1],[.82,2.42,.72],[2.42,2.86,1,1],[2.86,4.42,.76],[4.42,4.625,1,3]], {rs:[.82,2.42,2.86,4.42], rd:[1.6,3.6], spars:[[.16,.9,4.4],[.46,.9,4.4]], tip:true});
@@ -966,7 +968,11 @@ lamp([0,1.02,.2], 0xff3b30, .045); lamp([0,.26,7.08], 0xffffff, .035); poly(B.S,
 gear({at:[0,-.72,1.05], end:[0,-1.41,1.0], r:.34, w:.2, dx:[-.2,.2], s:.09, to:AFT, lift:[0,.42,0], brace:[0,-.7,1.9], doors:[[.42,[[.55,-.8],[1.7,-.76],[1.65,-1.12],[.6,-1.12]]],[-.42,[[.55,-.8],[1.7,-.76],[1.65,-1.12],[.6,-1.12]]]]});
 gear({at:[0,-.62,-3.5], end:[0,-1.45,-3.4], r:.30, w:.19, s:.065, to:FWD, lift:[0,.36,0], brace:[0,-.62,-2.8], doors:[[.26,[[-4.3,-.62],[-3.2,-.68],[-3.2,-1.0],[-4.2,-.95]]]]});
 finish(B, plane); heading(0, -120, 8, .5);
-return done({ail, elev:turn('x', ...st), rud, props:[], discs:[]});
+// the nozzles follow the airspeed: straight back from 200 kt up, 60° down at 100 kt, 82° (the hover stop) by 50 kt. A takeoff run starts with them
+// straight back and they come down near liftoff; after landing they go to the braking stop, 98° and so a little forward, until 50 kt
+let ang = 60*KA; const air = kt => kt > 100 ? 30 + 30*Math.cos(Math.PI*Math.min(1, (kt - 100)/100)) : 60 + 22*lim((100 - kt)/50, 0, 1);
+const vector = (dt, kt, ground, landed) => { const want = KA*(!ground ? air(kt) : landed ? (kt > 50 ? 98 : 0) : kt > 65 ? air(kt) : 0); ang += lim(want - ang, -1.2*dt, 1.2*dt); for (const f of noz) f(ang - Math.atan2(.87, .49)); return ang; };
+return done({ail, elev:turn('x', ...st), rud, vector, props:[], discs:[]});
 }
 // ---------- the Eurofighter Typhoon (metres; nose toward -Z, wheels touch y = -1.9) ----------
 // 16.0 m long, 10.95 m span, 5.3 m tall; 53° delta wing, all-moving canards, smiling chin intake, single fin, twin nozzles
@@ -1671,6 +1677,145 @@ const [g, d] = airscrew([0,.01,-2.17], 3, [.15,.3,.5,.72,.9,.99], [.10,.13,.16,.
 finish(B, plane); heading(.01, -50, 5.2, .4);
 return done({ail, elev:turn('x', ...es), rud:turn('y', rf), props:[g], discs:[d]});
 }
+// ---------- the Cessna 337D Super Skymaster (metres; nose toward -Z, wheels touch y = -1.35) ----------
+// 9.09 m long, 11.58 m span, 2.84 m tall: one engine pulling at the nose and one pushing behind the cabin, both with 1.93 m two-blade
+// propellers, and two slim booms from the wing carrying the fins with the tailplane between them. High strutted wing, retractable gear.
+// Measured from Cessna's own dimensioned three-view (of the T337C, the same shape)
+function buildC337() {
+WIRES = []; LEGS = [];
+const CW = 0xf0ecdf, {plane, GL, DARK, foil, part, loft, along, finish, patch, fill, blob, lamp, heading, hull, box, wing, LE, fixed, moving, turn, fuse, pod, wheel, strut, fold, plate, airscrew, mouth, flap, done} = airframe(1.05, CW);
+const B = part(), G = -1.35, PI = Math.PI, ail = {}, BX = 1.53, rud = [], span8 = f => Array.from({length:8}, (_, i) => f(i*PI/4)); let elev;
+// ---- the body: cowl, cabin, and the rear cowl whose belly sweeps up to the pusher propeller
+const F = hull([[-2.95,.35,-.04,-.20,-.38,.75,.75],[-2.88,.42,.0,-.20,-.47,.7,.7],[-2.6,.49,.085,-.20,-.70,.58,.58],[-2.2,.525,.14,-.19,-.81,.5,.5],[-1.9,.545,.17,-.17,-.845,.46,.46],[-1.6,.56,.215,-.15,-.85,.46,.44],
+  [-1.3,.57,.40,-.12,-.85,.46,.44],[-.98,.575,.55,-.10,-.85,.46,.44],[-.6,.58,.67,-.08,-.85,.46,.44],[-.25,.58,.77,-.05,-.85,.46,.44],[.3,.58,.80,-.05,-.85,.46,.44],[.62,.575,.80,-.02,-.845,.46,.46],[.95,.56,.785,.03,-.78,.48,.52],
+  [1.25,.535,.755,.10,-.65,.52,.58],[1.6,.48,.70,.18,-.45,.6,.68],[1.95,.40,.62,.24,-.235,.7,.8],[2.2,.32,.53,.27,-.07,.8,.9],[2.34,.26,.45,.285,.06,.9,.95]], 40);
+fuse(B, F, [-2.95,-2.92,-2.88,-2.76,-2.6,-2.4,-2.2,-1.9,-1.6,-1.45,-1.3,-1.14,-.98,-.79,-.6,-.42,-.25,0,.3,.62,.78,.95,1.1,1.25,1.42,1.6,1.78,1.95,2.08,2.2,2.34],
+  {s:[-2.88, -1.88, 1.22, 2.34], d:[-2.72], ls:[[PI/2,-2.95,-1.6,7],[PI/2,-.95,2.34,16],[-PI/2,-2.95,2.34,26]], ld:[[0,-2.88,2.34,24],[-.8,-2.88,2.2,22],[.6,-2.88,-1.62,6],[.7,1.22,2.3,7]]});
+const ang = (z, y) => Math.asin(Math.min(1, Math.max(0, (y - F.fm(z))/(F.ft(z) - F.fm(z)))**(1/.46)));                                                 // the angle round the body at height y
+for (const sd of [-1, 1]) {
+  const m = a => sd > 0 ? a : PI - a;
+  patch(F.screen(B.G, [[-1.58,m(1.562)],[-1.36,m(ang(-1.36,.09))],[-1.01,m(ang(-1.01,.40))],[-.94,m(1.562)]], 7), GL);                                       // windscreen in two halves with a centre post
+  patch(F.glass(B.G, [[-1.27,.02],[-1.06,.28],[-1.03,.0]], sd, 3, 3), GL);                                                                           // the small three-cornered window ahead of the door
+  patch(F.glass(B.G, [[-.97,-.02],[-.95,.36],[-.90,.39],[-.16,.39],[-.16,-.02]], sd, 4), GL);
+  patch(F.glass(B.G, box(.0, .54, -.01, .37, .06), sd, 2), GL);
+  patch(F.glass(B.G, [[.61,-.01],[.68,.35],[.92,.35],[1.05,.02],[1.0,-.01]], sd, 3), GL);
+  F.pane(B.D, box(1.42, 1.83, -.10, .32, .03), sd, 2);                                                                                              // rear cowl: cooling panel
+  F.pane(B.D, [[1.18,-.60],[1.18,-.33],[1.62,-.24],[1.62,-.40]], sd, 3);
+  for (let i=0;i<3;i++) poly(B.D, [[-2.44+i*.09,-.54],[-2.48+i*.09,-.58],[-2.44+i*.09,-.62]].map(([z, y]) => F.side(sd, z, y)));                         // louvres
+  const b = blob(Math.min(sd*.185,sd*.325), Math.max(sd*.185,sd*.325), -.30, -.10, .05, -2.957); poly(B.S, b, true); patch(fill(b), DARK);                       // cooling inlets each side of the spinner
+  strut(B, [sd*.24,-.70,-2.42], [sd*.26,-.86,-2.20], .04, .036, 8);                                                                                     // front exhaust
+  strut(B, [sd*.30,-.16,1.95], [sd*.36,-.24,2.16], .04, .036, 8); }                                                                                      // rear exhaust
+F.pane(B.S, [[-1.14,-.74],[-1.0,.41],[-.12,.42],[-.12,-.10],[-.24,-.74]], 1, 5); F.pane(B.S, box(.63, 1.14, -.62, -.08, .04), 1, 3);                            // cabin and baggage doors, right side only
+{ const b = blob(-.16,.16,-.50,-.42,.03,-2.90); poly(B.S, b, true); }
+// scoop on the roof that feeds the rear engine
+{ const H = hull([[.74,.27,.90,.80,.72,.6,.6],[.95,.29,.915,.80,.70,.6,.6],[1.35,.29,.87,.74,.62,.65,.65],[1.8,.25,.74,.62,.5,.75,.75],[2.2,.16,.55,.46,.36,.9,.9]], 24);
+  fuse(B, H, [.74,.84,.95,1.15,1.35,1.58,1.8,2.0,2.2], {s:[.74], ls:[[PI/2,.74,2.2,8],[0,.74,1.9,7]]}); mouth(B, H.ring(.74).map(p => [p[0], Math.max(p[1], .805), p[2] - .004]), .88); }
+// ---- wing: constant chord out to the booms, tapered beyond them, 3° of dihedral and drooped tips
+const w0 = {le:x => -.48 + .0355*Math.max(0, x-1.66), te:x => 1.36 - .124*Math.max(0, x-1.66), y:x => .665 + .054*(x-.5), t:x => x < 1.66 ? .12 : .12 - .0068*(x-1.66), inc:x => 3 - .5*Math.max(0, x-1.66), rib:5.55, tip:5.79}, FH = .80, AH = .715;
+for (const s of [-1, 1]) {
+  const w = wing(s, w0), at = w.at, X = s*BX;
+  fixed(B, w, [[.36,.60,1,1],[.60,1.38,FH,2],[1.38,1.69,1,1],[1.69,4.08,FH,5],[4.08,5.55,AH,3],[5.55,5.79,1,4]], {rs:[4.08, 5.55], rd:[1.69, 2.3, 2.9, 3.5, 4.6, 5.1], spars:[[.27,.6,5.55,7]], tip:true});
+  flap(w, [.62,1.0,1.36], FH, {cross:[.8,1.0,1.2], slide:.05}); flap(w, [1.71,2.9,4.06], FH, {cross:[2.1,2.5,2.9,3.3,3.7], slide:.05});                               // slotted flaps, inside and outside the boom
+  ail[s] = turn('x', moving(w, [4.10,4.8,5.53], AH, {cross:[4.4,4.7,5.0,5.3], extra:s > 0 ? null : P => poly(P.A, [at(4.12,1,1), at(4.12,.9,1), at(4.5,.9,1), at(4.5,1,1)])}));   // trim tab on the left
+  poly(B.D, span8(a => at(3.62 + .06*Math.cos(a), .36 + .035*Math.sin(a), 1.02)), true);                                                                    // fuel cap
+  { const l = [[3.2,.045,1],[3.46,.045,1],[3.46,0,0],[3.46,.045,-1],[3.2,.045,-1],[3.2,0,0]].map(p => at(...p)); poly(B.G, l, true); }                            // landing lights
+  lamp(at(5.72,.25,0), s < 0 ? 0xff3b30 : 0x35e06a, .04);
+  // strut from the cabin sill to the wing just inside the boom
+  { const st = [[s*.55,-.60,.0], [s*1.42, at(1.42,.30,-1)[1] + .01, .06]].map(([x, y, z]) => foil(0, 1, .30, false).map(([u, v]) => [x - s*v*.16*.8, y + v*.16*.55, z + (u-.35)*.16])); loft(B, st); along(B.S, st, [0, LE]); poly(B.D, st[0], true); poly(B.D, st[1], true); }
+  // ---- boom: a fairing rising out of the top of the wing, then a slim tail boom to the fin
+  const T = hull([[-.14,.02,.82,.80,.77,1,1],[.05,.065,.895,.79,.70,.95,.9],[.4,.11,.93,.75,.60,.9,.85],[.9,.13,.88,.69,.47,.85,.85],[1.36,.125,.77,.61,.40,.85,.85],[1.8,.10,.70,.55,.38,.9,.9],[2.8,.08,.665,.54,.41,.9,.9],[3.9,.058,.625,.53,.445,.95,.95],[4.5,.04,.60,.53,.47,1,1],[4.86,.02,.56,.53,.50,1,1]], 20, X);
+  fuse(B, T, [-.14,-.05,.05,.2,.4,.65,.9,1.13,1.36,1.58,1.8,2.3,2.8,3.35,3.9,4.5,4.86], {s:[1.8], d:[2.55,3.3], ls:[[PI/2,-.14,4.3,14],[-PI/2,1.36,4.1,8],[0,-.05,4.5,14]]});
+  // ---- fin and rudder on the end of the boom, and the ventral fin below it that carries the tail skid
+  const f = wing(1, {up:true, le:y => 4.11 + .944*(y-.62), te:y => 5.14 + .40*(y-.23), t:() => .085, camber:false, rib:1.53, tip:1.61, map:([x, y, z]) => [x + X, y, z]}), hf = y => (4.76 + .509*(y-.28) - (4.11 + .944*(y-.62)))/(5.14 + .40*(y-.23) - (4.11 + .944*(y-.62)));
+  fixed(B, f, [[.42,1.40,hf,5],[1.40,1.53,.30,1]], {rs:[1.40, 1.53], rd:[.75,1.08], spars:[[.28,.5,1.38,4]]});
+  rud.push(moving(f, [.29,.7,1.05,1.39], hf, {key:'y', cross:[.45,.62,.79,.96,1.13,1.28], horn:{xs:[1.41,1.53,1.58,1.605], u:.33}}));
+  plate(B, [[3.92,.50],[4.4,.20],[4.80,-.04],[5.05,-.05],[5.27,.10],[5.13,.215],[4.75,.265],[4.72,.50]], X, .03);
+  poly(B.D, [[4.36,.23],[4.74,.22]].map(([z, y]) => [X + s*.032, y, z]));
+  // main leg: sprung steel out of the belly; it swings down and back to lie in the belly
+  fold(P => { strut(P, [s*.44,-.76,.40], [s*1.0,-.90,.40], .062, .05, 8); strut(P, [s*1.0,-.90,.40], [s*1.17,G+.23,.40], .05, .04, 8); wheel(P, s*1.245, G+.23, .40, .23, .16, 18); }, [s*.44,-.76,.40], [s*1.245,G+.23,.40], [-s*.22,.12,1], [0,.28,-.1]);
+  poly(B.D, [[.18,.30],[.52,.30],[.52,.62],[.18,.62]].map(([x, z]) => [s*x, F.at(z, -PI/2)[1] - .004, z]), true);
+}
+poly(B.S, [-1, 1].map(s => wing(s, w0).at(.36,0,0)));                                                                                                        // leading edge across the roof
+// ---- tailplane between the fins, its elevator in one piece with a trim tab
+{ const h = wing(1, {le:() => 4.20, te:() => 5.32, y:() => .53, t:() => .095, camber:false}), EH = .625;
+  fixed(B, h, [[-1.50,1.50,EH,4]], {rd:[-.9,-.3,.3,.9], spars:[[.27,-1.5,1.5,2]]});
+  elev = moving(h, [-1.37,0,1.37], EH, {cross:[-1.1,-.8,-.5,-.2,.2,.5,.8,1.1], extra:P => poly(P.A, [h.at(1.34,1,1), h.at(1.34,.82,1), h.at(.42,.82,1), h.at(.42,1,1)])}); }
+// nose leg, folding back under the floor
+fold(P => { const z = -2.06, y = G + .20; strut(P, [0,-.74,z+.04], [0,y+.25,z], .045, .038); for (const x of [-.085,.085]) strut(P, [x,y+.26,z], [x,y,z], .016); wheel(P, 0, y, z, .20, .13); poly(P.S, [[0,-.86,z+.04],[0,-.94,z+.13],[0,y+.26,z+.03]]); strut(P, [0,-.78,z+.34], [0,-.92,z+.03], .018);
+  plate(P, [[z+.12,-.80],[z+.24,-.80],[z+.28,-1.06],[z+.18,-1.06]], 0, .07, P.D); }, [0,-.74,-2.02], [0,G+.20,-2.06], [0,.05,1], [0,.12,0]);
+// aerials and lights
+poly(B.D, [[0,.80,.1],[0,1.12,.38]]); poly(B.D, [[.25,.78,.55],[.27,1.02,.72]]); poly(B.S, [[-3.0,.72,.02],[-3.0,.58,-.02],[-3.0,.58,-.24]]);
+lamp([BX,1.65,5.18], 0xff3b30, .045); lamp([-BX,.10,5.29], 0xffffff, .03);
+// ---- propellers: the rear one is the same unit facing aft, so seen from behind it turns the other way
+const blades = [[.13,.24,.4,.6,.78,.9,.965], [.085,.12,.155,.16,.14,.105,.04], 1.7], [g1, d1] = airscrew([0,-.21,-3.0], 2, ...blades, [[.045,.165],[-.03,.165],[-.12,.148],[-.23,.105],[-.33,.055],[-.40,.018],[-.42,.004]]);
+const [g2, d2] = airscrew([0,.285,2.39], 2, ...blades, [[.045,.165],[-.03,.165],[-.12,.148],[-.22,.105],[-.31,.055],[-.38,.018],[-.40,.004]]); g1.rotation.z = .5; g2.rotation.set(0, PI, 1.1);
+finish(B, plane); heading(0, -70, 6, .4);
+return done({ail, elev:turn('x', elev), rud:turn('y', ...rud), props:[g1, g2], discs:[d1, d2]});
+}
+// ---------- the Lockheed L-749 Constellation (metres; nose toward -Z, drawn level; main wheels touch y = -3.72) ----------
+// 29.7 m long, 37.5 m span: a round body that bends like a fish, the nose drooping to shorten the nose leg and the tail swept up clear of
+// the propellers' wash; the low elliptical-tipped wing with 7.5° of dihedral, four Duplex-Cyclone radials with 4.6 m three-blade
+// propellers, and three fins, low enough for the hangars of the day. It stands 3.6° nose up on its long nose leg (sit).
+// Placed from the station numbers on Lockheed's own dimensioned drawing (of the 649, the same shape)
+function buildConnie() {
+WIRES = []; LEGS = [];
+const CW = 0xe9edf2, {plane, GL, DARK, SEAM, curve, span, part, loft, finish, patch, fill, blob, lamp, heading, hull, box, round, wing, fixed, moving, turn, fuse, mouth, pod, wheel, strut, fold, plate, airscrew, flap, done} = airframe(3.0, CW);
+const B = part(), G = -3.72, PI = Math.PI, ail = {}, props = [], discs = [], es = [], rs = [];
+// ---- the body, round all the way along
+const F = hull([[-11.2,.06,-.90,-.97,-1.05],[-11.0,.52,-.55,-.97,-1.36],[-10.6,.93,-.27,-.93,-1.56],[-9.9,1.22,.18,-.82,-1.71],[-9.1,1.36,.54,-.66,-1.82],[-7.9,1.48,1.0,-.45,-1.92],[-6.4,1.61,1.36,-.28,-1.94],[-4.0,1.74,1.64,-.13,-1.91],
+  [-1.5,1.78,1.79,-.01,-1.81],[1.4,1.78,1.84,.10,-1.64],[3.5,1.76,1.81,.16,-1.49],[6.2,1.65,1.77,.26,-1.26],[8.5,1.50,1.73,.37,-.98],[10.5,1.32,1.71,.53,-.66],[12.9,1.05,1.69,.71,-.28],[14.5,.82,1.68,.88,.08],[16.0,.56,1.65,1.07,.48],[17.0,.32,1.55,1.22,.88],[17.73,.04,1.38,1.30,1.22]], 40);
+fuse(B, F, [-11.2,-11.13,-11,-10.82,-10.6,-10.25,-9.9,-9.5,-9.1,-8.5,-7.9,-7.1,-6.4,-5.2,-4,-2.7,-1.5,0,1.4,2.4,3.5,4.8,6.2,7.3,8.5,9.5,10.5,11.7,12.9,13.7,14.5,15.2,16,16.5,17,17.4,17.73],
+  {s:[14.0], d:[-10.6,-8.4,-6.1,-3.6,4.4,6.4,9.4,11.8], ls:[[PI/2,-10.95,14.2,30],[-PI/2,-10.95,17.73,34],[0,-10.95,17.73,34]], ld:[[.75,-8.4,14,26],[-.75,-10.6,14,28]]});
+const P_ = (z, y) => [z, Math.asin(Math.min(1, Math.max(-1, (y - F.fm(z))/(F.ft(z) - F.fm(z)))))];                                                               // a point on the body at height y, for screen()
+for (const sd of [-1, 1]) {
+  const m = c => c.map(([z, a]) => [z, sd > 0 ? a : PI - a]), lo = [-9.9,-9.82,-9.56,-9.18,-8.72], up = [-9.37,-9.32,-9.14,-8.88,-8.56];
+  for (let i=0;i<4;i++) patch(F.screen(B.G, m([P_(lo[i],.15), P_(lo[i+1],.15), P_(up[i+1],.42), P_(up[i],.42)]), 4), GL);                                          // the curved band of flight deck windows
+  patch(F.screen(B.G, m([[-9.10,1.36],[-8.98,.98],[-8.66,1.04],[-8.72,1.40]]), 3), GL);                                                                        // eyebrow window
+  for (const z of [-6.7,-5.73,-4.6,-3.5,-2.4,-1.0,.3,1.7,3.07,4.14,5.17,9.5,11.3]) { const y = .39 + .045*z; patch(F.glass(B.G, span(0, 2*PI, 12).slice(0, 12).map(a => [z + .21*Math.cos(a), y + .21*Math.sin(a)]), sd, 1, 2), GL); } }
+F.pane(B.D, box(6.55, 8.95, -.42, 1.40, .08), -1, 3); F.pane(B.S, box(7.55, 8.3, -.27, 1.24, .12), -1, 3); F.pane(B.S, box(-8.05, -7.4, -.98, .14, .12), 1, 3);                 // cabin door in its cargo door, left; crew door, right
+{ const H = hull([[-5.25,.03,1.56,1.50,1.42],[-5.12,.2,1.72,1.48,1.3],[-4.9,.27,1.84,1.48,1.3],[-4.68,.2,1.76,1.48,1.3],[-4.52,.03,1.60,1.5,1.42]], 16), zs = [-5.25,-5.12,-4.9,-4.68,-4.52], t = [];
+  for (let i=0;i<4;i++) for (let k=0;k<8;k++) { const [p, q, r, s] = [[i,k],[i,k+1],[i+1,k+1],[i+1,k]].map(([u, v]) => H.at(zs[u], v*PI/8)); t.push(p, q, r, p, r, s); } patch(t, GL); poly(B.G, H.arc(-4.9, 0, PI, 8)); poly(B.G, zs.map(z => H.at(z, PI/2))); }     // navigator's astrodome
+strut(B, [0,1.36,-6.5], [0,1.92,-6.25], .05, .03, 6); poly(B.D, [[0,1.90,-6.25],[0,4.05,16.0]]);                                                                    // aerial mast and its wire to the centre fin
+// ---- wing: chord 5.59 m at the body, leading edge swept 7.5°, trailing edge forward 3.2°, tips rounded off
+const tl = curve([16.8,17.6,18.25,18.6,18.74], [-.144,.09,.44,.78,1.02]), tt = curve([14.9,15.9,16.85,17.6,18.25,18.6,18.74], [2.787,2.66,2.42,2.14,1.74,1.34,1.12]);
+const w0 = {le:x => x > 16.8 ? tl(x) : -2.08 + .1311*Math.max(0, x-2.03), te:x => x > 14.9 ? tt(x) : 3.51 - .0562*Math.max(0, x-2.03), y:x => -1.06 + .1317*Math.max(0, x-2.03), t:x => .18 - .0036*x, inc:x => 2.5 - .12*x}, AH = .675;
+for (const s of [-1, 1]) {
+  const w = wing(s, w0), at = w.at;
+  fixed(B, w, [[.8,2.25,1,1],[2.25,6.9,.76,3],[6.9,11.6,.72,3],[11.6,16.6,AH,4],[16.6,18.74,1,10]], {rs:[2.03,11.6,16.6], rd:[3.2,5.6,6.9,8.0,10.3,13.2,14.9], spars:[[.15,2.1,16.6,6],[.55,2.1,16.6,6]], tip:true});
+  flap(w, [2.3,4.6,6.88], .76, {cross:[3.2,4.6,5.7], slide:.12}); flap(w, [6.94,9.3,11.56], .72, {cross:[8.1,9.3,10.4], slide:.12});                                  // Lockheed-Fowler flaps
+  ail[s] = turn('x', moving(w, [11.64,14.1,16.55], AH, {cross:[12.4,13.2,14.0,14.8,15.7], extra:P => poly(P.A, [at(12.6,1,1), at(12.6,.9,1), at(14.1,.9,1), at(14.1,1,1)])}));
+  lamp(at(18.55,.35,0), s < 0 ? 0xff3b30 : 0x35e06a, .11);
+  poly(B.G, [[6.3,.05],[6.8,.05],[6.8,.13],[6.3,.13]].map(([x, u]) => at(x, u, -1.01)), true);                                                                       // landing light, folded flush under the wing
+  for (const [x, y, zp, k] of [[4.267,-1.08,-4.574,0],[9.093,-.51,-4.105,1]]) { const X = s*x, e = (r, hw, t, b, mid = 0, u = 1, d = 1) => [zp + r, hw, y + t, y + mid, y + b, u, d];
+    // ---- engine: open cowl, chin scoop for the oil cooler, cowl flaps, then the nacelle fairing out over and under the wing
+    const N = hull([e(.20,.50,.50,-.70), e(.27,.61,.61,-.82), e(.55,.73,.73,-.97), e(1.05,.79,.80,-1.07), e(1.85,.80,.82,-1.09), e(2.7,.74,.80,-1.06), e(3.7,.60,.70,-.98), e(4.8,.42,.42,-.78,-.1), e(5.7,.22,.10 + .1*k,-.48,-.15), e(6.3,.04,-.06 + .1*k,-.24,-.12)], 28, X);
+    fuse(B, N, [.20,.27,.4,.55,.8,1.05,1.45,1.85,2.3,2.7,3.2,3.7,4.25,4.8,5.3,5.7,6.05,6.3].map(r => zp + r), {s:[zp+.27, zp+1.62, zp+1.92], d:[zp+2.7], ls:[[PI/2,zp+.27,zp+3.5,9],[-PI/2,zp+.27,zp+6.3,14]], ld:[[0,zp+.27,zp+4.6,10]]});
+    for (let i=0;i<12;i++) { const a = i/12*2*PI + .26; poly(B.D, [N.at(zp+1.62, a), N.at(zp+1.92, a)]); }                                                               // cowl flaps
+    { const r = round(X, y, [[zp+.185,.47]], 20)[0]; poly(B.S, r, true); patch(fill(r), DARK); const F2 = []; for (let i=0;i<9;i++) { const a = i/9*2*PI; poly(B.D, [[X+.30*Math.cos(a), y+.30*Math.sin(a), zp+.17],[X+.45*Math.cos(a), y+.45*Math.sin(a), zp+.17]]); } }     // the front row of nine cylinders
+    { const b = blob(X-.27, X+.27, y-.685, y-.515, .07, zp+.185); poly(B.S, b, true); patch(fill(b), DARK); }
+    for (const q of [-1, 1]) strut(B, [X+q*.70,y-.45,zp+2.0], [X+q*.80,y-.56,zp+2.45], .10, .10, 8);                                                                 // exhausts
+    const [g, d] = airscrew([X, y, zp], 3, [.30,.5,.85,1.3,1.75,2.1,2.26,2.30], [.24,.30,.38,.42,.40,.34,.24,.10], 5.0, [[.17,.34],[.02,.335],[-.18,.29],[-.38,.19],[-.52,.08],[-.58,.01]]); g.rotation.z = s*.35 + x*.3; props.push(g); discs.push(d); }
+  // main leg under the inner engine: two wheels, folding forward into the nacelle; the doors hang open either side
+  { const X = s*4.267, y = G + .62, z = .73; fold(P => { strut(P, [X,-1.5,.55], [X,y+.35,.70], .15, .13); strut(P, [X,y+.4,.70], [X,y,z], .085); strut(P, [X-.36,y,z], [X+.36,y,z], .07); for (const q of [-.375,.375]) wheel(P, X+q, y, z, .62, .37, 20); strut(P, [X,-1.75,-.55], [X,y+.75,.66], .06);
+      poly(P.S, [[X,y+.75,z+.12],[X,y+.42,z+.42],[X,y+.08,z+.12]]); for (const q of [-.66,.66]) plate(P, [[-1.5,-1.82],[.95,-1.68],[.95,-2.22],[-1.5,-2.32]], X+q, .02, P.D); }, [X,-1.5,.55], [X,y,z], [0,.05,-1], [0,.25,-.1]); }
+  // ---- tailplane: rounded tips, a fin through it at 85% of the half span; the elevator stops short of the fin
+  const h = wing(s, {le:x => 14.02 + .1376*(x-1), te:x => 17.57 - .0624*(x-1), y:() => 1.62, t:() => .10, camber:false, rib:6.5, tip:7.62}), EH = .712;
+  fixed(B, h, [[.3,6.02,EH,4],[6.02,6.5,1,1],[6.5,7.62,1,6]], {rs:[6.02], rd:[1.7,2.7,3.7,4.8], spars:[[.2,.8,6.4,4]], tip:true});
+  es.push(moving(h, [.62,3.3,5.98], EH, {cross:[1.3,2.0,3.6,4.4,5.2], extra:P => poly(P.A, [h.at(2.2,1,1), h.at(2.2,.93,1), h.at(4.3,.93,1), h.at(4.3,1,1)])})); }
+// nose leg: long and raked, two wheels, folding back
+fold(P => { const y = -4.35 + .48, z = -9.31; strut(P, [0,-1.55,-8.86], [0,y+.3,z+.05], .11, .09); strut(P, [0,y+.32,z+.05], [0,y,z], .06); strut(P, [-.36,y,z], [.36,y,z], .05); for (const q of [-.36,.36]) wheel(P, q, y, z, .48, .30, 18); strut(P, [0,-1.8,-7.75], [0,-2.45,-9.0], .05);
+  poly(P.S, [[0,-2.6,-9.13],[0,-3.0,-9.45],[0,y+.1,-9.42]]); for (const q of [-.42,.42]) plate(P, [[-9.35,-1.72],[-8.0,-1.82],[-8.0,-2.32],[-9.35,-2.22]], q, .015, P.D); }, [0,-1.55,-8.86], [0,-3.87,-9.31], [0,.06,1], [0,.3,0]);
+// ---- the three fins: egg-shaped, all with rudders. The outer two reach below the tailplane, the middle one runs down into the tail cone
+const HG = 16.42, fin = (X, ys, lz, tz, lo, top, seg) => { const L = curve(ys, lz), T = curve(ys, tz), f = wing(1, {up:true, le:L, te:T, t:() => .10, camber:false, map:([x, y, z]) => [x + X, y, z]}), hf = y => (HG - L(y))/(T(y) - L(y)), n = ys.length;
+  fixed(B, f, seg.map(([a, b, r, k]) => [a, b, r ? hf : 1, k]), {rs:[lo, top], rd:[2.3, 3.0], spars:[[.3,Math.max(1.7,lo),3.4,4]], tip:true}); poly(B.S, f.sec(ys[0]), true);
+  rs.push(moving(f, [...span(lo + .01, top - .01, 8)], hf, {key:'y', cross:[lo+.3, lo+.7, 2.1, 2.5, 2.9, 3.3].filter(y => y < top - .1)})); };
+for (const X of [-6.45, 6.45]) fin(X, [.56,.66,.95,1.6,2.2,2.8,3.4,3.75,3.95,4.03], [16.1,15.75,15.3,14.76,14.82,15.07,15.45,15.78,16.02,16.2], [16.65,17.0,17.4,17.70,17.72,17.47,17.13,16.86,16.62,16.4], .76, 3.72, [[.56,.76,0,3],[.76,3.72,1,10],[3.72,4.03,0,4]]);
+fin(0, [1.3,1.6,2.2,2.8,3.4,3.85,4.06,4.14], [14.3,14.5,14.80,15.07,15.45,15.80,16.04,16.22], [17.6,17.70,17.72,17.47,17.13,16.86,16.62,16.42], 1.78, 3.80, [[1.3,1.78,0,2],[1.78,3.80,1,8],[3.80,4.14,0,4]]);
+{ const d = [[12.6,0],[13.3,.07],[13.9,.22],[14.4,.50],[14.8,.95]].map(([z, u]) => { const y = F.ft(z) - .06, t = y + .06 + u; return [[.10,y,z],[.07,(y+t)/2,z],[.012,t,z],[-.012,t,z],[-.07,(y+t)/2,z],[-.10,y,z]]; }); loft(B, d); poly(B.S, d.map(r => [0, r[2][1], r[2][2]])); }   // the curve from the back up into the middle fin
+lamp([0,4.20,16.3], 0xff3b30, .10); lamp([0,1.30,17.76], 0xffffff, .07);
+finish(B, plane); heading(0, -240, 20, 1);
+return done({ail, elev:turn('x', ...es), rud:turn('y', ...rs), props, discs});
+}
 // ---------- the Airbus A300-600ST Beluga (metres; nose toward -Z, wheels touch y = -5.2) ----------
 // 56.15 m long, 44.84 m span, 17.24 m tall: an A300's lower fuselage, wing, engines and gear, with a cargo hold 7.1 m across built on
 // top. The hold's nose overhangs the lowered flight deck and swings up as a door; the fin is enlarged and the tailplane carries a small
@@ -2139,6 +2284,11 @@ const AC = {
           roll:1.0, decel:2.2, rudMax:30, cam:[3,18,1,36], ref:14},       // 95 kt approach; low wing, so the tips are near the runway
   c400: {id:'c400', name:'Lancair Columbia 400', model:buildC400(), vapp:42.2, nmax:4.4, gear:1.2, wheels:{L:v3([-1.12,-1.2,.45]), R:v3([1.12,-1.2,.45]), N:v3([0,-1.2,-1.55])}, tips:[v3([-5.5,-.02,.1]), v3([5.5,-.02,.1])],
           roll:1.5, decel:2.0, rudMax:20, cam:[2.7,15.5,1,29], ref:12},     // 82 kt approach at landing weight, 1.4 × its 59 kt stall; 4.4 g (utility)
+  c337: {id:'c337', name:'Cessna 337 Skymaster', model:buildC337(), vapp:41.7, nmax:3.8, gear:1.35, wheels:{L:v3([-1.245,-1.35,.4]), R:v3([1.245,-1.35,.4]), N:v3([0,-1.35,-2.06])}, tips:[v3([-5.79,.92,.3]), v3([5.79,.92,.3])],
+          roll:1.2, decel:2.0, rudMax:20, cam:[2.9,16.5,1,31], ref:13},     // 81 kt, 1.35 × its 60 kt stall with flaps; both engines on the centreline; 3.8 g (normal category)
+  connie: {id:'connie', pa:7, nmax:2.5, name:'Lockheed Constellation', model:buildConnie(), vapp:56.6, gear:3.72, sit:.0625, wheels:{L:v3([-4.267,-3.72,.73]), R:v3([4.267,-3.72,.73]), N:v3([0,-3.72,-9.31])},
+          tips:[v3([-18.74,1.14,1.2]), v3([18.74,1.14,1.2]), v3([-9.1,-2.81,-4.1]), v3([9.1,-2.81,-4.1])], rot:.17,
+          roll:.45, decel:3.0, rudMax:25, cam:[8.5,48,3,88], ref:42},     // 110 kt, 1.35 × its 91 mph stall; stands nose up on its long nose leg; the outer propellers strike first, past ~11° of bank
   c130: {id:'c130', pa:10, nmax:3, pt:.3, name:'C-130 Hercules', model:buildC130(), vapp:61.7, gear:2.8, wheels:{L:v3([-2.17,-2.8,1.37]), R:v3([2.17,-2.8,1.37]), N:v3([0,-2.8,-9.1])}, tips:[v3([-20.2,2.74,0]), v3([20.2,2.74,0])],
           roll:.45, decel:3.6, rudMax:35, cam:[9,50,3,90], ref:44},       // 120 kt approach, slow roll, reverse thrust on the ground; a tactical
           // airlifter: 3 g, and pitches more like a light twin than an airliner
@@ -2660,8 +2810,8 @@ const PITCH0 = .02, A0 = .1, A_TRIM = PITCH0 + 3*Math.PI/180, A_STALL = .24, SIN
 //      angle °, VFE at that setting kt, stall speed flaps up over flaps down (VS1/VS0), seconds to travel, their share of the drag that
 //      grows with speed. est: no published figure found. Times and drag shares are est throughout
 const FLAP = {
-  c172:[20, 85, 1.15, 6, .2], pa31:[15, 162, 1.09, 7, .15], c400:[12, 127, 1.22, 5, .15],   // 172N: 41/47 kt; Navajo: the Chieftain checklist's 162 kt, 68/74 kt; Columbia: 60/73 kt
-  b747:[20, 230, 1.35, 25, .3], beluga:[20, 205, 1.35, 20, .3], c130:[18, 183, 1.2, 12, .25], b52:[35, 190, 1.3, 60, .3],   // C-130: 50%; B-52: fully out, all it has; ratios est, 747's VFE est
+  c172:[20, 85, 1.15, 6, .2], pa31:[15, 162, 1.09, 7, .15], c400:[12, 127, 1.22, 5, .15], c337:[25, 104, 1.14, 8, .2],   // 172N: 41/47 kt; Navajo: the Chieftain checklist's 162 kt, 68/74 kt; Columbia: 60/73 kt; Skymaster: fully out, VFE and ratio est
+  b747:[20, 230, 1.35, 25, .3], beluga:[20, 205, 1.35, 20, .3], c130:[18, 183, 1.2, 12, .25], connie:[25, 161, 1.25, 14, .25], b52:[35, 190, 1.3, 60, .3],   // C-130: 50%; B-52: fully out, all it has; ratios est, 747's VFE est; Constellation: 185 mph, ratio est
   f18:[30, 250, 1.12, 5, .15], f15:[30, 250, 1.08, 5, .15], f14:[35, 225, 1.2, 8, .2], f16:[20, 240, 1.1, 3, .12],          // F/A-18: HALF; the others' only position; ratios est
   f22:[20, 250, 1.08, 3, .12], yf23:[20, 250, 1.08, 3, .12], x29:[20, 250, 1.1, 3, .12], av8b:[25, 250, 1.12, 4, .15],      // est
   u2:[20, 130, 1.1, 10, .15], mq9:[15, 120, 1.1, 8, .15], proteus:[15, 110, 1.1, 8, .15], eve:[20, 140, 1.12, 10, .15],      // ratios est; Proteus and Eve est throughout
@@ -2682,7 +2832,7 @@ function flapStep(dt) {
   const a = WG.a0; setFlap(g); if (FREE && st.fwd) st.alpha -= .75*(WG.a0 - a);   // the wing's nose-down pull and the trim take out most of the ballooning, not all
 }
 // free play: full thrust as a fraction of weight; approach thrust is .06 g, so the approach starts at .06/TW
-const TW = {wright:.14, a10:.6, j3:.22, f104:.72, shuttle:0, c400:.3, f16:1.1, f14:.8, coleoptere:1.23, beluga:.4, bf109:.45, stipa:.27, v173:.35, concorde:.42, c172:.25, pa31:.3, c130:.3, f18:.9, f15:1, b747:.42, sr71:.45, f22:1, yf23:1.05, u2:.5, av8b:.9, ef2000:1, x29:.8, f117:.4, b52:.3, g103:0, mq9:.25, eve:.35, b2:.3, proteus:.35};
+const TW = {wright:.14, a10:.6, j3:.22, f104:.72, shuttle:0, c400:.3, c337:.32, connie:.26, f16:1.1, f14:.8, coleoptere:1.23, beluga:.4, bf109:.45, stipa:.27, v173:.35, concorde:.42, c172:.25, pa31:.3, c130:.3, f18:.9, f15:1, b747:.42, sr71:.45, f22:1, yf23:1.05, u2:.5, av8b:.9, ef2000:1, x29:.8, f117:.4, b52:.3, g103:0, mq9:.25, eve:.35, b2:.3, proteus:.35};
 const tw = () => TW[ac.id] ?? .3, thr0 = () => tw() ? Math.min(1, .06/tw()) : 0;
 // the glide path: a straight 3°, or the Shuttle's (prof): a steep outer slope, a steady pull-up, a 1.5° inner slope that eases off over the
 // last 6 m. gamAt: how steep it is with the wheels h above the runway; slopeY: how high it is zz short of the aiming point; slopeD: the reverse
@@ -2936,7 +3086,7 @@ $('tDn').onclick = () => { if (ac.polar) st.ab = Math.min(1, st.ab + .1); else s
 onTap('mLock', () => setMode(false)); onTap('mFree', () => setMode(true));
 // ---------- the aircraft picker: every aircraft turning slowly in its own card, all drawn by the one renderer ----------
 // While it is open the world is not drawn; each frame every card's window onto the canvas behind it gets its own small view
-const PICK = [['aWright','wright'],['aG103','g103'],['aJ3','j3'],['aStipa','stipa'],['aC172','c172'],['aV173','v173'],['aC400','c400'],['aBf109','bf109'],['aPA31','pa31'],['aColeo','coleoptere'],['aMQ9','mq9'],['aProteus','proteus'],['aX29','x29'],['aF104','f104'],['aU2','u2'],['aAV8B','av8b'],['aF16','f16'],['aEF','ef2000'],['aA10','a10'],['aF18','f18'],['aF15','f15'],['aF117','f117'],['aYF23','yf23'],['aF14','f14'],['aF22','f22'],['aEve','eve'],['aSR71','sr71'],['aC130','c130'],['aShuttle','shuttle'],['aConc','concorde'],['aB52','b52'],['aB2','b2'],['aBeluga','beluga'],['aB747','b747']];   // lightest first, by landing weight (LAT): a new aircraft goes in its place
+const PICK = [['aWright','wright'],['aG103','g103'],['aJ3','j3'],['aStipa','stipa'],['aC172','c172'],['aV173','v173'],['aC400','c400'],['aC337','c337'],['aBf109','bf109'],['aPA31','pa31'],['aColeo','coleoptere'],['aMQ9','mq9'],['aProteus','proteus'],['aX29','x29'],['aF104','f104'],['aU2','u2'],['aAV8B','av8b'],['aF16','f16'],['aEF','ef2000'],['aA10','a10'],['aF18','f18'],['aF15','f15'],['aF117','f117'],['aYF23','yf23'],['aF14','f14'],['aF22','f22'],['aEve','eve'],['aSR71','sr71'],['aConnie','connie'],['aC130','c130'],['aShuttle','shuttle'],['aConc','concorde'],['aB52','b52'],['aB2','b2'],['aBeluga','beluga'],['aB747','b747']];   // lightest first, by landing weight (LAT): a new aircraft goes in its place
 const picker = (() => {
   const scene2 = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 1, 5000);
   const grid = $('pickGrid'), EL = 17*Math.PI/180, HUDS = ['gauges','wind','game','keys','rud'];
@@ -2949,7 +3099,7 @@ const picker = (() => {
     el.onclick = () => { const same = P.open && a === ac; if (same) P.show(false); else { P.show(false, false); setAircraft(id); } el.blur(); };
     return c; });
   // every aircraft shows the same way each time, however it was last flown: flames at full power, flaps and brakes in, swing wings spread
-  const pose = a => { const m = a.model; for (const g of m.glows || []) g(1); for (const f of m.flapSet || []) f(0, (FLAP[a.id] || [0])[0]*KA); if (m.brakes) m.brakes(0); if (m.sweep) m.sweep(99, 0, a.tips); };
+  const pose = a => { const m = a.model; for (const g of m.glows || []) g(1); for (const f of m.flapSet || []) f(0, (FLAP[a.id] || [0])[0]*KA); if (m.brakes) m.brakes(0); if (m.sweep) m.sweep(99, 0, a.tips); if (m.vector) m.vector(99, 100); };
   // measure an aircraft and make its skin, the first time it is shown
   const ready = c => { gearTo(c.a.model, 1); skins(c.a); const g = c.a.model.group, bx = new THREE.Box3(), v = new V3(), pts = []; g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), hide = c.a.model.chute;
     g.traverse(o => { if (!o.isLineSegments) return; for (let q = o; q && q !== g; q = q.parent) if (q === hide) return;
@@ -2963,6 +3113,7 @@ const picker = (() => {
       if (on === P.open) return; P.open = on; $('pick').hidden = !on; document.body.classList.toggle('picking', on); $('acToggle').setAttribute('aria-expanded', on); for (const h of HUDS) $(h).inert = on;
       if (on) { openT = performance.now(); drawn = 0; told = false; lastErr = ''; lastBox = ''; $('pickDiag').hidden = true; resume = !paused; if (resume) setPause(true); dropKeys(); brkBtn = false; const c = cards.find(c => c.a === ac); c.el.focus({preventScroll:true}); c.el.scrollIntoView({block:'nearest'}); return; }
       for (const c of cards) if (c.in || c.a.model.group.parent === c.spin) { const g = c.a.model.group; c.in = false; scene2.remove(c.spin); plane.add(g); g.position.set(0,0,0); g.visible = c.a === ac; for (const o of g.children) if (o.isLine && !o.isLineSegments) o.visible = true; }
+      if (ac.model.vector) ac.model.vector(99, st.v*KTS, st.ground, st.landed);
       if (ac.model.sweep) ac.model.sweep(99, st.v*KTS, ac.tips);       // wings straight back to where the airspeed has them; the rest is set again every frame
       showSolid(); renderer.setScissorTest(false); renderer.setViewport(0, 0, host.clientWidth, host.clientHeight);
       if (back) { if (resume) setPause(false); $('acToggle').focus({preventScroll:true}); } },
@@ -3046,6 +3197,8 @@ const _m4 = new THREE.Matrix4(), _x = new V3(), _n = new V3(), _u = new V3(), _s
 const LAT = {
   pa31: [2950, 21.3, 12.4, 9.9, .26, .35, -.70, -.11, .12, -.55, -.16, 42, 18, 18, 1, 0],
   c400: [1540, 13.1, 11, 7.68, .23, .34, -.50, -.09, .075, -.48, -.11, 50, 16, 20, .8, 0],
+  c337: [2000, 18.7, 11.58, 9.07, .23, .37, -.65, -.09, .085, -.50, -.15, 45, 16, 18, 1, 0],
+  connie: [39500, 153.3, 37.5, 29.7, .31, .42, -.80, -.15, .10, -.50, -.18, 20, 15, 10, .9, 0],
   c130: [55000, 162, 40.4, 29.8, .34, .44, -.85, -.13, .11, -.50, -.20, 22, 18, 11, .8, 1],
   f18:  [14500, 37.2, 12.3, 17.1, .24, .50, -.90, -.12, .12, -.35, -.25, 110, 14, 32, .15, 1],
   f15:  [16500, 56.5, 13.05, 19.4, .24, .50, -.90, -.14, .13, -.30, -.30, 100, 14, 30, .2, 1],
@@ -3460,9 +3613,9 @@ const hud = () => {
 // have no VNO, so yellow starts at the rough-air speed (or the top normal speed) and red at the maximum operating speed. est: no
 // published figure found, so that number is an estimate: yellow at 80% of the maximum, or 500 kt for the supersonic fighters as on the F-16
 const VSPD = {
-  c172:[128,160], pa31:[187,236], c400:[181,230], g103:[92,135],      // 172N; PA-31-310; Columbia 400; Twin Astir (rough-air 170 km/h, VNE 250 km/h)
+  c172:[128,160], pa31:[187,236], c400:[181,230], c337:[165,200], g103:[92,135],      // 172N; PA-31-310; Columbia 400; Skymaster est; Twin Astir (rough-air 170 km/h, VNE 250 km/h)
   b747:[280,375], beluga:[270,335], concorde:[300,400],               // rough air and VMO; the Beluga's are the A300-600's; Concorde's VMO is lower near the ground
-  c130:[250,316], b52:[360,390], u2:[160,240], sr71:[450,500],        // U-2 with gust control up; SR-71 in KEAS
+  c130:[250,316], connie:[260,294], b52:[360,390], u2:[160,240], sr71:[450,500],        // Constellation 300 and 338 mph; U-2 with gust control up; SR-71 in KEAS
   f16:[500,800], f15:[500,800], f14:[500,790], f18:[500,650], f22:[500,800], ef2000:[500,825], yf23:[500,800], x29:[480,600],   // yellow est but for the F-16; F-14, F-22, Typhoon: Mach 1.2 to 1.25 at sea level; F/A-18: the Super Hornet's; YF-23, X-29 est
   av8b:[470,585], f117:[475,594], b2:[400,500], mq9:[185,230], proteus:[130,160], eve:[160,200],   // yellow est; B-2 and Eve est throughout
   wright:[30,35], a10:[360,450], j3:[82,106], f104:[500,750], shuttle:[312,333],   // Flyer est; A-10: yellow est; J-3: 122 mph; F-104: 750 kt, yellow est; Shuttle est
@@ -3634,8 +3787,9 @@ renderer.setAnimationLoop(() => {
   for (const g of ac.model.glows || []) g(st.crashed > 0 ? 0 : st.thr);   // the exhaust glow of the jet fighters, SR-71, Concorde, U-2, A-10, Harrier and F-117 follows the thrust
   for (const f of ac.model.flapSet || []) f(st.flap, (FLAP[ac.id] || [0])[0]*KA);   // landing flaps
   st.sweep = !ac.model.sweep ? 0 : ac.model.sweep(paused ? 99 : dt, st.v*KTS, ac.tips);   // swing wings follow the airspeed
-  if (ac.sit) {                                                       // a taildragger rests on its tailwheel: tipped back about the main wheels until the tail flies
-    const gs = gndSpeed(), want = st.ground ? Math.max(0, ac.sit*lim((.75*V_APP - gs)/(.3*V_APP), 0, 1) - st.pitch) : 0;
+  if (ac.model.vector) ac.model.vector(paused ? 99 : dt, st.v*KTS, st.ground, st.landed);   // so do the Harrier's nozzles
+  if (ac.sit) {                                                       // a taildragger rests on its tailwheel: tipped back about the main wheels until the tail flies. The Constellation always stands nose up
+    const gs = gndSpeed(), want = st.ground ? Math.max(0, ac.sit*(ac.wheels.N ? 1 : lim((.75*V_APP - gs)/(.3*V_APP), 0, 1)) - st.pitch) : 0;
     sitNow += (want - sitNow)*(paused ? 1 : Math.min(1, dt*3)); const g = ac.model.group, G = ac.gear, z = ac.wheels.L.z, c = Math.cos(sitNow), s = Math.sin(sitNow);
     g.rotation.x = sitNow; g.position.set(0, -G + G*c + z*s, z + G*s - z*c); }
   if (ac.skids) launchRail(dt); else railway.visible = false;
