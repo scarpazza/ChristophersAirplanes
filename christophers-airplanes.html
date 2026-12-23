@@ -151,7 +151,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 <div id="game" class="hud">
   <h1>Christopher's Airplanes</h1>
   <div class="seg" role="group" aria-label="Pitch mode"><button id="mLock" type="button" aria-pressed="true">Glide path lock</button><button id="mFree" type="button" aria-pressed="false">Free play</button></div>
-  <div class="seg" role="group" aria-label="Aircraft drawing style"><button id="sWire" type="button" aria-pressed="true">Wireframe</button><button id="sSolid" type="button" aria-pressed="false">Solid</button></div>
+  <div class="seg" role="group" aria-label="Aircraft drawing style"><button id="sWire" type="button" aria-pressed="false">Wireframe</button><button id="sSolid" type="button" aria-pressed="true">Solid</button></div>
   <button id="acToggle" class="acsel" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="pick"><span>Aircraft</span><b id="acName">Cessna 172</b><i aria-hidden="true">▸</i></button>
 
 </div>
@@ -2852,7 +2852,7 @@ function skins(a) {                                                   // build (
     for (const s of m.skins) if (!s.userData.outline) { const c = new THREE.Mesh(s.geometry, s.material); c.matrixAutoUpdate = false; c.matrix.copy(PARKED.at).multiply(inv).multiply(s.matrixWorld.copy(s.parent.matrixWorld)); PARKED.group.add(c); } }
   return m.skins;
 }
-let SOLID = store.get('solid', false) === true;
+let SOLID = store.get('solid', true) !== false;                      // solid unless the player last chose wireframe
 function showSolid() {
   $('sWire').setAttribute('aria-pressed', !SOLID); $('sSolid').setAttribute('aria-pressed', SOLID);
   if (SOLID) { skins(ac); skins(AC.c172); }
