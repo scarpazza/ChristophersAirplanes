@@ -190,6 +190,7 @@ These layouts follow the published standards from general knowledge. The documen
 ## Estimates, with no source
 
 - **Sizes from general knowledge:** SR-71, F-14, F-15, F-16, F/A-18, F-22, Typhoon, X-29, Harrier, B-52, B-2, Concorde, V-173, Proteus, MQ-9, Coléoptère, VMS Eve, Beluga, Bf 109 and Grob 103; the 747's overall size and engine positions; the wheel spacing of the Navajo and C-130.
+- **Engine glow:** the look of every jet's exhaust, including the B-2's glowing slits and exhaust troughs.
 - **Speeds:** any approach speed not listed above; all the limits for the Skymaster, T-38, YF-23, X-29, B-2, VMS Eve, Wright Flyer and Space Shuttle. The Twin Mustang's limits are P-51D figures from memory.
 - **Flap speeds:** any aircraft not listed above.
 - **Thrust:** every aircraft not listed under [Engine thrust](#engine-thrust), and the landing weights used there.
