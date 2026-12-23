@@ -367,7 +367,7 @@ const mouth = (P, ring, k = .9) => { poly(P.S, ring, true); patch(fill(shrink(ri
 // a hollow end: dark walls running depth inward from the ring to a dark back wall
 const hollow = (ring, depth, k = .92, color = 0x0b1018) => { const r = ring.map(p => [p[0], p[1], p[2] + depth]), m = mid(ring), b = r.map(p => [m[0] + (p[0]-m[0])*k, m[1] + (p[1]-m[1])*k, p[2]]), n = ring.length, t = []; for (let i=0;i<n;i++) { const j = (i+1)%n; t.push(ring[i], ring[j], b[j], ring[i], b[j], b[i]); } patch(t, color); patch(fill(b), DARK); return b; };
 // exhaust glow: the hot face deep in a jet pipe (a ring), lit white-orange at its centre, and a flame from the exit ring along dir that
-// grows with thrust, the afterburner's long plume coming in from about 70% (ab: false for engines without one: just the hot turbine and
+// grows with thrust, the afterburner's long plume coming in past 100% (ab: false for engines without one: just the hot turbine and
 // a short haze; len: 0 for no haze either). Additive light, so it shows in both drawing styles
 const glow = (face, exit, {dir = [0,0,1], len = 4, lift = .02, diamonds = 0, ab:burner = true, parent = plane} = {}) => {
   const D = new V3(...dir).normalize(), m = mid(exit), g = new THREE.Group(), qi = new Q().setFromUnitVectors(new V3(0,0,1), D), qo = qi.clone().invert();
@@ -384,7 +384,7 @@ const glow = (face, exit, {dir = [0,0,1], len = 4, lift = .02, diamonds = 0, ab:
   const rr = Math.max(...exit.map(p => Math.hypot(...loc(p).toArray().slice(0, 2)))), dia = [];
   for (let i=0;i<diamonds;i++) { const z = len*(.1 + .13*i), k = rr*(.5 - .06*i), t = [], cs = []; for (let j=0;j<16;j++) { const a = j/16*2*Math.PI, b = (j+1)/16*2*Math.PI; t.push([0,0,z], [k*Math.cos(a), k*Math.sin(a), z], [k*Math.cos(b), k*Math.sin(b), z]); cs.push([1,.95,.8], [.5,.25,.05], [.5,.25,.05]); }
     const d = mk(t, cs); d.userData.k = 1 - i/(diamonds + 1); g.add(d); dia.push(d); }
-  const set = T => { const t = lim(T, 0, 1), ab = burner ? lim((t - .7)/.3, 0, 1) : 0; disc.material.opacity = .2 + .8*t; disc.visible = true;
+  const set = T => { const t = lim(T, 0, 1), ab = burner && T > 1 ? .45 + .55*lim((T - 1)*10, 0, 1) : 0; disc.material.opacity = .2 + .8*t; disc.visible = true;
     core.material.opacity = burner ? .15 + .6*t : .5*t; core.visible = t > .05 && len > 0; flame.material.opacity = .85*ab*ab*(3 - 2*ab); flame.visible = ab > 0; for (const d of dia) { d.material.opacity = ab*d.userData.k; d.visible = ab > 0; } g.scale.set(1, 1, .3 + .7*t + .6*ab); };
   GLOWS.push(set); return set; };
 // jet nozzle: rows [z, r] rearward, petal seams, open and dark inside with a ring of flame holders deep in it
@@ -2961,7 +2961,11 @@ function flapStep(dt) {
   const a = WG.a0; setFlap(g); if (FREE && st.fwd) st.alpha -= .75*(WG.a0 - a);   // the wing's nose-down pull and the trim take out most of the ballooning, not all
 }
 // free play: full thrust as a fraction of weight; approach thrust is .06 g, so the approach starts at .06/TW
-const TW = {wright:.14, a10:.6, j3:.22, f104:.72, t38:.65, shuttle:0, c400:.3, c337:.32, connie:.26, f16:1.1, f14:.8, coleoptere:1.23, beluga:.4, bf109:.45, f82:.42, stipa:.27, v173:.35, concorde:.42, c172:.25, pa31:.3, c130:.3, f18:.9, f15:1, b747:.42, sr71:.45, f22:1, yf23:1.05, u2:.5, av8b:.9, ef2000:1, x29:.8, f117:.4, b52:.3, g103:0, mq9:.25, eve:.35, b2:.3, proteus:.35};
+const TW = {wright:.14, a10:.6, j3:.22, f104:0.61, t38:0.59, shuttle:0, c400:.3, c337:.32, connie:.26, f16:0.84, f14:0.74, coleoptere:1.23, beluga:.4, bf109:.45, f82:.42, stipa:.27, v173:.35, concorde:0.54, c172:.25, pa31:.3, c130:.3, f18:0.69, f15:0.8, b747:.42, sr71:0.54, f22:1.05, yf23:1.15, u2:.5, av8b:.9, ef2000:0.98, x29:0.71, f117:.4, b52:.3, g103:0, mq9:.25, eve:.35, b2:.3, proteus:.35};
+// with an afterburner, full thrust above is the engines' dry (military) rating and WET is full afterburner, 110% on the lever: published
+// static thrust over the landing weight in LAT
+const WET = {f104:0.96, t38:0.85, f16:1.44, f14:1.22, f18:1.11, f15:1.31, sr71:0.77, f22:1.41, yf23:1.72, ef2000:1.47, x29:1.04, concorde:0.66};
+const thrMax = () => WET[ac.id] ? 1.1 : 1, thrustNow = () => { const a = tw(), w = WET[ac.id]; return w && st.thr > 1 ? a + (w - a)*(st.thr - 1)*10 : a*st.thr; };   // as a fraction of weight
 const tw = () => TW[ac.id] ?? .3, thr0 = () => tw() ? Math.min(1, .06/tw()) : 0;
 // the glide path: a straight 3°, or the Shuttle's (prof): a steep outer slope, a steady pull-up, a 1.5° inner slope that eases off over the
 // last 6 m. gamAt: how steep it is with the wheels h above the runway; slopeY: how high it is zz short of the aiming point; slopeD: the reverse
@@ -3202,7 +3206,7 @@ for (const [id, key] of [['rL','q'],['rR','e']]) { const b = $(id), on = () => {
   for (const n of ['pointerup','pointercancel','lostpointercapture','blur']) b.addEventListener(n, off);
   addEventListener('blur', off); b.addEventListener('contextmenu', e => e.preventDefault());
   b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); on(); } }); b.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') off(); }); }
-$('tDn').onclick = () => { if (ac.polar) st.ab = Math.min(1, st.ab + .1); else st.thr = Math.max(0, st.thr - .1); hud(); }; $('tUp').onclick = () => { if (ac.polar) st.ab = Math.max(0, st.ab - .1); else st.thr = Math.min(1, st.thr + .1); hud(); };
+$('tDn').onclick = () => { if (ac.polar) st.ab = Math.min(1, st.ab + .1); else st.thr = st.thr > 1.001 ? Math.max(1, st.thr - .05) : Math.max(0, st.thr - .1); hud(); }; $('tUp').onclick = () => { if (ac.polar) st.ab = Math.max(0, st.ab - .1); else st.thr = st.thr > .999 ? Math.min(thrMax(), st.thr + .05) : Math.min(1, st.thr + .1); hud(); };
 
 // the bottom buttons light up and sink while pressed, by mouse, finger or their key, and for at least a moment on a quick tap
 { const down = new Map(), press = b => { b.classList.add('hit'); down.set(b, performance.now()); };
@@ -3228,7 +3232,7 @@ const picker = (() => {
     el.onclick = () => { const same = P.open && a === ac; if (same) P.show(false); else { P.show(false, false); setAircraft(id); } el.blur(); };
     return c; });
   // every aircraft shows the same way each time, however it was last flown: flames at full power, flaps and brakes in, swing wings spread
-  const pose = a => { const m = a.model; for (const g of m.glows || []) g(1); for (const f of m.flapSet || []) f(0, (FLAP[a.id] || [0])[0]*KA); if (m.brakes) m.brakes(0); if (m.sweep) m.sweep(99, 0, a.tips); if (m.vector) m.vector(99, 100); };
+  const pose = a => { const m = a.model; for (const g of m.glows || []) g(1.1); for (const f of m.flapSet || []) f(0, (FLAP[a.id] || [0])[0]*KA); if (m.brakes) m.brakes(0); if (m.sweep) m.sweep(99, 0, a.tips); if (m.vector) m.vector(99, 100); };
   // measure an aircraft and make its skin, the first time it is shown
   const ready = c => { gearTo(c.a.model, 1); skins(c.a); const g = c.a.model.group, bx = new THREE.Box3(), v = new V3(), pts = []; g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), hide = c.a.model.chute;
     g.traverse(o => { if (!o.isLineSegments) return; for (let q = o; q && q !== g; q = q.parent) if (q === hide) return;
@@ -3293,6 +3297,13 @@ const picker = (() => {
 // ---------- simulation ----------
 const eul = new THREE.Euler();
 const k = n => keys.has(n), keyAxis = (plus, minus) => (k(plus)?1:0) - (k(minus)?1:0);   // −1, 0 or 1
+// the lever: full travel in 2 s. With an afterburner a held + pauses at 100%, then goes on into it, 110% in ½ s; a fresh press goes straight in
+let gate = 0;
+const throttle = (k, dt) => {
+  const t = st.thr, m = thrMax(); if (k <= 0) gate = 0;
+  if (gate > 0) { gate -= dt; return; }
+  st.thr = lim(t + k*(t > 1 || t === 1 && k > 0 ? .2 : .5)*dt, 0, m);
+  if (t < 1 && st.thr >= 1) { st.thr = 1; gate = m > 1 ? .5 : 0; } };
 const thrustKeys = () => (k('+')||k('=')?1:0) - (k('-')||k('_')?1:0);
 let brkBtn = false;                                                  // the on-screen Brakes button is being held
 const braking = () => k('b') || brkBtn;
@@ -3467,7 +3478,7 @@ function flyFree(dt) {
   else if (b0 === null) st.bref = null;                                // straight up or down there is no bank to hold
   else { if (st.bref === null) { st.bref = b0 + la.p*LD.tau; if (Math.abs(st.bref) < 1.2*KA) st.bref = 0; } else if (Math.abs(wrap(st.bref - b0)) > .35) st.bref = b0;
     hold1 = lim(wrap(st.bref - b0)*LD.kb, -LD.P, LD.P) + lim(st.bff || 0, -1, 1); }
-  const T = st.thr*tw()*G, cb = Math.cos(la.beta), sb = Math.sin(la.beta);
+  const T = thrustNow()*G, cb = Math.cos(la.beta), sb = Math.sin(la.beta);
   _s.crossVectors(fwd, up); lateral(dt, V, q*(st.alpha + a0)/K, qp, -G*_s.y, T, (roll || hold1)*cb - qp*sb);
   // elevator → pitch rate: full pull asks for the g limit or just past the stall, whichever comes first; gentle near neutral. The nose
   // can also swing faster than the path can follow, raising the angle of attack, as far as the type's pitch authority allows: about
@@ -3524,7 +3535,7 @@ function rollOut(dt, hdg, roll) {
       la.r += (-(aM*zM + aN*zN)*D.m + qS*D.b*(D.Cnb*sb + D.Cnr*la.r*h + D.CnR*de))/D.Izz*d;
       v += (aM + aN + qS*(D.CYb*sb + D.CYR*de)/D.m)*d; }
     if (FREE) { const Dt = (tw() ? .06*G : 0) + G*Math.sin(GS);
-      u = Math.max(0, u + (st.thr*tw()*G - (ac.skids && st.landed ? ac.decel : .15) - (braking() ? 2*ac.decel : 0) - (ac.prof ? G*(ac.polar[0] + ac.polar[2]*st.ab + .1)*q : Dt*.6*WG.cd*q))*d); }   // thrust, rolling friction, brakes only while held, drag
+      u = Math.max(0, u + (thrustNow()*G - (ac.skids && st.landed ? ac.decel : .15) - (braking() ? 2*ac.decel : 0) - (ac.prof ? G*(ac.polar[0] + ac.polar[2]*st.ab + .1)*q : Dt*.6*WG.cd*q))*d); }   // thrust, rolling friction, brakes only while held, drag
     else u = Math.max(0, u - (ac.decel*(braking() ? 2 : 1) + .0008*as*as)*d);   // rolling friction, light braking (B: full brakes) and aero drag
     vx = fx*u + sx*v; vz = fz*u + sz*v; hdg -= la.r*d;
   }
@@ -3550,7 +3561,7 @@ function controls(dt) {
   // thrust, or a glider's airbrakes and the Shuttle's speed brake (− opens them, + closes them): full travel in 2 s
   if (!FREE) { st.thr = st.ground ? Math.max(0, st.thr - .5*dt) : thr0(); if (ac.polar && !ac.prof && !st.ground) st.ab = ab0(); }   // glide path lock: thrust and airbrakes as the slope needs, idle after touchdown
   else if (ac.polar) st.ab = lim(st.ab - thrustKeys()*.5*dt, 0, 1);
-  else st.thr = lim(st.thr + thrustKeys()*.5*dt, 0, 1);
+  else throttle(thrustKeys(), dt);
   if (ac.prof && st.ground) st.ab = Math.min(1, st.ab + dt/2);         // wheels down: the Shuttle's speed brake opens fully
 }
 // free play on the wheels: the elevator raises the nose about the main wheels, up to the attitude where the tail would touch (rot); a
@@ -3724,7 +3735,7 @@ function follow(dt) {
 const hud = () => {
   const deg = v => Math.abs(v) < .005 ? 'level' : Math.round(Math.abs(v)*DEG) + '° ' + (v>0?'left':'right');
   // thrust: yours in free play; in glide path lock the game holds the approach speed, then goes to idle and brakes to a stop
-  { const pct = ac.polar ? Math.round((st.ab || 0)*100) + '%' : tw() ? Math.round(st.thr*100) + '%' : 'no engine', stopped = gndSpeed() < .3;
+  { const pct = ac.polar ? Math.round((st.ab || 0)*100) + '%' : tw() ? Math.round(st.thr*100) + '%' + (st.thr > 1 ? ' afterburner' : '') : 'no engine', stopped = gndSpeed() < .3;
     $('gThr').textContent = FREE ? pct + (st.ground && braking() ? ' · brakes' : '')
       : st.ground ? (stopped ? 'auto · stopped' : braking() ? 'auto · full brakes' : 'auto · brakes') : tw() || ac.polar ? 'auto ' + pct : pct; }
   $('gBank').textContent = deg(FREE && !st.ground ? (eul.setFromQuaternion(st.q, 'YXZ'), eul.z) : cmd.bank);
@@ -3819,9 +3830,11 @@ function drawTapes() {                                                // the win
   const kt = st.v*KTS, ft = (st.pos.y - GEAR)*FEET, fpm = st.vel.y*FPM;
   { // airspeed: figures at the edge, the coloured bar on the side of the view
     const {w:full, h} = TP.spd, x = tapeCtx($('tSpd'), full, h), w = 66, m = h/2;
-    if (full > w) {                                                   // power: a bar at the outer edge that fills up from 0 to 100%, with a tick at each quarter
-      const y0 = h - 17, y1 = 17, H = y0 - y1, p = lim(st.thr, 0, 1); x.textAlign = 'center'; tFont(x, 11); x.fillStyle = TC.dim; x.fillText('100', 11, 9); x.fillText('0', 11, h - 8);
-      x.fillStyle = TC.pwr; x.fillRect(5, y0 - p*H, 9, p*H); x.strokeStyle = TC.dim; x.lineWidth = 1; x.strokeRect(4.5, y1 - .5, 10, H + 1); x.beginPath();
+    if (full > w) {                                                   // power: a bar at the outer edge that fills up from 0 to 100%, with a tick at each quarter; an afterburner adds a red tenth on top
+      const y0 = h - 17, wet = thrMax() > 1, H = (y0 - 17)/thrMax(), y1 = y0 - H, p = lim(st.thr, 0, 1); x.textAlign = 'center'; tFont(x, 11); x.fillStyle = TC.dim; x.fillText(wet ? 'AB' : '100', 11, 9); x.fillText('0', 11, h - 8);
+      x.fillStyle = TC.pwr; x.fillRect(5, y0 - p*H, 9, p*H); x.strokeStyle = TC.dim; x.lineWidth = 1; x.strokeRect(4.5, y1 - .5, 10, H + 1);
+      if (wet) { const A = y1 - 17, q = lim((st.thr - 1)*10, 0, 1); x.fillStyle = 'rgba(255,77,77,.28)'; x.fillRect(5, 17, 9, A); x.fillStyle = TC.red; x.fillRect(5, y1 - q*A, 9, q*A); x.strokeStyle = TC.red; x.strokeRect(4.5, 16.5, 10, A); x.strokeStyle = TC.dim; }
+      x.beginPath();
       for (let i = 0; i <= 4; i++) { const y = Math.round(y0 - i*H/4) + .5; x.moveTo(15, y); x.lineTo(i % 2 ? 18 : 20, y); } x.stroke(); x.lineWidth = 1.5; x.translate(full - w, 0);
     }
     const [no, ne] = VSPD[ac.id], span = lim(ne*.35, 50, 140)*Math.max(.6, Math.min(1, h/300)), k = h/span, Y = v => m - (v - kt)*k, big = span > 90 ? 20 : 10, bx = w - 9;

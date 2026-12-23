@@ -17,6 +17,7 @@ Links were last checked on 23 December 2026.
 - [Approach and stall speeds](#approach-and-stall-speeds)
 - [Airspeed tape limits](#airspeed-tape-limits)
 - [Flaps](#flaps)
+- [Engine thrust](#engine-thrust)
 - [Handling](#handling)
 - [Airfield and lighting](#airfield-and-lighting)
 - [Estimates, with no source](#estimates-with-no-source)
@@ -48,7 +49,7 @@ Links were last checked on 23 December 2026.
 | | Photos from the [front quarter](https://commons.wikimedia.org/wiki/File:Stipa-Caproni_front_quarter_view.jpg) and [on the ground](https://commons.wikimedia.org/wiki/File:Caproni_Stipa_on_ground.jpg) | Details | ✅ |
 | F-82 Twin Mustang | [North American P-82E three-view](https://commons.wikimedia.org/wiki/File:North_American_P-82E_Twin_Mustang_3-view_line_drawing.png) | Outline and dimensions | ✅ |
 | T-38 Talon | [Three-view drawing](https://commons.wikimedia.org/wiki/File:Northrop_T-38A_Talon_3-side_view.png) | Outline | ✅ |
-| | [Wikipedia](https://en.wikipedia.org/wiki/Northrop_T-38_Talon) | Length 46 ft 4½ in, span 25 ft 3 in, height 12 ft 10½ in, wing area 170 sq ft, weights, engine thrust | ✅ |
+| | [Wikipedia](https://en.wikipedia.org/wiki/Northrop_T-38_Talon) | Length 46 ft 4½ in, span 25 ft 3 in, height 12 ft 10½ in, wing area 170 sq ft, weights | ✅ |
 | F-104 Starfighter | [Wikipedia](https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter) | Length 54 ft 8 in, span 21 ft 9 in, height 13 ft 6 in | ✅ |
 | Piper J-3 Cub | [Smithsonian](https://si.edu/object/nasm_A19771128000) | Length 22 ft 5 in, span 35 ft 3 in, height 6 ft 8 in | 🔎 |
 | Wright Flyer | [Wright Brothers Aeroplane Company sheet](https://www.wright-brothers.org/Information_Desk/Help_with_Homework/Help_with_Homework_Intro/Flyer_Specifications_11x17.pdf) | Span 40 ft 4 in, wing area 510 sq ft, empty weight 605 lb | ✅ |
@@ -137,6 +138,26 @@ Mostly the fastest speed with flaps out, which is when the game brings them in.
 | Lockheed U-2 | [Miltech Simulations U-2 guide](https://docs.miltechsimulations.com/miltech-simulations-u2/product-guides/normal-procedures-flying-the-u-2s) | 130 kt | ✅ |
 | MQ-9 Reaper | [Study flashcards](https://quizlet.com/255893738/mq-9-general-knowledge-flash-cards/) | 120 kt | 🔎 |
 
+## Engine thrust
+
+For the jets with an afterburner. 100% on the game's power bar is the thrust without it, and the red zone up to 110% adds the rest. The game divides these figures by its own estimated landing weight for each jet, and keeps the thrust the same at every speed and height.
+
+| Aircraft | Source | Thrust per engine, without → with afterburner | |
+|---|---|---|---|
+| F-104 Starfighter | [Wikipedia](https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter) | 10,000 → 15,600 lbf | ✅ |
+| T-38 Talon | [Wikipedia](https://en.wikipedia.org/wiki/Northrop_T-38_Talon) | 2,680 → 3,850 lbf | ✅ |
+| F-16 Fighting Falcon | [Wikipedia](https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon) | 17,155 → 29,500 lbf (F110-GE-129) | ✅ |
+| F-14 Tomcat | [Wikipedia](https://en.wikipedia.org/wiki/Grumman_F-14_Tomcat) | 16,333 → 26,950 lbf (F110-GE-400, off the aircraft) | ✅ |
+| F/A-18 Hornet | [Wikipedia](https://en.wikipedia.org/wiki/McDonnell_Douglas_F/A-18_Hornet) | 11,000 → 17,750 lbf (F404-GE-402) | ✅ |
+| F-15 Eagle | [Wikipedia](https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_Eagle) | 14,590 → 23,770 lbf (F100-PW-220) | ✅ |
+| F-22 Raptor | [Wikipedia](https://en.wikipedia.org/wiki/Lockheed_Martin_F-22_Raptor) | 26,000 → 35,000 lbf | ✅ |
+| YF-23 | [Wikipedia](https://en.wikipedia.org/wiki/General_Electric_YF120) | 23,500 → 35,000 lbf (YF120; both are round figures) | ✅ |
+| Eurofighter Typhoon | [Wikipedia](https://en.wikipedia.org/wiki/Eurofighter_Typhoon) | 13,500 → 20,200 lbf | ✅ |
+| SR-71 Blackbird | [Wikipedia](https://en.wikipedia.org/wiki/Pratt_%26_Whitney_J58) | 18,000 → 25,500 lbf (installed, standing still at sea level) | ✅ |
+| Concorde | [Wikipedia](https://en.wikipedia.org/wiki/Concorde) | 31,000 → 38,050 lbf | ✅ |
+| X-29 | [Wikipedia, X-29](https://en.wikipedia.org/wiki/Grumman_X-29) | 16,000 lbf with afterburner | ✅ |
+| | [Wikipedia, F404 engine](https://en.wikipedia.org/wiki/General_Electric_F404) | 11,000 lbf without, from a later version of the engine | ✅ |
+
 ## Handling
 
 | Subject | Source | What was taken | |
@@ -171,7 +192,8 @@ These layouts follow the published standards from general knowledge. The documen
 - **Sizes from general knowledge:** SR-71, F-14, F-15, F-16, F/A-18, F-22, Typhoon, X-29, Harrier, B-52, B-2, Concorde, V-173, Proteus, MQ-9, Coléoptère, VMS Eve, Beluga, Bf 109 and Grob 103; the 747's overall size and engine positions; the wheel spacing of the Navajo and C-130.
 - **Speeds:** any approach speed not listed above; all the limits for the Skymaster, T-38, YF-23, X-29, B-2, VMS Eve, Wright Flyer and Space Shuttle. The Twin Mustang's limits are P-51D figures from memory.
 - **Flap speeds:** any aircraft not listed above.
-- **Handling:** thrust, drag, roll and pitch response, and the effect of flaps on stall speed, unless listed above.
+- **Thrust:** every aircraft not listed under [Engine thrust](#engine-thrust), and the landing weights used there.
+- **Handling:** drag, roll and pitch response, and the effect of flaps on stall speed, unless listed above.
 
 ## Consulted, but nothing taken
 
