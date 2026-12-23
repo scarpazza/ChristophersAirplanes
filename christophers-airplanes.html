@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Christopher's Airplanes</title>
-<meta name="claude:search" content="A small browser flight toy: land a wireframe aircraft on a lit runway at dusk. Fly a locked 3° glide path, or switch to free play: work the elevator and thrust yourself, and take off from the runway. Pick a Cessna 172, a Piper J-3 Cub, a Lancair Columbia 400, a twin-engine Piper PA-31 Navajo, the push-pull Cessna 337 Skymaster, a four-engine C-130 Hercules, the triple-tailed Lockheed Constellation airliner, a McDonnell Douglas F/A-18 Hornet, F-15 Eagle, F-22 Raptor, Northrop YF-23, Eurofighter Typhoon or AV-8B Harrier II jet, the forward-swept Grumman X-29, the F-117 Nighthawk stealth jet, the B-52 Stratofortress bomber, the Grob 103 glider, the MQ-9 Reaper drone, Virgin Galactic's twin-fuselage VMS Eve carrying SpaceShipTwo Unity, the B-2 Spirit flying wing, the tandem-wing Rutan Proteus, Concorde with its droop nose, the disc-winged Vought V-173 Flying Pancake, the barrel-shaped Caproni Stipa of 1932, the Messerschmitt Bf 109 fighter, the Airbus Beluga outsize freighter, the SNECMA Coléoptère tail-sitter (a vertical landing), the Grumman F-14 Tomcat with wings that sweep with airspeed, the F-16 Fighting Falcon, a Boeing 747 airliner, the F-104 Starfighter, the A-10 Warthog, the 1903 Wright Flyer with its wing warping, a Lockheed U-2, an SR-71 Blackbird or the Space Shuttle gliding down its 19° slope; each approaches at its own speed and handles differently. Speed and glide path are fixed; set a held bank angle and rudder deflection from the keyboard, mouse or buttons to line up and land, with any wind set on a round dial. Resembles a retro vector-graphics flight simulator.">
+<meta name="claude:search" content="A small browser flight toy: land a wireframe aircraft on a lit runway at dusk. Fly a locked 3° glide path, or switch to free play: work the elevator and thrust yourself, and take off from the runway. Pick a Cessna 172, a Piper J-3 Cub, a Lancair Columbia 400, a twin-engine Piper PA-31 Navajo, the push-pull Cessna 337 Skymaster, a four-engine C-130 Hercules, the triple-tailed Lockheed Constellation airliner, a McDonnell Douglas F/A-18 Hornet, F-15 Eagle, F-22 Raptor, Northrop YF-23, Eurofighter Typhoon or AV-8B Harrier II jet, the forward-swept Grumman X-29, the F-117 Nighthawk stealth jet, the B-52 Stratofortress bomber, the Grob 103 glider, the MQ-9 Reaper drone, Virgin Galactic's twin-fuselage VMS Eve carrying SpaceShipTwo Unity, the B-2 Spirit flying wing, the tandem-wing Rutan Proteus, Concorde with its droop nose, the disc-winged Vought V-173 Flying Pancake, the barrel-shaped Caproni Stipa of 1932, the Messerschmitt Bf 109 fighter, the twin-fuselage North American F-82 Twin Mustang, the Airbus Beluga outsize freighter, the SNECMA Coléoptère tail-sitter (a vertical landing), the Grumman F-14 Tomcat with wings that sweep with airspeed, the F-16 Fighting Falcon, a Boeing 747 airliner, the F-104 Starfighter, the Northrop T-38 Talon trainer, the A-10 Warthog, the 1903 Wright Flyer with its wing warping, a Lockheed U-2, an SR-71 Blackbird or the Space Shuttle gliding down its 19° slope; each approaches at its own speed and handles differently. Speed and glide path are fixed; set a held bank angle and rudder deflection from the keyboard, mouse or buttons to line up and land, with any wind set on a round dial. Resembles a retro vector-graphics flight simulator.">
 <style>
 /* VOICE: calm night-flight, instrument-like, quiet
    IDEA: a vector-display flight trainer, like an early cockpit CRT
@@ -80,7 +80,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #pickX{font:inherit;font-size:14px;min-height:40px;padding:0 14px;white-space:nowrap}
 #pickGrid{flex:1;min-height:0;overflow-y:auto;display:grid;gap:10px;padding:2px 20px 20px;grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(132px,1fr)}
 .pc{forced-color-adjust:none;display:flex;flex-direction:column;align-items:stretch;font:inherit;text-align:left;color:var(--ink);background:none;border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:0;overflow:hidden;cursor:pointer}
-.pc .pv{display:block;flex:1 1 auto;align-self:stretch;width:100%;min-height:72px;background:transparent}.pc b,.pc small{padding:0 10px;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc b{padding-top:6px;white-space:normal;line-height:1.2}
+.pc .pv{display:block;flex:1 1 auto;align-self:stretch;width:100%;min-height:64px;background:transparent}.pc b,.pc small{flex:none;padding:0 10px;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc b{padding-top:6px;white-space:normal;line-height:1.2}
 .pc small{font-size:12px;font-weight:400;color:var(--dim);padding-bottom:7px;font-variant-numeric:tabular-nums}
 .pc:hover{border-color:rgba(255,255,255,.5)}.pc[aria-pressed=true]{border-color:var(--amber)}.pc[aria-pressed=true] b{color:var(--amber)}
 .pc:focus-visible,#pickX:focus-visible{outline-offset:1px}
@@ -400,7 +400,7 @@ const missile = (P, x, y, z, len, r) => { pod(P, x, y, [[z,.005],[z+r*1.6,r*.8],
 const pipe = (P, pts, rs, {n = 12, ks = [0, .5], kd = [], s = [], caps = 3, up = [0,0,1]} = {}) => { const v = pts.map(p => new V3(...p)), g = v.map((p, i) => { const t = new V3().subVectors(v[Math.min(i+1, v.length-1)], v[Math.max(i-1, 0)]).normalize(), a = new V3(...up).cross(t).normalize(), b = new V3().crossVectors(t, a); return span(0, 2*Math.PI, n).slice(0, n).map(q => [0,1,2].map(j => p.getComponent(j) + rs[i]*(Math.cos(q)*a.getComponent(j) + Math.sin(q)*b.getComponent(j)))); });
   loft(P, g, caps); along(P.S, g, ks.map(k => Math.round(k*n)%n)); along(P.D, g, kd.map(k => Math.round(k*n)%n)); for (const i of s) poly(P.S, g.at(i), true); return g; };
 // a glass canopy standing on the body: rows as for hull, skin through zs, glass down to angle a on each side; fr: frames across it
-const canopy = (P, rows, zs, {a = .12, fr = [], N = 32, m = 14, bar = false} = {}) => { const H = hull(rows, N), as = span(a, Math.PI-a, m), t = []; loft(P, zs.map(H.ring)); for (let i=0;i<zs.length-1;i++) for (let k=0;k<m;k++) { const [p, q, r, s] = [[i,k],[i,k+1],[i+1,k+1],[i+1,k]].map(([u, v]) => H.at(zs[u], as[v])); t.push(p, q, r, p, r, s); }
+const canopy = (P, rows, zs, {a = .12, fr = [], N = 32, m = 14, bar = false, cx = 0} = {}) => { const H = hull(rows, N, cx), as = span(a, Math.PI-a, m), t = []; loft(P, zs.map(H.ring)); for (let i=0;i<zs.length-1;i++) for (let k=0;k<m;k++) { const [p, q, r, s] = [[i,k],[i,k+1],[i+1,k+1],[i+1,k]].map(([u, v]) => H.at(zs[u], as[v])); t.push(p, q, r, p, r, s); }
   patch(t, GL, plane, .004); const L = zs[zs.length-1]; for (const q of [a, Math.PI-a]) poly(P.S, zs.map(z => H.at(z, q))); poly(P.S, H.arc(zs[0], a, Math.PI-a, 6)); poly(P.S, H.arc(L, a, Math.PI-a, 6)); for (const z of fr) poly(P.S, H.arc(z, a, Math.PI-a, m)); if (bar) poly(P.G, zs.map(z => H.at(z, Math.PI/2))); return H; };
 // a complete folding leg: hinge at, axle end, wheels offset dx (and dz on a bogie); brace: where a side stay meets the airframe; doors: plates [x, [z,y]…]
 const gear = ({at, end, r, w, dx = [0], dz = [0], s = .07, to, lift = [0,0,0], brace = null, link = 1, n = 16, lite = false, doors = [], stay = false}) => fold(P => { const [x, y, z] = end; strut(P, at, end, s*1.3, s); const a = Math.min(0, ...dx), b = Math.max(0, ...dx); if (b-a > .01) for (const q of dz) strut(P, [x+a, y, z+q], [x+b, y, z+q], s*.7, s*.7, 6); if (dz.length > 1) strut(P, [x, y, z+Math.min(...dz)], [x, y, z+Math.max(...dz)], s*.9);
@@ -1622,6 +1622,129 @@ patch(fill(round(0, 0, [[-3.215,.028]], 10)[0]), DARK);
 finish(B, plane); heading(0, -60, 6.1, .4);
 return done({ail, elev:turn('x', ...es), rud:turn('y', rf), props:[g], discs:[d]});
 }
+// ---------- the North American F-82E Twin Mustang (metres; nose toward -Z, drawn in flying attitude; main wheels touch y = -1.87) ----------
+// 12.1 m long, 15.6 m span, 37.9 m² wing: two stretched Mustang fuselages 4.37 m apart, each with its own Allison V-12, bubble canopy, belly
+// scoop and fin, joined by a constant-chord centre wing with six machine guns in its leading edge and by a tailplane with a single elevator.
+// Four-blade propellers that turn opposite ways, the inner blades going down. One main wheel under each fuselage, folding inward, and two
+// tailwheels: on the ground it sits back about 11°. Placed from the station numbers on North American's own dimensioned drawing
+function buildF82() {
+WIRES = []; LEGS = [];
+const MW = 0xd9dfe6, {plane, DARK, curve, span, part, loft, finish, patch, fill, lamp, heading, hull, round, wing, fixed, moving, turn, fuse, mouth, canopy, gear, wheel, strut, fold, airscrew, flap, done} = airframe(1.4, MW);
+const B = part(), PI = Math.PI, X0 = 2.184, ail = {}, props = [], discs = [], es = [], rs = [];
+const HR = 7.46, dirs = {'-1':1, '1':-1};
+// ---- centre wing, straight through from one fuselage to the other, with one long flap
+const wc = wing(1, {le:() => -.80, te:() => 2.17, y:() => -.41, t:() => .15, inc:() => 1});
+fixed(B, wc, [[-2.18,-1.64,1,1],[-1.64,1.64,.77,4],[1.64,2.18,1,1]], {rs:[-1.64,1.64], rd:[-.8,0,.8], spars:[[.2,-1.75,1.75,4],[.55,-1.75,1.75,4]]});
+flap(wc, [-1.62,0,1.62], .77, {cross:[-.8,0,.8], slide:.04});
+for (const s of [-1, 1]) for (const x of [.09,.27,.45]) { const [, y, z] = wc.at(s*x, 0, 0), r = round(s*x, y, [[z+.03,.028],[z-.05,.028]], 10); loft(B, r); mouth(B, r[1], .7); }                // six .50 calibre guns
+// ---- tailplane between the fins, its elevator cut back at the ends to clear the rudders
+const hz = wing(1, {le:() => 6.24, te:x => 7.73 - 1.7*Math.max(0, Math.abs(x) - 1.96), y:() => .914, t:() => .11, camber:false}), hu = x => .99/(1.49 - 1.7*Math.max(0, Math.abs(x) - 1.96));
+fixed(B, hz, [[-2.12,2.12,hu,6]], {rd:[-1.3,0,1.3], spars:[[.25,-2.05,2.05,2]]});
+es.push(moving(hz, [-2.10,-1.96,-1,0,1,1.96,2.10], hu, {cross:[-1.5,1.4], extra:P => { poly(P.A, [hz.at(-.98,1,1), hz.at(-.98,.905,1), hz.at(.36,.905,1), hz.at(.36,1,1)]); poly(P.B, [hz.at(.36,.93,1), hz.at(1.02,.93,1), hz.at(1.02,1,1)]); }}));
+// ---- outer wing: 6° of dihedral, rounded tips
+const w0 = {le:x => -.795 + .0553*(x-2.71), te:x => 2.08 - .188*(x-2.71), y:x => -.41 + .105*(x-X0), t:x => .15 - .007*(x-X0), inc:x => 1 - .3*(x-X0), rib:7.48, tip:7.81}, AH = .828, FH = .785;
+for (const s of [-1, 1]) {
+  const X = s*X0, w = wing(s, w0), at = w.at;
+  fixed(B, w, [[X0,2.72,1,1],[2.72,4.01,FH,3],[4.01,7.44,AH,5],[7.44,7.48,1,1],[7.48,7.81,1,5]], {rs:[4.01,7.48], rd:[2.72,3.4,4.7,5.38,6.1,6.8], spars:[[.2,2.7,7.45,5],[.55,2.7,7.45,5]], tip:true});
+  flap(w, [2.75,3.38,3.98], FH, {cross:[3.38], slide:.04});
+  ail[s] = turn('x', moving(w, [4.04,5.38,7.42], AH, {cross:[4.7,5.38,6.1,6.8], extra:P => { if (s > 0) poly(P.A, [at(4.75,1,1), at(4.75,.92,1), at(5.36,.92,1), at(5.36,1,1)]); }}));
+  lamp(at(7.76,.35,0), s < 0 ? 0xff3b30 : 0x35e06a, .045);
+  for (const x of [4.35, 5.6]) { const [px, py, pz] = at(x,.3,-1); strut(B, [px,py+.04,pz-.12], [px,py-.13,pz-.02], .035, .03, 6); strut(B, [px,py-.13,pz-.24], [px,py-.13,pz+.26], .03, .03, 6); }         // bomb and tank racks
+  // ---- fuselage: spinner back plate, chin intake, then the deep Mustang body tapering to the fin
+  const F = hull([[-3.46,.355,.53,.165,-.17,1,1],[-3.33,.375,.545,.14,-.33,1,1],[-2.82,.435,.615,.08,-.52,.95,.95],[-2.31,.465,.675,0,-.635,.92,.9],[-1.8,.477,.725,-.06,-.68,.9,.86],[-.79,.483,.84,-.10,-.73,.9,.84],[.1,.483,.82,-.10,-.73,.9,.84],[.74,.48,.81,-.10,-.73,.9,.84],
+    [1.3,.465,.835,-.09,-.725,.9,.84],[1.95,.44,.866,-.07,-.70,.92,.86],[3.48,.375,.757,.01,-.575,.95,.9],[4.29,.32,.665,.06,-.41,.95,.95],[5.36,.245,.535,.11,-.25,1,1],[6.55,.135,.385,.13,-.08,1,1],[7.2,.07,.31,.14,.02,1,1],[7.45,.05,.28,.15,.055,1,1]], 40, X);
+  fuse(B, F, [-3.46,-3.4,-3.33,-3.1,-2.82,-2.55,-2.31,-2.05,-1.8,-1.45,-1.1,-.79,-.35,.1,.42,.74,1.0,1.3,1.6,1.95,2.4,2.95,3.48,3.9,4.29,4.8,5.36,5.95,6.55,6.9,7.2,7.45],
+    {s:[-3.46,-1.18], d:[-2.45,2.6,3.9,5.2,6.2], ls:[[PI/2,-3.46,-.74,12],[PI/2,1.76,7.45,14],[-PI/2,-3.33,7.45,26],[0,-3.33,7.45,26]], ld:[[.75,-3.33,-1.18,8],[-.6,-3.33,-1.18,8]]});
+  // carburettor intake under the spinner
+  { const c = span(0, PI, 8).map(a => [X + .20*Math.cos(a), -.19 - .13*Math.sin(a), -3.40]); poly(B.S, c, true); patch(fill(c.map(([x, y, z]) => [X + (x-X)*.86, y*.94 - .012, z - .006])), DARK); }
+  for (const q of [-1, 1]) for (let i=0;i<6;i++) { const z = -3.12 + i*.19, x = X + q*(F.fw(z)*.95); strut(B, [x - q*.02,.24,z], [x + q*.065,.215,z+.13], .035, .03, 6); }                                    // six exhaust stacks a side
+  // belly scoop with the radiator and oil cooler, its outlet door behind
+  const S = hull([[-.03,.39,-.80,-.86,-1.07,1,.8],[.06,.43,-.68,-.84,-1.11,1,.8],[.35,.465,-.58,-.80,-1.125,1,.8],[.9,.47,-.5,-.76,-1.12,1,.8],[1.95,.42,-.45,-.68,-1.02,1,.85],[2.9,.345,-.40,-.56,-.82,1,.9],[3.73,.27,-.33,-.46,-.645,1,.95]], 28, X);
+  fuse(B, S, [-.03,.01,.06,.18,.35,.6,.9,1.4,1.95,2.4,2.9,3.3,3.73], {s:[.06,3.73], d:[.9,2.95], ls:[[-PI/2,.06,3.73,14],[-.5,.06,3.73,14]]}); mouth(B, S.ring(-.03), .9); mouth(B, S.ring(3.73), .85);
+  // canopy: a flat-paned windscreen, then the sliding bubble
+  const H = canopy(B, [[-.72,.13,.875,.80,.70],[-.50,.25,1.0,.70,.58],[-.28,.325,1.125,.63,.5],[.1,.35,1.225,.61,.48],[.43,.345,1.255,.62,.5],[.94,.29,1.23,.68,.55],[1.35,.20,1.10,.74,.6],[1.65,.095,.945,.79,.65],[1.78,.03,.875,.83,.7]], [-.72,-.62,-.5,-.38,-.28,-.1,.1,.26,.43,.68,.94,1.15,1.35,1.5,1.65,1.78], {a:.12, fr:[-.28,-.22], cx:X});
+  for (const q of [1.05, PI-1.05]) poly(B.S, [-.72,-.62,-.5,-.38,-.28].map(z => H.at(z, q)));
+  { const p = [X, .62, .32]; strut(B, p, [X, .98, .42], .15, .11, 8); }                                                                                                                             // seat and headrest
+  strut(B, [X,.84,2.15], [X,1.22,2.3], .016, .008, 6);                                                                                                                                      // whip aerial
+  // ---- fin with its long dorsal fillet; the rudder runs down behind the end of the body
+  const ys = [.06,.14,.35,.60,1.0,1.5,2.0,2.27,2.38,2.44,2.465], fl = curve(ys, [5.7,5.74,5.82,5.93,6.15,6.40,6.655,6.80,6.88,6.97,7.09]), ft = curve(ys, [7.55,7.72,7.90,7.95,7.87,7.80,7.745,7.72,7.66,7.50,7.32]);
+  const f = wing(1, {up:true, le:fl, te:ft, t:() => .085, camber:false, map:([x, y, z]) => [x + X, y, z]}), hf = y => (HR - fl(y))/(ft(y) - fl(y));
+  fixed(B, f, [[.12,2.27,hf,10],[2.27,2.465,1,5]], {rs:[2.27], rd:[1.35,1.85], spars:[[.3,.45,2.25,6]], tip:true});
+  rs.push(moving(f, [.07,.14,.35,.6,.9,1.25,1.65,2.0,2.25], hf, {key:'y', cross:[.4,.75,1.2,1.6,1.95], extra:P => { for (const v of [1, -1]) poly(P.A, [f.at(1.02,1,v), f.at(1.02,.90,v), f.at(1.78,.88,v), f.at(1.78,1,v)]); }}));
+  { const d = [[3.5,0],[4.3,.17],[5.1,.36],[5.75,.50],[6.0,.61],[6.2,.80]].map(([z, u]) => { const y = F.ft(z) - .05, t = F.ft(z) + u; return [[X+.075,y,z],[X+.045,(y+t)/2,z],[X+.012,t,z],[X-.012,t,z],[X-.045,(y+t)/2,z],[X-.075,y,z]]; }); loft(B, d); poly(B.S, d.map(r => [X, r[2][1], r[2][2]])); }
+  lamp([X,2.37,7.68], 0xffffff, .03);
+  // ---- main leg hung under the outer side of the fuselage, one wheel, folding inward; tailwheel folding forward
+  { const x = s*2.63, wx = x; gear({at:[x,-.50,-.60], end:[wx,-1.49,-.81], r:.38, w:.23, dx:[-s*.10], s:.065, to:[-s,0,0], lift:[0,.03,0], doors:[[x+s*.09, [[-.80,-.62],[-.46,-.62],[-.56,-1.36],[-.94,-1.36]]]]}); }
+  fold(P => { strut(P, [X,-.02,6.10], [X,-.20,6.32], .05, .04, 8); for (const q of [-.075,.075]) strut(P, [X+q,-.16,6.28], [X+q,-.24,6.37], .02, .016, 6); wheel(P, X, -.24, 6.37, .20, .11, 16); }, [X,-.02,6.10], [X,-.24,6.37], [0,.1,-1], [0,.10,0]);
+  // ---- four-blade Aeroproducts propeller, 3.35 m across; the right one is a mirror image and turns the other way
+  const [g, d] = airscrew([X,.17,-3.65], 4, [.30,.5,.8,1.15,1.45,1.62,1.676], [.22,.29,.34,.34,.29,.20,.09], 4.0, [[.185,.352],[.05,.345],[-.10,.30],[-.26,.225],[-.40,.135],[-.49,.05],[-.52,.004]]);
+  if (s > 0) g.scale.x = -1; g.userData.dir = dirs[s]; g.rotation.z = .35; props.push(g); discs.push(d);
+}
+finish(B, plane); heading(0, -90, 8.2, .5);
+return done({ail, elev:turn('x', ...es), rud:turn('y', ...rs), props, discs});
+}
+// ---------- the Northrop T-38A Talon (metres; nose toward -Z, wheels touch y = -1.54) ----------
+// 14.1 m long with the nose boom, 7.7 m span, 15.8 m² wing: a slim two-seater with one long canopy and a spine running back from it, small
+// side intakes, a body pinched at the waist (area rule), a thin wing with square tips and no leading-edge extensions, two little J85s side by
+// side, an all-moving tailplane set low and one tall fin whose rudder fills only the lower half. Measured off a three-view drawing
+function buildT38() {
+WIRES = []; LEGS = [];
+const TW_ = 0xe8ecf2, {plane, DARK, span, part, loft, along, finish, patch, fill, lamp, heading, hull, box, round, wing, fixed, slab, moving, turn, fuse, shell, mouth, nozzle, canopy, gear, flap, strut, done} = airframe(1.3, TW_);
+const B = part(), PI = Math.PI, ail = {}, TS = [];
+// ---- forward fuselage, running back between the intakes
+const F = hull([[-7.73,.02,-.21,-.23,-.25],[-7.6,.078,-.155,-.23,-.31],[-7.32,.17,-.093,-.23,-.37],[-6.84,.285,.027,-.20,-.455,.95,.9],[-6.34,.375,.126,-.17,-.51,.9,.85],[-5.6,.46,.285,-.13,-.548,.85,.78],[-5.0,.505,.36,-.10,-.568,.8,.7],
+  [-3.9,.526,.47,-.05,-.555,.72,.62],[-2.41,.526,.54,0,-.504,.7,.6],[-1.4,.526,.53,0,-.47,.7,.6],[.1,.50,.42,0,-.40,.75,.65]], 40);
+fuse(B, F, [-7.73,-7.7,-7.6,-7.48,-7.32,-7.1,-6.84,-6.6,-6.34,-5.95,-5.6,-5.3,-5.0,-4.45,-3.9,-3.2,-2.41,-1.9,-1.4,-.6,.1], {s:[-6.84], d:[-7.32,-5.4,-3.9], ls:[[PI/2,-7.73,-5.6,8],[-PI/2,-7.73,.1,20]], ld:[[.62,-6.84,-2.2,12],[-.62,-6.84,-2.2,12]]});
+strut(B, [0,-.135,-7.35], [0,-.135,-8.4], .022, .01, 8);                                                                                      // air data boom
+// one long canopy over both seats, windscreen frame and the bow between the cockpits
+canopy(B, [[-5.6,.10,.29,.27,.2],[-5.45,.26,.37,.28,.2],[-5.1,.36,.55,.31,.2],[-4.78,.40,.717,.34,.2],[-4.3,.42,.87,.39,.25],[-3.87,.435,.98,.43,.3],[-3.24,.44,1.03,.49,.3],[-2.72,.44,1.035,.53,.3],[-2.1,.43,1.008,.55,.35]],
+  [-5.6,-5.53,-5.45,-5.3,-5.1,-4.95,-4.78,-4.55,-4.3,-4.08,-3.87,-3.55,-3.24,-2.98,-2.72,-2.4,-2.1], {a:.10, fr:[-4.76,-4.68,-3.30,-3.23]});
+for (const z of [-3.62, -2.42]) strut(B, [0,.45,z-.06], [0,.80,z+.08], .17, .11, 8);                                                                                    // the two seats
+// ---- spine from the canopy back to the fin
+const S = hull([[-2.1,.43,1.008,.55,.35],[-1.66,.41,.975,.52,.3],[-1.41,.405,.953,.5,.3],[-.97,.385,.904,.48,.25],[0,.345,.80,.42,.25],[1.0,.26,.69,.36,.25],[1.8,.175,.64,.34,.3],[2.3,.12,.62,.36,.3],[2.85,.065,.58,.40,.3]], 24);
+fuse(B, S, [-2.1,-1.9,-1.66,-1.41,-.97,-.5,0,.5,1.0,1.4,1.8,2.05,2.3,2.6,2.85], {s:[-2.1], d:[-1.44,-.52,.42,1.3], ls:[[PI/2,-2.1,2.1,12]], ld:[[.12,-2.1,2.6,12]]});
+// ---- engine bay: waisted at the wing, swelling round the engines, then tapering to the nozzles
+const M = hull([[-.9,.815,.25,-.04,-.39,.75,.7],[0,.69,.315,-.03,-.415,.75,.7],[.53,.646,.34,-.02,-.416,.75,.7],[1.0,.675,.36,-.01,-.416,.75,.7],[1.8,.75,.385,0,-.405,.7,.65],[2.4,.76,.405,.01,-.39,.7,.65],[2.9,.745,.42,.02,-.375,.7,.65],[3.3,.71,.43,.03,-.36,.7,.65],[3.8,.665,.438,.04,-.334,.7,.65],
+  [4.83,.575,.405,.07,-.274,.72,.7],[5.16,.54,.378,.08,-.235,.75,.72],[5.4,.504,.35,.085,-.186,.75,.75]], 40);
+fuse(B, M, [-.9,-.45,0,.25,.53,.77,1.0,1.4,1.8,2.1,2.4,2.65,2.9,3.1,3.3,3.55,3.8,4.3,4.83,5.0,5.16,5.4], {s:[5.4], d:[1.0,2.94,5.16], ls:[[PI/2,2.9,5.4,8],[-PI/2,.1,5.4,14]], ld:[[.8,-.3,5.16,14],[-.8,-.3,5.16,14]]});
+poly(B.D, [[-.665,.10,3.9],[-.55,.38,4.5],[-.2,.42,4.72],[0,.42,4.75],[.2,.42,4.72],[.55,.38,4.5],[.665,.10,3.9]]);                                         // edge of the tail section that slides off for engine work
+for (const x of [-.24, .24]) nozzle(B, x, .085, [[5.34,.245],[5.52,.238],[5.74,.205]], {n:20, petals:10, depth:.4, hot:true});
+// ---- wing: thin, unswept trailing edge, square tips
+const w0 = {le:x => -.97 + .6095*(x-.843), te:x => 1.81 - .0875*(x-.761), y:() => -.235, t:() => .048, camber:false}, FH = .752, AH = .686;
+for (const s of [-1, 1]) {
+  // intake: a D-shaped mouth standing off the body behind a splitter plate, raked back toward the bottom
+  const D = (z, xi, xo, yt, yb, k = 0) => span(-PI/2, PI/2, 12).map(a => { const c = Math.max(0, Math.cos(a)), q = Math.sin(a), y = (yt+yb)/2 + (yt-yb)/2*Math.sign(q)*Math.abs(q)**.9; return [s*(xi + (xo-xi)*c**.75), y, z + k*(yt-y)]; });
+  const dk = [D(-2.28,.585,.88,.15,-.30,.58), D(-2.1,.57,.905,.19,-.33,.45), D(-1.7,.48,.905,.225,-.365,.2), D(-1.3,.38,.875,.25,-.385), D(-.75,.3,.80,.28,-.40), D(-.1,.2,.695,.305,-.41)];
+  shell(B, dk, {ks:[0, 12], kd:[6], rd:[3], rs:[0]}); mouth(B, dk[0], .9);
+  { const p = [[s*.555,.17,-2.38],[s*.555,-.02,-2.44],[s*.555,-.30,-2.12],[s*.545,-.30,-1.8],[s*.545,.17,-1.8]]; poly(B.S, p, true); patch(fill(p), 0x18212e); }
+  F.pane(B.D, box(-3.95,-3.62,.10,.32,.05), s, 2); F.pane(B.D, box(-5.75,-5.6,-.16,-.05,.03), s, 2);
+  M.pane(B.D, box(1.85,2.25,-.16,.24,.04), s, 2);
+  const w = wing(s, w0), at = w.at;
+  fixed(B, w, [[.45,.72,1,1],[.72,1.92,FH,2],[1.92,2.72,AH,2],[2.72,3.845,1,2]], {rs:[.72,1.92,2.72,3.845], rd:[1.3,2.3,3.16], spars:[[.14,.8,3.16,4],[.45,.8,3.8,4]]});
+  flap(w, [.78,1.35,1.89], FH, {cross:[1.35]});
+  ail[s] = turn('x', moving(w, [1.95,2.35,2.70], AH, {cross:[2.35]}));
+  lamp(at(3.84,.45,0), s < 0 ? 0xff3b30 : 0x35e06a, .035); lamp([s*.80,-.10,-1.55], s < 0 ? 0xff3b30 : 0x35e06a, .025);
+  // all-moving tailplane, drooped a little
+  const h = wing(s, {le:x => 3.33 + .66*(x-.717), te:x => 4.85 - .052*(x-.586), y:x => -.27 - .115*(x-.6), t:() => .042, camber:false});
+  TS.push(slab(h, [.60,1.1,1.6,2.125], [s*.60,-.27,4.25], [s*2.125,-.445,4.25], 'x', {rd:[1.1,1.6], spars:[.3]}));
+  // main leg: folds inward into the wing root and body, its door outboard
+  gear({at:[s*1.52,-.30,.47], end:[s*1.52,-1.30,.51], r:.24, w:.13, dx:[s*.07], s:.05, to:[-s,0,0], lift:[0,.02,0], brace:[s*1.22,-.27,.47], doors:[[s*1.65, [[.48,-.30],[.93,-.40],[.81,-.575],[.68,-1.22],[.39,-1.27],[.22,-1.01]]]]});
+}
+// ---- fin: rudder in the lower half only, a flat cap on top, curving up out of the spine
+const fl = y => 2.31 + .707*(y-.42), ft = y => 5.12 - .275*(y-.39), f = wing(1, {up:true, le:fl, te:ft, t:y => .05 - .008*(y-.4), camber:false}), hf = y => (4.40 - fl(y))/(ft(y) - fl(y));
+fixed(B, f, [[.40,1.40,hf,4],[1.40,2.52,1,4]], {rs:[1.40], rd:[1.02,1.52,2.24], spars:[[.17,.55,2.24,4]]});
+const rd = moving(f, [.43,.75,1.08,1.38], hf, {key:'y', cross:[.75,1.08]});
+{ const c = [-.014, .014].map(k => span(0, 2*PI, 18).slice(0, 18).map(a => [.093*Math.cos(a), 2.53 + k, 4.22 + .42*Math.sin(a)])); loft(B, c); poly(B.S, c[1], true); }
+{ const d = [[1.9,0],[2.15,.02],[2.35,.09],[2.5,.17],[2.62,.27],[2.75,.43]].map(([z, u]) => { const y = S.ft(z) - .05, t = S.ft(z) + u; return [[.06,y,z],[.035,(y+t)/2,z],[.012,t,z],[-.012,t,z],[-.035,(y+t)/2,z],[-.06,y,z]]; }); loft(B, d); poly(B.S, d.map(r => [0, r[2][1], r[2][2]])); }
+strut(B, [0,1.46,4.86], [0,1.46,4.93], .02, .015, 6); lamp([0,2.05,4.68], 0xffffff, .03); lamp([0,-.44,.9], 0xff3b30, .035);
+// speed brakes under the belly, blade aerials
+for (const s of [-1, 1]) poly(B.D, [[s*.05,-.425,-.15],[s*.34,-.415,-.15],[s*.32,-.415,.5],[s*.05,-.425,.5]], true);
+poly(B.S, [[0,.96,-1.52],[0,1.02,-1.48],[0,1.02,-1.43],[0,.95,-1.40]]); poly(B.S, [[0,-.53,-3.55],[0,-.61,-3.52],[0,-.61,-3.46],[0,-.53,-3.44]]);
+// nose leg, one wheel, folding forward
+gear({at:[0,-.50,-5.50], end:[0,-1.33,-5.51], r:.21, w:.10, dx:[.01], s:.045, to:FWD, lift:[0,.22,0], brace:[0,-.52,-5.05], doors:[[.12, [[-5.75,-.56],[-5.35,-.57],[-5.30,-.88],[-5.45,-.88]]],[-.12, [[-5.75,-.56],[-5.35,-.57],[-5.30,-.88],[-5.45,-.88]]]]});
+finish(B, plane); heading(-.05, -130, 8, .5);
+return done({ail, elev:turn('x', ...TS), rud:turn('y', rd), props:[], discs:[]});
+}
 // ---------- the Lancair Columbia 400 (metres; nose toward -Z, wheels touch y = -1.2) ----------
 // 7.68 m long, 11.0 m span, 2.74 m tall, 13.1 m² wing, three-blade 1.98 m propeller: an all-composite four-seater, fast for a fixed-gear
 // airplane. Low wing with a drooped leading edge outboard, so the ailerons keep working past the stall at the root; doors hinged in the
@@ -2292,28 +2415,28 @@ const AC = {
   c130: {id:'c130', pa:10, nmax:3, pt:.3, name:'C-130 Hercules', model:buildC130(), vapp:61.7, gear:2.8, wheels:{L:v3([-2.17,-2.8,1.37]), R:v3([2.17,-2.8,1.37]), N:v3([0,-2.8,-9.1])}, tips:[v3([-20.2,2.74,0]), v3([20.2,2.74,0])],
           roll:.45, decel:3.6, rudMax:35, cam:[9,50,3,90], ref:44},       // 120 kt approach, slow roll, reverse thrust on the ground; a tactical
           // airlifter: 3 g, and pitches more like a light twin than an airliner
-  f18:  {id:'f18', pfast:220, name:'McDonnell Douglas F/A\u201118 Hornet', model:buildF18(), vapp:72, gear:2.1, wheels:{L:v3([-1.56,-2.1,1.72]), R:v3([1.56,-2.1,1.72]), N:v3([0,-2.1,-3.7])}, tips:[v3([-6.1,-.05,3.8]), v3([6.1,-.05,3.8])],
+  f18:  {id:'f18', pa:42, snap:6.5, pt:0.09, pfast:220, name:'McDonnell Douglas F/A\u201118 Hornet', model:buildF18(), vapp:72, gear:2.1, wheels:{L:v3([-1.56,-2.1,1.72]), R:v3([1.56,-2.1,1.72]), N:v3([0,-2.1,-3.7])}, tips:[v3([-6.1,-.05,3.8]), v3([6.1,-.05,3.8])],
           roll:2.6, decel:3.0, rudMax:30, cam:[3.2,22,1,45], ref:18},    // 140 kt approach, very quick roll, low-slung wingtips
-  f15:  {id:'f15', pfast:190, name:'McDonnell Douglas F\u201115 Eagle', model:buildF15(), vapp:74.6, gear:2.0, wheels:{L:v3([-1.43,-2.0,1.6]), R:v3([1.43,-2.0,1.6]), N:v3([0,-2.0,-3.8])}, tips:[v3([-6.52,.47,4.0]), v3([6.52,.47,4.0])],
+  f15:  {id:'f15', pa:36, snap:6, pt:0.1, pfast:190, name:'McDonnell Douglas F\u201115 Eagle', model:buildF15(), vapp:74.6, gear:2.0, wheels:{L:v3([-1.43,-2.0,1.6]), R:v3([1.43,-2.0,1.6]), N:v3([0,-2.0,-3.8])}, tips:[v3([-6.52,.47,4.0]), v3([6.52,.47,4.0])],
           rot:.17, roll:2.4, decel:3.0, rudMax:30, cam:[3.4,24,1,48], ref:19},    // 145 kt approach, quick roll, high wing clears the runway better
   b747: {id:'b747', name:'Boeing 747', model:build747(), vapp:74.6, gear:5.3, wheels:{L:v3([-5.5,-5.3,2.0]), R:v3([5.5,-5.3,2.0]), N:v3([0,-5.3,-25.2])}, tips:[v3([-31.1,1.87,15]), v3([31.1,1.87,15])], rot:.16,
           roll:.35, decel:3.8, rudMax:30, cam:[16,95,5,160], ref:80},       // 145 kt approach, very slow roll, wingtips touch past about 12° of bank
   sr71: {id:'sr71', name:'SR-71 Blackbird', model:buildSR71(), vapp:82.3, nmax:3.5, pa:9,          // 3.5 g airframe limit; a long, heavy airplane, slower in pitch than the fighters
          gear:2.2, wheels:{L:v3([-2.55,-2.2,3.0]), R:v3([2.55,-2.2,3.0]), N:v3([0,-2.2,-8.5])}, tips:[v3([-8.47,-.1,11]), v3([8.47,-.1,11])],
           rot:.11, roll:1.6, decel:4.2, rudMax:20, cam:[6.5,34,1.5,60], ref:26},     // 160 kt approach, the fastest; the drag chute does much of the stopping
-  f22:  {id:'f22', pfast:240, name:'F-22 Raptor', model:buildF22(), vapp:69.4, gear:2.0, wheels:{L:v3([-1.62,-2.0,1.6]), R:v3([1.62,-2.0,1.6]), N:v3([0,-2.0,-4.45])}, tips:[v3([-6.78,.06,3.2]), v3([6.78,.06,3.2])],
+  f22:  {id:'f22', pa:48, snap:7, pt:0.09, pfast:240, name:'F-22 Raptor', model:buildF22(), vapp:69.4, gear:2.0, wheels:{L:v3([-1.62,-2.0,1.6]), R:v3([1.62,-2.0,1.6]), N:v3([0,-2.0,-4.45])}, tips:[v3([-6.78,.06,3.2]), v3([6.78,.06,3.2])],
           roll:2.6, decel:3.0, rudMax:30, cam:[3.4,23,1,46], ref:18},     // 135 kt approach, very quick roll
-  yf23: {id:'yf23', pfast:200, name:'Northrop YF-23', model:buildYF23(), vapp:72, gear:1.9, wheels:{L:v3([-1.75,-1.9,1.6]), R:v3([1.75,-1.9,1.6]), N:v3([0,-1.9,-5.6])}, tips:[v3([-6.65,.07,1.5]), v3([6.65,.07,1.5])],
+  yf23: {id:'yf23', pa:42, snap:6.5, pt:0.09, pfast:200, name:'Northrop YF-23', model:buildYF23(), vapp:72, gear:1.9, wheels:{L:v3([-1.75,-1.9,1.6]), R:v3([1.75,-1.9,1.6]), N:v3([0,-1.9,-5.6])}, tips:[v3([-6.65,.07,1.5]), v3([6.65,.07,1.5])],
           roll:2.5, decel:3.0, rudMax:25, cam:[3.6,24,1,48], ref:19},     // 140 kt approach, very quick roll; the two big tails do both pitch and yaw
   u2:   {id:'u2', name:'Lockheed U-2', model:buildU2(), vapp:41.2, gear:1.85, wheels:{M:v3([0,-1.85,-.8]), T:v3([0,-1.85,5.9])}, tips:[v3([-15.75,-.02,1.1]), v3([15.75,-.02,1.1])],
           rot:.06, roll:.5, decel:2.2, rudMax:25, cam:[5,33,1.5,58], ref:22},     // 80 kt; glider wing, slow roll; two wheels in line, so a skid under each wingtip touches past ~7° of bank
-  av8b: {id:'av8b', name:'AV-8B Harrier II', model:buildAV8B(), vapp:51.4, gear:1.75, wheels:{M:v3([0,-1.75,1.0]), N:v3([0,-1.75,-3.4]), L:v3([-2.62,-1.6,.95]), R:v3([2.62,-1.6,.95])}, tips:[v3([-4.62,-.06,2.2]), v3([4.62,-.06,2.2])],
+  av8b: {id:'av8b', pa:42, snap:6.5, pt:0.1, name:'AV-8B Harrier II', model:buildAV8B(), vapp:51.4, gear:1.75, wheels:{M:v3([0,-1.75,1.0]), N:v3([0,-1.75,-3.4]), L:v3([-2.62,-1.6,.95]), R:v3([2.62,-1.6,.95])}, tips:[v3([-4.62,-.06,2.2]), v3([4.62,-.06,2.2])],
           roll:2.2, decel:2.6, rudMax:25, cam:[2.8,18,1,36], ref:14},      // 100 kt slow landing, nozzles down; outriggers touch first if banked
-  ef2000: {id:'ef2000', pfast:250, name:'Eurofighter Typhoon', model:buildEF2000(), vapp:72, gear:1.9, wheels:{L:v3([-1.7,-1.9,1.6]), R:v3([1.7,-1.9,1.6]), N:v3([0,-1.9,-3.6])}, tips:[v3([-5.47,-.2,5.2]), v3([5.47,-.2,5.2])],
+  ef2000: {id:'ef2000', pa:46, snap:7, pt:0.09, pfast:250, name:'Eurofighter Typhoon', model:buildEF2000(), vapp:72, gear:1.9, wheels:{L:v3([-1.7,-1.9,1.6]), R:v3([1.7,-1.9,1.6]), N:v3([0,-1.9,-3.6])}, tips:[v3([-5.47,-.2,5.2]), v3([5.47,-.2,5.2])],
           roll:2.7, decel:3.0, rudMax:30, cam:[3.3,22,1,45], ref:17},     // 140 kt approach, very quick roll; canards pitch it
-  x29:  {id:'x29', pfast:200, name:'Grumman X-29', model:buildX29(), vapp:77.2, gear:1.6, wheels:{L:v3([-1.3,-1.6,1.7]), R:v3([1.3,-1.6,1.7]), N:v3([0,-1.6,-4.2])}, tips:[v3([-4.15,.1,.4]), v3([4.15,.1,.4])],
+  x29:  {id:'x29', pa:42, snap:7, pt:0.09, pfast:200, name:'Grumman X-29', model:buildX29(), vapp:77.2, gear:1.6, wheels:{L:v3([-1.3,-1.6,1.7]), R:v3([1.3,-1.6,1.7]), N:v3([0,-1.6,-4.2])}, tips:[v3([-4.15,.1,.4]), v3([4.15,.1,.4])],
           roll:2.8, decel:3.4, rudMax:30, cam:[3,20,1,42], ref:15},     // 150 kt approach, the quickest roll in the game
-  f117: {id:'f117', name:'F-117 Nighthawk', model:buildF117(), vapp:79.7, gear:1.75, wheels:{L:v3([-2.25,-1.75,.95]), R:v3([2.25,-1.75,.95]), N:v3([0,-1.75,-5.6])}, tips:[v3([-6.6,0,6.4]), v3([6.6,0,6.4])],
+  f117: {id:'f117', pa:24, snap:4.5, pt:0.12, name:'F-117 Nighthawk', model:buildF117(), vapp:79.7, gear:1.75, wheels:{L:v3([-2.25,-1.75,.95]), R:v3([2.25,-1.75,.95]), N:v3([0,-1.75,-5.6])}, tips:[v3([-6.6,0,6.4]), v3([6.6,0,6.4])],
           roll:1.4, decel:4.0, rudMax:25, cam:[4,30,1.5,55], ref:22},     // 155 kt approach, rather sluggish roll; drag chute on touchdown
   b52:  {id:'b52', name:'B-52 Stratofortress', model:buildB52(), vapp:69.4, gear:3.4, wheels:{N:v3([0,-3.4,-9]), M:v3([0,-3.4,5]), L:v3([-22.2,-3.1,13]), R:v3([22.2,-3.1,13])}, tips:[v3([-28.2,-.7,17]), v3([28.2,-.7,17])],
           roll:.3, decel:3.6, rudMax:25, cam:[24,92,4,150], ref:72, crabGear:20},  // 135 kt; slowest roll; gear swivels to land crabbed
@@ -2337,24 +2460,28 @@ const AC = {
           rot:.06, roll:.6, decel:1.8, rudMax:25, cam:[2.5,19,1,30], ref:11},       // 35 kt; the big propellers strike first, ~12° of bank; at 35 kt a crosswind makes a big crab angle
   stipa: {id:'stipa', name:'Caproni Stipa', model:buildStipa(), vapp:21.6, gear:1.51, wheels:{L:v3([-1.06,-1.51,-.49]), R:v3([1.06,-1.51,-.49]), T:v3([0,-1.51,3.51])}, tips:[v3([-7.17,-.01,.13]), v3([7.17,-.01,.13])],
           rot:.06, roll:.8, decel:1.8, rudMax:30, cam:[3.2,16,1,30], ref:11},       // 42 kt, for the 37 kt (68 km/h) landing speed it was known for; slow, very stable; rudder and elevators in the propwash
-  bf109: {id:'bf109', name:'Messerschmitt Bf\u00a0109', model:buildBf109(), vapp:50, gear:1.75, wheels:{L:v3([-1.03,-1.75,-.92]), R:v3([1.03,-1.75,-.92]), T:v3([0,-.43,5.32])}, tips:[v3([-4.96,.15,.25]), v3([4.96,.15,.25])],
+  bf109: {id:'bf109', pa:38, snap:6, pt:0.1, name:'Messerschmitt Bf\u00a0109', model:buildBf109(), vapp:50, gear:1.75, wheels:{L:v3([-1.03,-1.75,-.92]), R:v3([1.03,-1.75,-.92]), T:v3([0,-.43,5.32])}, tips:[v3([-4.96,.15,.25]), v3([4.96,.15,.25])],
           rot:.2, sit:.209, roll:2.0, decel:2.2, rudMax:30, cam:[2.9,16.5,1,32], ref:12},    // 97 kt; sits back 12° on its tailwheel, the tail flies up in the takeoff run; narrow track
+  f82: {id:'f82', pa:32, snap:5.5, pt:0.12, name:'North American F\u201182 Twin\u00a0Mustang', model:buildF82(), vapp:57.6, nmax:7, gear:1.87, wheels:{L:v3([-2.53,-1.87,-.81]), R:v3([2.53,-1.87,-.81]), T:v3([0,-.44,6.37])}, tips:[v3([-7.8,.18,.3]), v3([7.8,.18,.3])],
+          rot:.19, sit:.196, roll:1.6, decel:2.4, rudMax:28, cam:[4,24,1.2,46], ref:18},    // 112 kt, 1.3 × an estimated 86 kt stall; sits back 11° on its two tailwheels; wide track
   beluga: {id:'beluga', name:'Airbus Beluga', model:buildBeluga(), vapp:69.5, gear:5.2, wheels:{L:v3([-4.8,-5.2,2.6]), R:v3([4.8,-5.2,2.6]), N:v3([0,-5.2,-16.0])},
           tips:[v3([-22.42,.16,6.2]), v3([22.42,.16,6.2]), v3([-9.4,-4.6,-2.5]), v3([9.4,-4.6,-2.5])], rot:.17,
           roll:.4, decel:3.4, rudMax:30, cam:[14,85,5,150], ref:64},       // 135 kt; outsize freighter: slow roll, big side area, engines low under the wing
   coleoptere: {id:'coleoptere', name:'SNECMA Col\u00e9opt\u00e8re', model:buildColeoptere(), vtol:true, vapp:6, gear:4.02, wheels:{R:v3([2.02,0,4.02]), T:v3([0,2.02,4.02]), L:v3([-2.02,0,4.02]), B:v3([0,-2.02,4.02])},
           tips:[], rot:0, roll:1, decel:0, rudMax:0, cam:[9,26,-8,20], ref:9},     // tail-sitter: hovers and lands standing on its tail (stepVTOL)
-  f14:  {id:'f14', name:'Grumman F\u201114 Tomcat', model:buildF14(), vapp:68, gear:2.05, wheels:{L:v3([-2.5,-2.05,1.1]), R:v3([2.5,-2.05,1.1]), N:v3([0,-2.05,-5.9])}, tips:[v3([-9.77,.38,1.7]), v3([9.77,.38,1.7])],
+  f14:  {id:'f14', pa:30, snap:5, pt:0.12, name:'Grumman F\u201114 Tomcat', model:buildF14(), vapp:68, gear:2.05, wheels:{L:v3([-2.5,-2.05,1.1]), R:v3([2.5,-2.05,1.1]), N:v3([0,-2.05,-5.9])}, tips:[v3([-9.77,.38,1.7]), v3([9.77,.38,1.7])],
           rot:.14, roll:2.2, decel:3.2, rudMax:30, cam:[3.4,24,1,48], ref:19},     // 132 kt approach, wings spread; they sweep back with speed (sweep), and the tips go with them
-  f16:  {id:'f16', name:'General Dynamics F\u201116 Fighting Falcon', model:buildF16(), vapp:72, nmax:9, pfast:308, gear:1.95, wheels:{L:v3([-1.18,-1.95,1.9]), R:v3([1.18,-1.95,1.9]), N:v3([0,-1.95,-2.2])}, tips:[v3([-4.95,-.07,2.9]), v3([4.95,-.07,2.9])],
+  f16:  {id:'f16', pa:45, snap:7, pt:0.09, name:'General Dynamics F\u201116 Fighting Falcon', model:buildF16(), vapp:72, nmax:9, pfast:308, gear:1.95, wheels:{L:v3([-1.18,-1.95,1.9]), R:v3([1.18,-1.95,1.9]), N:v3([0,-1.95,-2.2])}, tips:[v3([-4.95,-.07,2.9]), v3([4.95,-.07,2.9])],
           rot:.2, roll:2.6, decel:3.0, rudMax:30, cam:[3.0,21,1,42], ref:15},     // 140 kt approach; 9 g; with the gear up its flight controls let it roll at up to 308°/s (pfast)
   j3:   {id:'j3', name:'Piper J\u20113 Cub', model:buildJ3(), vapp:25, nmax:3.8, gear:1.25, wheels:{L:v3([-.94,-1.25,-.42]), R:v3([.94,-1.25,-.42]), T:v3([0,-.26,4.95])}, tips:[v3([-5.37,.83,.3]), v3([5.37,.83,.3])],
           rot:.18, sit:.182, roll:1.1, decel:1.6, rudMax:25, cam:[2.7,14.5,1,27], ref:11},     // 49 kt approach (56 mph), 38 mph stall; sits back on its tailwheel; a 12 kt crosswind is a quarter of its airspeed
   wright: {id:'wright', name:'Wright Flyer', model:buildWright(), vapp:13.4, pa:12, pt:.2, nmax:2, gear:1.15, wheels:{L:v3([-.8,-1.15,1.0]), R:v3([.8,-1.15,1.0]), N:v3([0,-1.15,-1.8])}, tips:[v3([-6.1,-.79,.3]), v3([6.1,-.79,.3])],
           rot:.1, roll:.8, decel:2.2, rudMax:20, cam:[2.6,15,1,27], ref:11, skids:true, wmax:6},   // 26 kt (30 mph), stalls at 19 kt (lift coefficient 1.2 at 750 lb); wmax: the most wind a restart brings
-  a10:  {id:'a10', pfast:130, nmax:7.33, name:'Fairchild A\u201110 Warthog', model:buildA10(), vapp:66.9, gear:2.0, wheels:{L:v3([-2.63,-2.0,.6]), R:v3([2.63,-2.0,.6]), N:v3([.36,-2.0,-4.8])}, tips:[v3([-8.75,-.1,.3]), v3([8.75,-.1,.3])],
+  a10:  {id:'a10', pa:28, snap:5, pt:0.12, pfast:130, nmax:7.33, name:'Fairchild A\u201110 Warthog', model:buildA10(), vapp:66.9, gear:2.0, wheels:{L:v3([-2.63,-2.0,.6]), R:v3([2.63,-2.0,.6]), N:v3([.36,-2.0,-4.8])}, tips:[v3([-8.75,-.1,.3]), v3([8.75,-.1,.3])],
           roll:1.6, decel:3.0, rudMax:25, cam:[3.6,24,1.2,48], ref:19},    // 130 kt at 30,000 lb; agile but slow
-  f104: {id:'f104', name:'Lockheed F\u2011104 Starfighter', model:buildF104(), vapp:100.3, nmax:7.33, pfast:220, gear:1.55, wheels:{L:v3([-1.37,-1.55,.75]), R:v3([1.37,-1.55,.75]), N:v3([0,-1.55,-3.85])}, tips:[v3([-3.31,-.4,.6]), v3([3.31,-.4,.6])],
+  t38: {id:'t38', name:'Northrop T\u201138 Talon', model:buildT38(), vapp:79.7, nmax:7.33, pa:40, snap:6, pt:.09, gear:1.54, wheels:{L:v3([-1.59,-1.54,.51]), R:v3([1.59,-1.54,.51]), N:v3([0,-1.54,-5.51])}, tips:[v3([-3.845,-.25,1.2]), v3([3.845,-.25,1.2])],
+          rot:.19, roll:2.2, decel:3.0, rudMax:22, cam:[2.7,18.5,1,38], ref:15.5},     // 155 kt with 1,000 lb of fuel left, full flaps
+  f104: {id:'f104', pa:36, snap:6, pt:0.09, name:'Lockheed F\u2011104 Starfighter', model:buildF104(), vapp:100.3, nmax:7.33, pfast:220, gear:1.55, wheels:{L:v3([-1.37,-1.55,.75]), R:v3([1.37,-1.55,.75]), N:v3([0,-1.55,-3.85])}, tips:[v3([-3.31,-.4,.6]), v3([3.31,-.4,.6])],
           rot:.2, roll:2.2, decel:3.6, rudMax:20, cam:[3.0,22,1,44], ref:18},     // 195 kt approach with takeoff flaps (175 kt with full flaps); drag chute on touchdown
   // the orbiter: a glider that comes down a 19° slope at 300 kt, pulls up from 1,750 ft on to a 1.5° slope and lets the speed run off to about
   // 195 kt at the wheels. vapp is the touchdown speed. prof: outer slope °, height (m) where the pull-up starts, height where the inner slope
@@ -2816,6 +2943,8 @@ const FLAP = {
   f22:[20, 250, 1.08, 3, .12], yf23:[20, 250, 1.08, 3, .12], x29:[20, 250, 1.1, 3, .12], av8b:[25, 250, 1.12, 4, .15],      // est
   u2:[20, 130, 1.1, 10, .15], mq9:[15, 120, 1.1, 8, .15], proteus:[15, 110, 1.1, 8, .15], eve:[20, 140, 1.12, 10, .15],      // ratios est; Proteus and Eve est throughout
   bf109:[20, 135, 1.17, 8, .15],                                        // 250 km/h; British wartime tests of a captured 109E
+  f82:[25, 143, 1.25, 8, .2],                                           // half flap (they went to 50°); 165 mph as on the P-51D, ratio est
+  t38:[45, 220, 1.1, 6, .15],                                          // full flap; without flaps it approaches 15 kt faster, hence the ratio; VFE est
   f104:[15, 450, 1.1, 4, .12],                                         // takeoff flaps; ratio est
   a10:[20, 185, 1.1, 5, .15]};                                          // the real ones also go in by themselves at 185 kt; ratio est
 // the wing as it is now: a0 lift at zero angle of attack, as the angle where it stalls, cd what is left of the drag that grows with speed
@@ -2832,7 +2961,7 @@ function flapStep(dt) {
   const a = WG.a0; setFlap(g); if (FREE && st.fwd) st.alpha -= .75*(WG.a0 - a);   // the wing's nose-down pull and the trim take out most of the ballooning, not all
 }
 // free play: full thrust as a fraction of weight; approach thrust is .06 g, so the approach starts at .06/TW
-const TW = {wright:.14, a10:.6, j3:.22, f104:.72, shuttle:0, c400:.3, c337:.32, connie:.26, f16:1.1, f14:.8, coleoptere:1.23, beluga:.4, bf109:.45, stipa:.27, v173:.35, concorde:.42, c172:.25, pa31:.3, c130:.3, f18:.9, f15:1, b747:.42, sr71:.45, f22:1, yf23:1.05, u2:.5, av8b:.9, ef2000:1, x29:.8, f117:.4, b52:.3, g103:0, mq9:.25, eve:.35, b2:.3, proteus:.35};
+const TW = {wright:.14, a10:.6, j3:.22, f104:.72, t38:.65, shuttle:0, c400:.3, c337:.32, connie:.26, f16:1.1, f14:.8, coleoptere:1.23, beluga:.4, bf109:.45, f82:.42, stipa:.27, v173:.35, concorde:.42, c172:.25, pa31:.3, c130:.3, f18:.9, f15:1, b747:.42, sr71:.45, f22:1, yf23:1.05, u2:.5, av8b:.9, ef2000:1, x29:.8, f117:.4, b52:.3, g103:0, mq9:.25, eve:.35, b2:.3, proteus:.35};
 const tw = () => TW[ac.id] ?? .3, thr0 = () => tw() ? Math.min(1, .06/tw()) : 0;
 // the glide path: a straight 3°, or the Shuttle's (prof): a steep outer slope, a steady pull-up, a 1.5° inner slope that eases off over the
 // last 6 m. gamAt: how steep it is with the wheels h above the runway; slopeY: how high it is zz short of the aiming point; slopeD: the reverse
@@ -3086,7 +3215,7 @@ $('tDn').onclick = () => { if (ac.polar) st.ab = Math.min(1, st.ab + .1); else s
 onTap('mLock', () => setMode(false)); onTap('mFree', () => setMode(true));
 // ---------- the aircraft picker: every aircraft turning slowly in its own card, all drawn by the one renderer ----------
 // While it is open the world is not drawn; each frame every card's window onto the canvas behind it gets its own small view
-const PICK = [['aWright','wright'],['aG103','g103'],['aJ3','j3'],['aStipa','stipa'],['aC172','c172'],['aV173','v173'],['aC400','c400'],['aC337','c337'],['aBf109','bf109'],['aPA31','pa31'],['aColeo','coleoptere'],['aMQ9','mq9'],['aProteus','proteus'],['aX29','x29'],['aF104','f104'],['aU2','u2'],['aAV8B','av8b'],['aF16','f16'],['aEF','ef2000'],['aA10','a10'],['aF18','f18'],['aF15','f15'],['aF117','f117'],['aYF23','yf23'],['aF14','f14'],['aF22','f22'],['aEve','eve'],['aSR71','sr71'],['aConnie','connie'],['aC130','c130'],['aShuttle','shuttle'],['aConc','concorde'],['aB52','b52'],['aB2','b2'],['aBeluga','beluga'],['aB747','b747']];   // lightest first, by landing weight (LAT): a new aircraft goes in its place
+const PICK = [['aWright','wright'],['aG103','g103'],['aJ3','j3'],['aStipa','stipa'],['aC172','c172'],['aV173','v173'],['aC400','c400'],['aC337','c337'],['aBf109','bf109'],['aPA31','pa31'],['aColeo','coleoptere'],['aMQ9','mq9'],['aProteus','proteus'],['aT38','t38'],['aX29','x29'],['aF104','f104'],['aU2','u2'],['aAV8B','av8b'],['aF82','f82'],['aF16','f16'],['aEF','ef2000'],['aA10','a10'],['aF18','f18'],['aF15','f15'],['aF117','f117'],['aYF23','yf23'],['aF14','f14'],['aF22','f22'],['aEve','eve'],['aSR71','sr71'],['aConnie','connie'],['aC130','c130'],['aShuttle','shuttle'],['aConc','concorde'],['aB52','b52'],['aB2','b2'],['aBeluga','beluga'],['aB747','b747']];   // lightest first, by landing weight (LAT): a new aircraft goes in its place
 const picker = (() => {
   const scene2 = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 1, 5000);
   const grid = $('pickGrid'), EL = 17*Math.PI/180, HUDS = ['gauges','wind','game','keys','rud'];
@@ -3227,8 +3356,10 @@ const LAT = {
   j3:   [500, 16.6, 10.74, 6.83, .25, .34, -.35, -.07, .05, -.50, -.09, 45, 22, 18, 1, 0],
   wright: [340, 47.4, 12.29, 6.4, .35, .51, -.15, .01, .02, -.50, -.05, 15, 22, 8, 1.5, 0],   // radii of gyration from the inertias published for the 1905 Flyer; the rest est: little fin, drooping wings, strong adverse yaw
   a10:  [13600, 47, 17.53, 16.26, .27, .42, -.90, -.10, .11, -.45, -.20, 65, 16, 25, .2, 1],   // est
+  t38:  [4100, 15.8, 7.7, 14.1, .20, .54, -1.0, -.09, .25, -.32, -.55, 100, 12, 30, .1, 1],   // est; long and thin like the F-104
   f104: [7400, 18.22, 6.63, 16.66, .243, .568, -1.0, -.09, .35, -.285, -.75, 80, 12, 28, .1, 1],   // a needle: tiny roll inertia, huge yaw inertia. est
   shuttle: [100000, 250, 23.79, 37.24, .29, .64, -.90, -.10, .06, -.30, -.35, 30, 9, 12, .1, 1],
+  f82:  [8600, 37.9, 15.62, 12.1, .29, .36, -.75, -.10, .10, -.48, -.17, 60, 16, 24, .5, 0],
   bf109: [2900, 16.05, 9.925, 9.0, .22, .31, -.65, -.09, .08, -.45, -.13, 65, 18, 26, .6, 0],
 };
 // the derivatives of one aircraft; ClA, CnR, ClR and CYR are the full aileron and full right rudder
@@ -3340,9 +3471,16 @@ function flyFree(dt) {
   _s.crossVectors(fwd, up); lateral(dt, V, q*(st.alpha + a0)/K, qp, -G*_s.y, T, (roll || hold1)*cb - qp*sb);
   // elevator → pitch rate: full pull asks for the g limit or just past the stall, whichever comes first; gentle near neutral. The nose
   // can also swing faster than the path can follow, raising the angle of attack, as far as the type's pitch authority allows: about
-  // 20°/s for a fighter, 12°/s for a light airplane, 4°/s for a heavy, slowing as the angle of attack nears the stall
+  // 20°/s for a fighter, 12°/s for a light airplane, 4°/s for a heavy (pa: the type's own), slowing as the angle of attack nears the stall
   const e = inp.p*(.4 + .6*Math.abs(inp.p)), path = G*(Math.min(NMAX(), 1.08*nSt) - 1)/V, ag = lim((ac.roll - .6)/1.6, 0, 1), PA = (ac.pa || 4 + 16*ag)*KA*Math.min(1, q);
-  const full = Math.min(.6, Math.max(.07*Math.min(1, 2*q), path, Math.min(PA, G*(NMAX() - 1)/V, Math.max(0, path) + 3*Math.max(0, AS - st.alpha)))), fullDn = Math.min(.6, Math.max(.6*full, Math.min(PA, 3*Math.max(0, st.alpha - AN))));
+  let full = Math.min(.6, Math.max(.07*Math.min(1, 2*q), path, Math.min(PA, G*(NMAX() - 1)/V, Math.max(0, path) + 3*Math.max(0, AS - st.alpha)))), fullDn = Math.min(.6, Math.max(.6*full, Math.min(PA, 3*Math.max(0, st.alpha - AN))));
+  // snap (the fighters): a powerful tail swings the nose well ahead of the path until the angle of attack for the g limit, or the
+  // stall, is reached; the same downward, to the negative g limit. It quickens with airspeed. Set so the g comes on as fast as the
+  // short-period frequencies measured on the T-38 allow (0.38 Hz at 203 lb/ft² of dynamic pressure, 0.72 at 513; tabled in arXiv 2501.01000)
+  // and worked out for the F-104A from its derivatives in NASA CR-2144 (0.24 Hz at 170 kt, 0.86 at 529); the other types are estimates around those two
+  if (ac.snap) { const aT = Math.min(AS, K*NMAX()/q - a0), aB = Math.max(AN, -K*3/q - a0), kv = Math.min(1, .25 + .39*V/V_APP), k = ac.snap*kv,
+      ap = st.alpha + 1.3*(ac.pt || .12)*(st.pq + (hold - (st.L ?? hold))/V);   // where the angle of attack is heading: eases off before the limit instead of overshooting it
+    full = Math.max(.07*Math.min(1, 2*q), Math.min(PA*kv, Math.max(0, path) + k*Math.max(0, aT - ap))); fullDn = Math.min(PA*kv, Math.max(.05, k*Math.max(0, ap - aB))); }
   st.pq += ((e < 0 ? e*fullDn : e*full) - st.pq)*Math.min(1, dt/(ac.pt || .12 + .43*lim((1.6 - ac.roll)/1.1, 0, 1)));   // pitch inertia: .12 s fighters, .55 s heavies (pt: the type's own)
   const a = st.alpha, past = a > AS ? a - AS : a < AN ? a - AN : 0;
   const cl = past ? ((past > 0 ? AS : AN) + a0)*(1 - .35*Math.min(1, Math.abs(past)/.07)) : a + a0;   // lift fades past the stall
@@ -3618,8 +3756,8 @@ const VSPD = {
   c130:[250,316], connie:[260,294], b52:[360,390], u2:[160,240], sr71:[450,500],        // Constellation 300 and 338 mph; U-2 with gust control up; SR-71 in KEAS
   f16:[500,800], f15:[500,800], f14:[500,790], f18:[500,650], f22:[500,800], ef2000:[500,825], yf23:[500,800], x29:[480,600],   // yellow est but for the F-16; F-14, F-22, Typhoon: Mach 1.2 to 1.25 at sea level; F/A-18: the Super Hornet's; YF-23, X-29 est
   av8b:[470,585], f117:[475,594], b2:[400,500], mq9:[185,230], proteus:[130,160], eve:[160,200],   // yellow est; B-2 and Eve est throughout
-  wright:[30,35], a10:[360,450], j3:[82,106], f104:[500,750], shuttle:[312,333],   // Flyer est; A-10: yellow est; J-3: 122 mph; F-104: 750 kt, yellow est; Shuttle est
-  bf109:[325,405], v173:[95,120], stipa:[58,72], coleoptere:[345,432]};   // yellow est; 109: 750 km/h dive limit; the last three: top speed, no limit published
+  wright:[30,35], a10:[360,450], j3:[82,106], f104:[500,750], t38:[500,710], shuttle:[312,333],   // Flyer est; A-10: yellow est; J-3: 122 mph; F-104: 750 kt, yellow est; T-38 est; Shuttle est
+  bf109:[325,405], f82:[350,439], v173:[95,120], stipa:[58,72], coleoptere:[345,432]};   // yellow est; 109: 750 km/h dive limit; Twin Mustang est, from the P-51D's 505 mph; the last three: top speed, no limit published
 const stallAt = f => { const w = wingAt(f); return ac.vtol ? 0 : V_APP*Math.sqrt((A_TRIM + A0)/(w.as + w.a0))*KTS; }, stallKt = () => stallAt(st.flap);   // where this flight model stalls in level flight; the tail-sitter hangs on its engine
 const TC = {ink:'#e8eef8', dim:'rgba(232,238,248,.6)', bg:'rgba(8,14,28,.42)', box:'#0a1222', red:'#ff4d4d', green:'#3ecf6a', yellow:'#ffd23f', white:'#ffffff', vs:'#7fd4ff', mag:'#ff3df5', pwr:'#c2a02e'};
 const tapeCtx = (c, w, h) => { const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w*d), H = Math.round(h*d);
