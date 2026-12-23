@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 #view{position:fixed;inset:0;touch-action:none;cursor:crosshair}
 #view canvas{display:block;width:100%;height:100%}
 .hud{position:fixed;background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;backdrop-filter:blur(4px);user-select:none}
-#gauges{top:12px;left:12px;display:grid;grid-template-columns:auto auto;gap:2px 14px;font-variant-numeric:tabular-nums}
+#gauges{--gt:12px;top:var(--gt);left:12px;display:grid;grid-template-columns:auto auto;gap:2px 14px;font-variant-numeric:tabular-nums}
 #gauges b{font-weight:600;text-align:right;white-space:nowrap}
 #gauges span{color:var(--dim)}
 #keys{bottom:12px;left:12px;right:12px;margin-inline:auto;max-width:860px;color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
@@ -89,27 +89,28 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #game h1{margin:0;font-size:18px;line-height:1.2;font-weight:600}
 .acsel{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;font:inherit;font-size:13px;min-height:36px;padding:2px 10px;text-align:left}
 .acsel span{color:var(--dim)}.acsel b{flex:1;font-weight:600;line-height:1.25;padding:3px 0}.acsel i{font-style:normal}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:24px;font-size:13px;cursor:pointer}.chk input{width:16px;height:16px;margin:0;accent-color:var(--amber);cursor:pointer}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}.seg[hidden]{display:none}
 .seg button{font:inherit;font-size:13px;min-height:36px;padding:2px 6px}
 .seg button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1a1206;font-weight:600}
-@media(max-width:600px),(max-width:760px) and (min-height:501px){#gauges{top:8px;left:8px}#wind{left:auto;top:8px;right:8px;width:172px;padding:6px 4px;transform:none}#wind .row{font-size:12px;gap:5px}#dial{width:84px;height:84px}#game{top:150px;right:8px;width:172px;padding:8px 9px 9px}#game h1{font-size:15px}.seg button,.acsel{font-size:12px}}
+@media(max-width:600px),(max-width:760px) and (min-height:501px){#gauges{--gt:8px;left:8px}#wind{left:auto;top:8px;right:8px;width:172px;padding:6px 4px;transform:none}#wind .row{font-size:12px;gap:5px}#dial{width:84px;height:84px}#game{top:150px;right:8px;width:172px;padding:8px 9px 9px}#game h1{font-size:15px}.seg button,.acsel,.chk{font-size:12px}}
 /* phones, upright or on their side: a small, tight stats panel */
 @media(max-width:600px),(max-width:760px) and (min-height:501px),(max-height:500px){#gauges{font-size:11px;line-height:1.35;gap:1px 8px;padding:7px 9px;border-radius:8px}}
-/* phones: the stats panel is a drawer that slides up out of the way, leaving a tab to pull it back down */
-.drw{display:none}
+/* the stats panel is a drawer that slides up out of the way, leaving a tab to pull it back down */
+#gauges{transition:transform .25s ease}
+.drw{position:absolute;top:calc(100% + 2px);font:600 12px/1 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:0 0 8px 8px;min-height:28px;min-width:44px;padding:5px 10px;cursor:pointer;backdrop-filter:blur(4px);white-space:nowrap}
+#gauges .drw{left:6px}
+#gauges.shut{transform:translateY(calc(-100% - var(--gt)))}
+#gauges.shut>:not(.drw){visibility:hidden;transition:visibility 0s .25s}
 /* head-up tapes: airspeed at the left edge, altitude at the right, compass at the top; placeTapes() fits them round the panels */
 .tape{position:fixed;pointer-events:none;display:block}.picking .tape{visibility:hidden}
+.noAvi .tape{display:none}
+#tGs,#tLoc{opacity:0;border-radius:4px;transition:opacity .25s}#tGs.on,#tLoc.on{opacity:1}
 #tHdg{top:10px;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 830px));height:44px}
 #gauges,#wind,#game{z-index:1}#msg,#stick{z-index:2}
 @media(max-width:1149px){#tHdg{width:min(300px,calc(100vw - 580px))}#wind{top:62px}#msg{top:max(30%,260px)}}
 @media(min-width:1150px) and (min-height:501px){#wind{left:auto;right:274px;transform:none}}
-@media(max-width:600px),(max-width:760px) and (min-height:501px),(max-height:500px){
-  #gauges{transition:transform .25s ease}
-  .drw{display:block;position:absolute;top:calc(100% + 2px);font:600 12px/1 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:0 0 8px 8px;min-height:28px;min-width:44px;padding:5px 10px;cursor:pointer;backdrop-filter:blur(4px);white-space:nowrap}
-  #gauges .drw{left:6px}
-  #gauges.shut{transform:translateY(calc(-100% - 8px))}
-  #gauges.shut>:not(.drw){visibility:hidden;transition:visibility 0s .25s}}
-@media(max-height:500px){#keys .k,#game h1{display:none}#game{top:6px;padding:2px 10px 8px}#game .seg,#game .acsel{margin-top:6px}#game .seg button,#game .acsel{min-height:32px}#msg{top:30%}#wind{top:4px}#tHdg{top:42px;width:min(300px,calc(100vw - 580px))}}
+@media(max-height:500px){#keys .k,#game h1{display:none}#game{top:6px;padding:1px 10px 3px}#game .seg,#game .acsel{margin-top:4px}#game .seg button,#game .acsel{min-height:32px}#game .chk{margin-top:2px;min-height:20px}#msg{top:30%}#wind{top:4px}#tHdg{top:42px;width:min(300px,calc(100vw - 580px))}}
 @media(max-width:600px),(max-width:760px) and (min-height:501px){#msg{top:30%}#wind{top:8px;padding:2px 8px 6px}#game{top:182px}.windShut #game{top:92px}#tHdg{top:43px;width:min(300px,calc(100vw - 24px))}}
 /* narrow windows: the wind panel stands against the menu, and the longest number takes two lines, so the panels never overlap */
 @media(min-width:761px) and (max-width:1000px),(min-width:601px) and (max-width:1000px) and (max-height:500px){#wind{left:auto;right:274px;transform:none}}
@@ -118,22 +119,23 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media(max-width:1149px),(max-height:500px){#gRud i{display:none}#gRud em{display:block}#gBank{white-space:normal;max-width:9.5em;justify-self:end}}
 @media(max-width:600px),(max-width:760px) and (max-height:500px){#gauges{gap:1px 5px;padding:7px}}
 @media(max-width:600px){#wind,#game{width:164px}#wind .row{font-size:11px;gap:4px}#wind .row button{width:27px}#game h1{font-size:13px}}
+@media(max-width:600px) and (max-height:700px){#game h1,#game .acsel span{display:none}#game{padding:2px 9px 4px}#game .seg,#game .acsel{margin-top:5px}#game .chk{margin-top:3px}}
 @media(max-width:374px){#gauges{font-size:10px}}
 @media(min-width:601px) and (max-width:760px) and (min-height:501px){#tHdg{top:34px;width:min(300px,calc(100vw - 414px))}}
 </style>
 <div id="splash" aria-hidden="true"><h1>Christopher's Airplanes</h1></div>
 <script>setTimeout(() => document.getElementById('splash').remove(), 1000);</script>
 <div id="view"></div>
-<canvas id="tSpd" class="tape" role="img" aria-label="Airspeed tape, knots"></canvas>
+<canvas id="tSpd" class="tape" role="img" aria-label="Airspeed tape, knots, with a power bar from 0 to 100%"></canvas>
 <canvas id="tAlt" class="tape" role="img" aria-label="Altitude tape, feet, with vertical speed bar"></canvas>
+<canvas id="tGs" class="tape" role="img" aria-label="Glideslope indicator"></canvas>
+<canvas id="tLoc" class="tape" role="img" aria-label="Lateral deviation indicator"></canvas>
 <canvas id="tHdg" class="tape" role="img" aria-label="Compass tape"></canvas>
 <div id="gauges" class="hud">
   <span>Ground speed</span><b id="gGs">–</b>
   <span id="gPitL">Pitch</span><b id="gPit">–</b>
-  <span id="gGpL">Glide path</span><b id="gGp">–</b>
   <span id="gThrL">Thrust</span><b id="gThr">–</b>
   <span>Runway</span><b id="gRwy">–</b>
-  <span>Centreline</span><b id="gCl">–</b>
   <span id="gBankL">Bank set</span><b id="gBank">–</b>
   <span id="gRudL">Sideslip set</span><b id="gRud">–</b>
 </div>
@@ -153,7 +155,7 @@ button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
   <div class="seg" role="group" aria-label="Pitch mode"><button id="mLock" type="button" aria-pressed="true">Glide path lock</button><button id="mFree" type="button" aria-pressed="false">Free play</button></div>
   <div class="seg" role="group" aria-label="Aircraft drawing style"><button id="sWire" type="button" aria-pressed="false">Wireframe</button><button id="sSolid" type="button" aria-pressed="true">Solid</button></div>
   <button id="acToggle" class="acsel" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="pick"><span>Aircraft</span><b id="acName">Cessna 172</b><i aria-hidden="true">▸</i></button>
-
+  <label class="chk"><input id="avi" type="checkbox" checked>Show avionics</label>
 </div>
 <div id="pick" role="dialog" aria-modal="true" aria-labelledby="pickT" hidden>
   <header><h2 id="pickT">Choose an aircraft</h2><button id="pickX" type="button">Close (Esc)</button></header>
@@ -2859,6 +2861,10 @@ function showSolid() {
   for (const a of Object.values(AC)) if (a.model.skins) for (const s of a.model.skins) s.visible = SOLID;
   PARKED.group.visible = SOLID;
 }
+// the tapes and the deviation indicators, all together
+let AVI = store.get('avionics', true) !== false;
+const showAvi = () => { $('avi').checked = AVI; document.body.classList.toggle('noAvi', !AVI); };
+$('avi').onchange = () => { AVI = $('avi').checked; store.set('avionics', AVI); showAvi(); if (AVI) placeTapes(); $('avi').blur(); }; showAvi();
 for (const [b, on] of [['sWire', false], ['sSolid', true]]) onTap(b, () => { SOLID = on; store.set('solid', on); showSolid(); });
 function setAircraft(id) {
   ac = AC[id] || AC.c172; store.set('ac', ac.id);
@@ -2873,8 +2879,8 @@ let FREE = store.get('pitch', 'lock') === 'free';
 function showMode() {
   $('mLock').setAttribute('aria-pressed', !FREE); $('mFree').setAttribute('aria-pressed', FREE);
   const V = !!ac.vtol;                                                // the tail-sitter: arrows lean it, Q and E turn it
-  for (const id of ['gPitL','gPit','gGpL','gGp','kPitch','kThr','tDn','tUp']) $(id).style.display = FREE ? '' : 'none';
-  for (const id of ['gPitL','gPit','gGpL','gGp','gRudL','gRud']) if (V) $(id).style.display = 'none'; else if (id[1] === 'R') $(id).style.display = '';
+  for (const id of ['gPitL','gPit','kPitch','kThr','tDn','tUp']) $(id).style.display = FREE ? '' : 'none';
+  for (const id of ['gPitL','gPit','gRudL','gRud']) if (V) $(id).style.display = 'none'; else if (id[1] === 'R') $(id).style.display = '';
   if (V) $('kPitch').style.display = '';
   const GL = !!ac.polar;                                              // the glider: the thrust controls work its airbrakes
   const AB = ac.prof ? 'Speed brake' : 'Airbrakes';                     // the Shuttle's split rudder
@@ -3438,11 +3444,8 @@ const hud = () => {
   $('gGs').textContent = Math.round(gndSpeed()*KTS) + ' kt';
   if (FREE) {
     const pd = st.pitch*DEG; $('gPit').textContent = Math.abs(pd) < .5 ? 'level' : Math.round(Math.abs(pd)) + '° ' + (pd > 0 ? 'up' : 'down');
-    const zz = st.pos.z - AIM_Z, dv = (st.pos.y - GEAR) - slopeY(zz);
-    $('gGp').textContent = st.ground || zz < 0 ? '–' : Math.abs(dv) < 1.5 ? 'on slope' : Math.round(Math.abs(dv)*FEET) + ' ft ' + (dv > 0 ? 'high' : 'low');
   }
   const d = st.pos.z - RW.z0;
-  $('gCl').textContent = Math.abs(st.pos.x) < .5 ? 'on' : Math.abs(st.pos.x).toFixed(1) + ' m ' + (st.pos.x<0?'left':'right');
   if (ac.vtol) {                                                      // the tail-sitter: the lean instead of the bank, its own heading, the throttle as set
     const f = Math.round(st.tf*DEG), r = Math.round(st.tr*DEG), p = 90 - f;
     $('gBankL').textContent = f > 30 ? 'Attitude' : 'Lean';
@@ -3465,30 +3468,72 @@ const VSPD = {
   wright:[30,35], a10:[360,450], j3:[82,106], f104:[500,750], shuttle:[312,333],   // Flyer est; A-10: yellow est; J-3: 122 mph; F-104: 750 kt, yellow est; Shuttle est
   bf109:[325,405], v173:[95,120], stipa:[58,72], coleoptere:[345,432]};   // yellow est; 109: 750 km/h dive limit; the last three: top speed, no limit published
 const stallAt = f => { const w = wingAt(f); return ac.vtol ? 0 : V_APP*Math.sqrt((A_TRIM + A0)/(w.as + w.a0))*KTS; }, stallKt = () => stallAt(st.flap);   // where this flight model stalls in level flight; the tail-sitter hangs on its engine
-const TC = {ink:'#e8eef8', dim:'rgba(232,238,248,.6)', bg:'rgba(8,14,28,.42)', box:'#0a1222', red:'#ff4d4d', green:'#3ecf6a', yellow:'#ffd23f', white:'#ffffff', vs:'#7fd4ff'};
+const TC = {ink:'#e8eef8', dim:'rgba(232,238,248,.6)', bg:'rgba(8,14,28,.42)', box:'#0a1222', red:'#ff4d4d', green:'#3ecf6a', yellow:'#ffd23f', white:'#ffffff', vs:'#7fd4ff', mag:'#ff3df5', pwr:'#c2a02e'};
 const tapeCtx = (c, w, h) => { const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w*d), H = Math.round(h*d);
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.lineWidth = 1.5; x.textBaseline = 'middle'; x.fillStyle = TC.bg; x.fillRect(0, 0, w, h); return x; };
 const tFont = (x, px) => x.font = `600 ${px}px "IBM Plex Sans",system-ui,sans-serif`;
-const TP = {spd:{w:66, h:0}, alt:{w:92, h:0}, hdg:{w:0, h:44}};
-function placeTapes() {                                                // each side tape takes the free height between the panels above and below it; if that is too short it stands beside the panel
-  const H = innerHeight, keysR = $('keys').getBoundingClientRect(), phone = getComputedStyle($('gauges').querySelector('.drw')).display !== 'none';
+const TP = {spd:{w:66, h:0}, alt:{w:92, h:0}, gs:{w:26, h:0}, loc:{w:0, h:26}, hdg:{w:0, h:44}};
+const PHONE = matchMedia('(max-width:600px),(max-width:760px) and (min-height:501px),(max-height:500px)');
+const PW = 24;                                                         // the strip for the power bar, outside the airspeed tape; aircraft without an engine have none
+function placeTapes() {
+  TP.spd.w = 66 + (tw() ? PW : 0);                                                // each side tape takes the free height between the panels above and below it; if that is too short it stands beside the panel
+  const H = innerHeight, keysR = $('keys').getBoundingClientRect(), phone = PHONE.matches;
   const rud = $('rud'), rw = rud.offsetWidth; if (rw) rud.style.bottom = (keysR.left < rw + 16 ? Math.round(H - keysR.top) + 8 : 12) + 'px';   // on the bottom panel, or beside it where there is room
   const rR = rw ? rud.getBoundingClientRect() : null;
   for (const [id, t, panel, left] of [['tSpd', TP.spd, $('gauges'), true], ['tAlt', TP.alt, $('game'), false]]) {
-    const shut = phone && panel.classList.contains('shut'), R = panel.getBoundingClientRect(), edge = phone ? 4 : 12, tab = left && phone ? 32 : 0;
+    const shut = panel.classList.contains('shut'), R = panel.getBoundingClientRect(), edge = phone ? 4 : 12, tab = left ? 32 : 0;   // tab: the one that hangs below the stats panel
+   
     let off = edge, top = (shut ? 0 : R.bottom) + tab + 8;
     const hits = left ? keysR.left < off + t.w : keysR.right > innerWidth - off - t.w, under = left && rR, bot = Math.min(hits ? keysR.top - 8 : H - 12, under ? rR.top - 8 : H);
-    if (bot - top < 100) { off = left ? R.right + 8 : innerWidth - R.left + 8; top = phone ? 8 : 12; }
-    const b2 = off === edge ? bot : rR && (left ? off : innerWidth - off - t.w) < rR.right + 8 ? rR.top - 8 : keysR.top - 8, h = Math.max(90, Math.min(340, b2 - top)), y = Math.max(top, Math.min(b2 - h, H*.5 - h/2)), c = $(id);
+    if (bot - top < 80) { off = left ? R.right + 8 : innerWidth - R.left + 8; top = phone ? 8 : 12; }
+    const b2 = off === edge ? bot : rR && (left ? off : innerWidth - off - t.w) < rR.right + 8 ? rR.top - 8 : keysR.top - 8, h = Math.max(80, Math.min(340, b2 - top)), y = Math.max(top, Math.min(b2 - h, H*.5 - h/2)), c = $(id);
     t.h = Math.round(h); c.style.width = t.w + 'px'; c.style.height = t.h + 'px'; c.style.top = Math.round(y) + 'px'; c.style[left ? 'left' : 'right'] = Math.round(off) + 'px';
+    if (!left) { const g = $('tGs'), gh = TP.gs.h = Math.min(t.h, 190); g.style.width = TP.gs.w + 'px'; g.style.height = gh + 'px'; g.style.top = Math.round(y + (t.h - gh)/2) + 'px'; g.style.right = Math.round(off) + t.w + 4 + 'px'; }   // against the inside of the altitude tape
   }
   TP.hdg.w = $('tHdg').clientWidth;
+  // the lateral indicator: in the middle, just above the bottom panel; on a narrow screen above the rudder buttons, clear of the side tapes
+  const c = $('tLoc'), C = innerWidth/2, hh = TP.loc.h, L = $('tSpd').getBoundingClientRect(), A = $('tAlt').getBoundingClientRect(), g = $('tGs').getBoundingClientRect(), G = $('game').getBoundingClientRect();
+  const room = y => { let w = C - 8; for (const b of [L, A, g, rR, G]) if (b && b.width && b.top < y + hh + 4 && b.bottom > y - 4) w = Math.min(w, b.left > C ? b.left - 8 - C : b.right < C ? C - 8 - b.right : 0); return Math.min(190, 2*w); };
+  let y = keysR.top - 8 - hh, w = room(y); if (w < 100 && rR) { const y2 = rR.top - 8 - hh, w2 = room(y2); if (w2 > w) { y = y2; w = w2; } }
+  TP.loc.w = w = Math.max(80, Math.floor(w/2)*2); c.style.width = w + 'px'; c.style.height = hh + 'px'; c.style.left = Math.round(C - w/2) + 'px'; c.style.top = Math.round(y) + 'px';
 }
+// Both indicators show within 20 nm, up to 35° either side of the centreline (the widest a real localizer reaches), unless the aircraft is
+// flying away from the runway: a base leg still counts as an approach
+const DEV_FAR = 37040, DEV_WIDE = Math.tan(35*KA), away = () => st.vel.z > .5*st.vel.length();
+// Glideslope deviation for runway 36 in dots, up when the slope is above the aircraft, or null when there is none to follow. A dot is 0.35°, so
+// two are full scale, as on an ILS; inside 400 m the scale stops tightening. It shows in the air, short of the aiming point, at any height
+// below the slope and up to 6° above it
+const gsDots = () => {
+  const zz = st.pos.z - AIM_Z; if (st.ground || ac.vtol || zz <= 0 || zz > DEV_FAR || away() || Math.abs(st.pos.x) > Math.max(300, zz*DEV_WIDE)) return null;
+  const y = slopeY(zz), z = Math.max(zz, 400), d = Math.atan2(y, z) - Math.atan2(st.pos.y - GEAR, z); return d < -6*KA ? null : d/(.35*KA); };
+// Lateral deviation for runway 36 in dots, positive when the centreline is to the right, or null when there is none to follow. Laid out like a
+// real localizer: the antenna stands 1,000 ft past the far end, and two dots are 350 ft either side at the threshold (2.9°). It shows on
+// the ground too
+const LOC = {z:rwyEnd - 304.8, dot:Math.atan(106.68/(RW.len + 304.8))/2};
+const locDots = () => {
+  const zz = st.pos.z - LOC.z; if (zz <= 0 || zz > DEV_FAR || (!st.ground && !ac.vtol && away()) || Math.abs(st.pos.x) > Math.max(300, zz*DEV_WIDE)) return null;
+  return -Math.atan2(st.pos.x, zz)/LOC.dot; };
+// as on a Garmin PFD: two dots each way, and a magenta diamond that waits at the end when it is off the scale
+function drawDev(c, {w, h}, d, side) {
+  c.classList.toggle('on', d !== null); if (d === null || !w || !h) return;
+  const x = tapeCtx(c, w, h), X = w/2, Y = h/2, u = ((side ? X : Y) - 11)/2, at = i => side ? [X + i*u, Y] : [X, Y - i*u];   // u: one dot
+  x.strokeStyle = TC.ink; x.beginPath(); for (const i of [-2, -1, 1, 2]) { const [a, b] = at(i); x.moveTo(a + 3, b); x.arc(a, b, 3, 0, 7); }
+  if (side) { x.moveTo(X, 3); x.lineTo(X, h - 3); } else { x.moveTo(3, Y); x.lineTo(w - 3, Y); } x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 1; x.strokeRect(.5, .5, w - 1, h - 1);
+  const [a, b] = at(lim(d, -2, 2)); x.fillStyle = TC.mag; x.strokeStyle = TC.box; x.beginPath(); x.moveTo(a, b - 8); x.lineTo(a + 8, b); x.lineTo(a, b + 8); x.lineTo(a - 8, b); x.closePath(); x.fill(); x.stroke();
+}
+const drawDevs = () => { drawDev($('tGs'), TP.gs, gsDots(), false); drawDev($('tLoc'), TP.loc, locDots(), true); };
 function drawTapes() {                                                // the window with the current value is drawn last, so the scale's figures slide under it; at the ends the edge of the tape cuts them
   const kt = st.v*KTS, ft = (st.pos.y - GEAR)*FEET, fpm = st.vel.y*FPM;
   { // airspeed: figures at the edge, the coloured bar on the side of the view
-    const {w, h} = TP.spd, x = tapeCtx($('tSpd'), w, h), m = h/2, [no, ne] = VSPD[ac.id], span = lim(ne*.35, 50, 140)*Math.max(.6, Math.min(1, h/300)), k = h/span, Y = v => m - (v - kt)*k, big = span > 90 ? 20 : 10, bx = w - 9;
+    const {w:full, h} = TP.spd, x = tapeCtx($('tSpd'), full, h), w = 66, m = h/2;
+    if (full > w) {                                                   // power: a bar at the outer edge that fills up from 0 to 100%, with a tick at each quarter
+      const y0 = h - 17, y1 = 17, H = y0 - y1, p = lim(st.thr, 0, 1); x.textAlign = 'center'; tFont(x, 11); x.fillStyle = TC.dim; x.fillText('100', 11, 9); x.fillText('0', 11, h - 8);
+      x.fillStyle = TC.pwr; x.fillRect(5, y0 - p*H, 9, p*H); x.strokeStyle = TC.dim; x.lineWidth = 1; x.strokeRect(4.5, y1 - .5, 10, H + 1); x.beginPath();
+      for (let i = 0; i <= 4; i++) { const y = Math.round(y0 - i*H/4) + .5; x.moveTo(15, y); x.lineTo(i % 2 ? 18 : 20, y); } x.stroke(); x.lineWidth = 1.5; x.translate(full - w, 0);
+    }
+    const [no, ne] = VSPD[ac.id], span = lim(ne*.35, 50, 140)*Math.max(.6, Math.min(1, h/300)), k = h/span, Y = v => m - (v - kt)*k, big = span > 90 ? 20 : 10, bx = w - 9;
     const band = (a, b, col, wd = 7) => { const y0 = Math.max(0, Y(b)), y1 = Math.min(h, Y(a)); if (y1 > y0) { x.fillStyle = col; x.fillRect(bx, y0, wd, y1 - y0); } };
     const F = FLAP[ac.id], vs0 = stallAt(1), vs1 = stallAt(0); band(0, vs0, TC.red); band(vs1, no, TC.green); band(no, ne, TC.yellow); band(ne, 9999, TC.red);
     if (F) { band(vs0, vs1, TC.white); band(vs1, F[1], TC.white, 3); }   // flaps: white from the stall with them out (VS0) to VFE, beside the green that starts at the stall with them in (VS1)
@@ -3562,11 +3607,11 @@ const papi = makePapi(1), papi18 = makePapi(-1);
 { const p = $('wind'), b = $('wTog'), set = shut => { p.classList.toggle('shut', shut); document.body.classList.toggle('windShut', shut); b.setAttribute('aria-expanded', !shut); b.lastElementChild.textContent = shut ? '▾' : '▴'; };
   b.onclick = () => { const shut = !p.classList.contains('shut'); set(shut); store.set('hideWind', shut); b.blur(); };
   set(store.get('hideWind', false) === true); }
-{ const id = 'gauges', key = 'hideData', tab = 'Data', name = 'flight data';   // a drawer on phones; on a larger screen the tab is hidden and the panel always shows
+{ const id = 'gauges', key = 'hideData', tab = 'Data', name = 'flight data';   // a drawer, shut until it is asked for
   const p = $(id), b = document.createElement('button'); b.type = 'button'; b.className = 'drw'; p.append(b);
   const set = shut => { p.classList.toggle('shut', shut); document.body.classList.toggle(id + 'Shut', shut); b.setAttribute('aria-expanded', !shut); b.setAttribute('aria-label', (shut ? 'Show ' : 'Hide ') + name); b.textContent = shut ? tab + ' ▾' : '▴'; };
   b.onclick = () => { const shut = !p.classList.contains('shut'); set(shut); store.set(key, shut); b.blur(); };
-  set(store.get(key, false) === true); }
+  set(store.get(key, true) !== false); }
 setAircraft(store.get('ac', 'c172'));
 // ---- the Wright Flyer's launching rail: a wooden track with a low trolley under the skids, which stays behind when the airplane lifts off.
 // The real one was 60 ft long, enough only into a strong headwind; this one is 450 ft, so it also lifts off in calm air
@@ -3605,7 +3650,7 @@ renderer.setAnimationLoop(() => {
   if (msgT > 0 && (msgT -= dt) <= 0) $('msg').style.opacity = 0;
   if ($('bBrk').getAttribute('aria-pressed') !== String(braking())) $('bBrk').setAttribute('aria-pressed', braking());   // lit while the brakes are held
   if ((hudT -= dt) <= 0) { hud(); placeTapes(); hudT = .1; }
-  drawTapes();
+  if (AVI) { drawTapes(); drawDevs(); }
   stars.position.copy(camera.position); papi.update(); papi18.update(); endLights(); alsfAim(); twyDim();
   thicken();
   renderer.render(scene, camera);
