@@ -2405,92 +2405,92 @@ finish(B, plane); heading(-.5, -260, 16, 1.5); const chute = drag(2.9, 11.6, 42,
 return done({ail:{'-1':none, '1':none}, elev:none, rud:{rotation:{set y(v) { yaw = v; spread(); }}}, brakes:v => { open = v; spread(); }, mix:(e, r) => { for (const s of [-1, 1]) for (const g of ev[s]) g(e + s*.6*r); }, props:[], discs:[], chute});
 }
 const AC = {
-  c172: {id:'c172', name:'Cessna 172', model:buildC172(), vapp:33.4, gear:1.3, wheels:{L:v3([-1.275,-1.3,.437]), R:v3([1.275,-1.3,.437]), N:v3([0,-1.3,-1.214])}, tips:[v3([-5.5,.97,.5]), v3([5.5,.97,.5])],
+  c172: {id:'c172', pa:50, snap:5.2, pt:.11, name:'Cessna 172', model:buildC172(), vapp:33.4, gear:1.3, wheels:{L:v3([-1.275,-1.3,.437]), R:v3([1.275,-1.3,.437]), N:v3([0,-1.3,-1.214])}, tips:[v3([-5.5,.97,.5]), v3([5.5,.97,.5])],
           roll:1.4, decel:1.8, rudMax:16, cam:[2.8,15.5,1,28.5], ref:12},     // 65 kt approach; rolls up to ~50°/s
-  pa31: {id:'pa31', name:'Piper PA\u201131 Navajo', model:buildPA31(), vapp:48.9, gear:1.45, wheels:{L:v3([-2.1,-1.45,-.05]), R:v3([2.1,-1.45,-.05]), N:v3([0,-1.45,-2.69])}, tips:[v3([-6.2,.01,-.2]), v3([6.2,.01,-.2])],
+  pa31: {id:'pa31', pa:36, snap:3.8, pt:.15, name:'Piper PA\u201131 Navajo', model:buildPA31(), vapp:48.9, gear:1.45, wheels:{L:v3([-2.1,-1.45,-.05]), R:v3([2.1,-1.45,-.05]), N:v3([0,-1.45,-2.69])}, tips:[v3([-6.2,.01,-.2]), v3([6.2,.01,-.2])],
           roll:1.0, decel:2.2, rudMax:30, cam:[3,18,1,36], ref:14},       // 95 kt approach; low wing, so the tips are near the runway
-  c400: {id:'c400', name:'Lancair Columbia 400', model:buildC400(), vapp:42.2, nmax:4.4, gear:1.2, wheels:{L:v3([-1.12,-1.2,.45]), R:v3([1.12,-1.2,.45]), N:v3([0,-1.2,-1.55])}, tips:[v3([-5.5,-.02,.1]), v3([5.5,-.02,.1])],
+  c400: {id:'c400', pa:48, snap:5.2, pt:.11, name:'Lancair Columbia 400', model:buildC400(), vapp:42.2, nmax:4.4, gear:1.2, wheels:{L:v3([-1.12,-1.2,.45]), R:v3([1.12,-1.2,.45]), N:v3([0,-1.2,-1.55])}, tips:[v3([-5.5,-.02,.1]), v3([5.5,-.02,.1])],
           roll:1.5, decel:2.0, rudMax:20, cam:[2.7,15.5,1,29], ref:12},     // 82 kt approach at landing weight, 1.4 × its 59 kt stall; 4.4 g (utility)
-  c337: {id:'c337', name:'Cessna 337 Skymaster', model:buildC337(), vapp:41.7, nmax:3.8, gear:1.35, wheels:{L:v3([-1.245,-1.35,.4]), R:v3([1.245,-1.35,.4]), N:v3([0,-1.35,-2.06])}, tips:[v3([-5.79,.92,.3]), v3([5.79,.92,.3])],
+  c337: {id:'c337', pa:40, snap:4.4, pt:.13, name:'Cessna 337 Skymaster', model:buildC337(), vapp:41.7, nmax:3.8, gear:1.35, wheels:{L:v3([-1.245,-1.35,.4]), R:v3([1.245,-1.35,.4]), N:v3([0,-1.35,-2.06])}, tips:[v3([-5.79,.92,.3]), v3([5.79,.92,.3])],
           roll:1.2, decel:2.0, rudMax:20, cam:[2.9,16.5,1,31], ref:13},     // 81 kt, 1.35 × its 60 kt stall with flaps; both engines on the centreline; 3.8 g (normal category)
-  connie: {id:'connie', pa:7, nmax:2.5, name:'Lockheed Constellation', model:buildConnie(), vapp:56.6, gear:3.72, sit:.0625, wheels:{L:v3([-4.267,-3.72,.73]), R:v3([4.267,-3.72,.73]), N:v3([0,-3.72,-9.31])},
+  connie: {id:'connie', pa:20, snap:2.1, pt:.25, nmax:2.5, name:'Lockheed Constellation', model:buildConnie(), vapp:56.6, gear:3.72, sit:.0625, wheels:{L:v3([-4.267,-3.72,.73]), R:v3([4.267,-3.72,.73]), N:v3([0,-3.72,-9.31])},
           tips:[v3([-18.74,1.14,1.2]), v3([18.74,1.14,1.2]), v3([-9.1,-2.81,-4.1]), v3([9.1,-2.81,-4.1])], rot:.17,
           roll:.45, decel:3.0, rudMax:25, cam:[8.5,48,3,88], ref:42},     // 110 kt, 1.35 × its 91 mph stall; stands nose up on its long nose leg; the outer propellers strike first, past ~11° of bank
-  c130: {id:'c130', pa:10, nmax:3, pt:.3, name:'C-130 Hercules', model:buildC130(), vapp:61.7, gear:2.8, wheels:{L:v3([-2.17,-2.8,1.37]), R:v3([2.17,-2.8,1.37]), N:v3([0,-2.8,-9.1])}, tips:[v3([-20.2,2.74,0]), v3([20.2,2.74,0])],
+  c130: {id:'c130', pa:24, snap:2.4, pt:.22, nmax:3, name:'C-130 Hercules', model:buildC130(), vapp:61.7, gear:2.8, wheels:{L:v3([-2.17,-2.8,1.37]), R:v3([2.17,-2.8,1.37]), N:v3([0,-2.8,-9.1])}, tips:[v3([-20.2,2.74,0]), v3([20.2,2.74,0])],
           roll:.45, decel:3.6, rudMax:35, cam:[9,50,3,90], ref:44},       // 120 kt approach, slow roll, reverse thrust on the ground; a tactical
           // airlifter: 3 g, and pitches more like a light twin than an airliner
-  f18:  {id:'f18', pa:42, snap:6.5, pt:0.09, pfast:220, name:'McDonnell Douglas F/A\u201118 Hornet', model:buildF18(), vapp:72, gear:2.1, wheels:{L:v3([-1.56,-2.1,1.72]), R:v3([1.56,-2.1,1.72]), N:v3([0,-2.1,-3.7])}, tips:[v3([-6.1,-.05,3.8]), v3([6.1,-.05,3.8])],
+  f18:  {id:'f18', pa:54, snap:8, pt:.08, pfast:220, name:'McDonnell Douglas F/A\u201118 Hornet', model:buildF18(), vapp:72, gear:2.1, wheels:{L:v3([-1.56,-2.1,1.72]), R:v3([1.56,-2.1,1.72]), N:v3([0,-2.1,-3.7])}, tips:[v3([-6.1,-.05,3.8]), v3([6.1,-.05,3.8])],
           roll:2.6, decel:3.0, rudMax:30, cam:[3.2,22,1,45], ref:18},    // 140 kt approach, very quick roll, low-slung wingtips
-  f15:  {id:'f15', pa:36, snap:6, pt:0.1, pfast:190, name:'McDonnell Douglas F\u201115 Eagle', model:buildF15(), vapp:74.6, gear:2.0, wheels:{L:v3([-1.43,-2.0,1.6]), R:v3([1.43,-2.0,1.6]), N:v3([0,-2.0,-3.8])}, tips:[v3([-6.52,.47,4.0]), v3([6.52,.47,4.0])],
+  f15:  {id:'f15', pa:46, snap:7.5, pt:.09, pfast:190, name:'McDonnell Douglas F\u201115 Eagle', model:buildF15(), vapp:74.6, gear:2.0, wheels:{L:v3([-1.43,-2.0,1.6]), R:v3([1.43,-2.0,1.6]), N:v3([0,-2.0,-3.8])}, tips:[v3([-6.52,.47,4.0]), v3([6.52,.47,4.0])],
           rot:.17, roll:2.4, decel:3.0, rudMax:30, cam:[3.4,24,1,48], ref:19},    // 145 kt approach, quick roll, high wing clears the runway better
-  b747: {id:'b747', name:'Boeing 747', model:build747(), vapp:74.6, gear:5.3, wheels:{L:v3([-5.5,-5.3,2.0]), R:v3([5.5,-5.3,2.0]), N:v3([0,-5.3,-25.2])}, tips:[v3([-31.1,1.87,15]), v3([31.1,1.87,15])], rot:.16,
+  b747: {id:'b747', pa:16, snap:1.4, pt:.42, name:'Boeing 747', model:build747(), vapp:74.6, gear:5.3, wheels:{L:v3([-5.5,-5.3,2.0]), R:v3([5.5,-5.3,2.0]), N:v3([0,-5.3,-25.2])}, tips:[v3([-31.1,1.87,15]), v3([31.1,1.87,15])], rot:.16,
           roll:.35, decel:3.8, rudMax:30, cam:[16,95,5,160], ref:80},       // 145 kt approach, very slow roll, wingtips touch past about 12° of bank
-  sr71: {id:'sr71', name:'SR-71 Blackbird', model:buildSR71(), vapp:82.3, nmax:3.5, pa:9,          // 3.5 g airframe limit; a long, heavy airplane, slower in pitch than the fighters
+  sr71: {id:'sr71', pa:18, snap:2.4, pt:.22, name:'SR-71 Blackbird', model:buildSR71(), vapp:82.3, nmax:3.5,          // 3.5 g airframe limit; a long, heavy airplane, slower in pitch than the fighters
          gear:2.2, wheels:{L:v3([-2.55,-2.2,3.0]), R:v3([2.55,-2.2,3.0]), N:v3([0,-2.2,-8.5])}, tips:[v3([-8.47,-.1,11]), v3([8.47,-.1,11])],
           rot:.11, roll:1.6, decel:4.2, rudMax:20, cam:[6.5,34,1.5,60], ref:26},     // 160 kt approach, the fastest; the drag chute does much of the stopping
-  f22:  {id:'f22', pa:48, snap:7, pt:0.09, pfast:240, name:'F-22 Raptor', model:buildF22(), vapp:69.4, gear:2.0, wheels:{L:v3([-1.62,-2.0,1.6]), R:v3([1.62,-2.0,1.6]), N:v3([0,-2.0,-4.45])}, tips:[v3([-6.78,.06,3.2]), v3([6.78,.06,3.2])],
+  f22:  {id:'f22', pa:62, snap:8.5, pt:.08, pfast:240, name:'F-22 Raptor', model:buildF22(), vapp:69.4, gear:2.0, wheels:{L:v3([-1.62,-2.0,1.6]), R:v3([1.62,-2.0,1.6]), N:v3([0,-2.0,-4.45])}, tips:[v3([-6.78,.06,3.2]), v3([6.78,.06,3.2])],
           roll:2.6, decel:3.0, rudMax:30, cam:[3.4,23,1,46], ref:18},     // 135 kt approach, very quick roll
-  yf23: {id:'yf23', pa:42, snap:6.5, pt:0.09, pfast:200, name:'Northrop YF-23', model:buildYF23(), vapp:72, gear:1.9, wheels:{L:v3([-1.75,-1.9,1.6]), R:v3([1.75,-1.9,1.6]), N:v3([0,-1.9,-5.6])}, tips:[v3([-6.65,.07,1.5]), v3([6.65,.07,1.5])],
+  yf23: {id:'yf23', pa:54, snap:8, pt:.08, pfast:200, name:'Northrop YF-23', model:buildYF23(), vapp:72, gear:1.9, wheels:{L:v3([-1.75,-1.9,1.6]), R:v3([1.75,-1.9,1.6]), N:v3([0,-1.9,-5.6])}, tips:[v3([-6.65,.07,1.5]), v3([6.65,.07,1.5])],
           roll:2.5, decel:3.0, rudMax:25, cam:[3.6,24,1,48], ref:19},     // 140 kt approach, very quick roll; the two big tails do both pitch and yaw
-  u2:   {id:'u2', name:'Lockheed U-2', model:buildU2(), vapp:41.2, gear:1.85, wheels:{M:v3([0,-1.85,-.8]), T:v3([0,-1.85,5.9])}, tips:[v3([-15.75,-.02,1.1]), v3([15.75,-.02,1.1])],
+  u2:   {id:'u2', pa:27, snap:2.8, pt:.2, name:'Lockheed U-2', model:buildU2(), vapp:41.2, gear:1.85, wheels:{M:v3([0,-1.85,-.8]), T:v3([0,-1.85,5.9])}, tips:[v3([-15.75,-.02,1.1]), v3([15.75,-.02,1.1])],
           rot:.06, roll:.5, decel:2.2, rudMax:25, cam:[5,33,1.5,58], ref:22},     // 80 kt; glider wing, slow roll; two wheels in line, so a skid under each wingtip touches past ~7° of bank
-  av8b: {id:'av8b', pa:42, snap:6.5, pt:0.1, name:'AV-8B Harrier II', model:buildAV8B(), vapp:51.4, gear:1.75, wheels:{M:v3([0,-1.75,1.0]), N:v3([0,-1.75,-3.4]), L:v3([-2.62,-1.6,.95]), R:v3([2.62,-1.6,.95])}, tips:[v3([-4.62,-.06,2.2]), v3([4.62,-.06,2.2])],
+  av8b: {id:'av8b', pa:50, snap:7.5, pt:.09, pfast:160, name:'AV-8B Harrier II', model:buildAV8B(), vapp:51.4, gear:1.75, wheels:{M:v3([0,-1.75,1.0]), N:v3([0,-1.75,-3.4]), L:v3([-2.62,-1.6,.95]), R:v3([2.62,-1.6,.95])}, tips:[v3([-4.62,-.06,2.2]), v3([4.62,-.06,2.2])],
           roll:2.2, decel:2.6, rudMax:25, cam:[2.8,18,1,36], ref:14},      // 100 kt slow landing, nozzles down; outriggers touch first if banked
-  ef2000: {id:'ef2000', pa:46, snap:7, pt:0.09, pfast:250, name:'Eurofighter Typhoon', model:buildEF2000(), vapp:72, gear:1.9, wheels:{L:v3([-1.7,-1.9,1.6]), R:v3([1.7,-1.9,1.6]), N:v3([0,-1.9,-3.6])}, tips:[v3([-5.47,-.2,5.2]), v3([5.47,-.2,5.2])],
+  ef2000: {id:'ef2000', pa:58, snap:8.5, pt:.08, pfast:250, name:'Eurofighter Typhoon', model:buildEF2000(), vapp:72, gear:1.9, wheels:{L:v3([-1.7,-1.9,1.6]), R:v3([1.7,-1.9,1.6]), N:v3([0,-1.9,-3.6])}, tips:[v3([-5.47,-.2,5.2]), v3([5.47,-.2,5.2])],
           roll:2.7, decel:3.0, rudMax:30, cam:[3.3,22,1,45], ref:17},     // 140 kt approach, very quick roll; canards pitch it
-  x29:  {id:'x29', pa:42, snap:7, pt:0.09, pfast:200, name:'Grumman X-29', model:buildX29(), vapp:77.2, gear:1.6, wheels:{L:v3([-1.3,-1.6,1.7]), R:v3([1.3,-1.6,1.7]), N:v3([0,-1.6,-4.2])}, tips:[v3([-4.15,.1,.4]), v3([4.15,.1,.4])],
+  x29:  {id:'x29', pa:54, snap:8.5, pt:.08, pfast:200, name:'Grumman X-29', model:buildX29(), vapp:77.2, gear:1.6, wheels:{L:v3([-1.3,-1.6,1.7]), R:v3([1.3,-1.6,1.7]), N:v3([0,-1.6,-4.2])}, tips:[v3([-4.15,.1,.4]), v3([4.15,.1,.4])],
           roll:2.8, decel:3.4, rudMax:30, cam:[3,20,1,42], ref:15},     // 150 kt approach, the quickest roll in the game
-  f117: {id:'f117', pa:24, snap:4.5, pt:0.12, name:'F-117 Nighthawk', model:buildF117(), vapp:79.7, gear:1.75, wheels:{L:v3([-2.25,-1.75,.95]), R:v3([2.25,-1.75,.95]), N:v3([0,-1.75,-5.6])}, tips:[v3([-6.6,0,6.4]), v3([6.6,0,6.4])],
+  f117: {id:'f117', pa:32, snap:5.5, pt:.11, pfast:130, name:'F-117 Nighthawk', model:buildF117(), vapp:79.7, gear:1.75, wheels:{L:v3([-2.25,-1.75,.95]), R:v3([2.25,-1.75,.95]), N:v3([0,-1.75,-5.6])}, tips:[v3([-6.6,0,6.4]), v3([6.6,0,6.4])],
           roll:1.4, decel:4.0, rudMax:25, cam:[4,30,1.5,55], ref:22},     // 155 kt approach, rather sluggish roll; drag chute on touchdown
-  b52:  {id:'b52', name:'B-52 Stratofortress', model:buildB52(), vapp:69.4, gear:3.4, wheels:{N:v3([0,-3.4,-9]), M:v3([0,-3.4,5]), L:v3([-22.2,-3.1,13]), R:v3([22.2,-3.1,13])}, tips:[v3([-28.2,-.7,17]), v3([28.2,-.7,17])],
+  b52:  {id:'b52', pa:15, snap:1.3, pt:.42, name:'B-52 Stratofortress', model:buildB52(), vapp:69.4, gear:3.4, wheels:{N:v3([0,-3.4,-9]), M:v3([0,-3.4,5]), L:v3([-22.2,-3.1,13]), R:v3([22.2,-3.1,13])}, tips:[v3([-28.2,-.7,17]), v3([28.2,-.7,17])],
           roll:.3, decel:3.6, rudMax:25, cam:[24,92,4,150], ref:72, crabGear:20},  // 135 kt; slowest roll; gear swivels to land crabbed
-  g103: {id:'g103', name:'Grob 103 glider', model:buildG103(), vapp:26.8, gear:.75, wheels:{M:v3([0,-.75,.3]), N:v3([0,-.75,-1.9])}, tips:[v3([-8.75,.74,-.1]), v3([8.75,.74,-.1])],
+  g103: {id:'g103', pa:42, snap:4.4, pt:.13, name:'Grob 103 glider', model:buildG103(), vapp:26.8, gear:.75, wheels:{M:v3([0,-.75,.3]), N:v3([0,-.75,-1.9])}, tips:[v3([-8.75,.74,-.1]), v3([8.75,.74,-.1])],
           rot:.13, roll:.7, decel:2.2, rudMax:30, cam:[3,19,1,34], ref:13,       // 52 kt; long wings roll slowly
           polar:[.0127, .0136, .117]},   // drag/weight at 52 kt: parasite, induced, full airbrakes. Clean: best glide 38:1 at 53 kt, least sink 0.63 m/s at 40 kt; brakes out: 7:1
-  mq9:  {id:'mq9', name:'General Atomics MQ\u20119 Reaper', model:buildMQ9(), vapp:46.3, gear:1.75, wheels:{L:v3([-1.28,-1.75,.3]), R:v3([1.28,-1.75,.3]), N:v3([0,-1.75,-3.75])}, tips:[v3([-10,.39,-.4]), v3([10,.39,-.4])], rot:.11,
+  mq9:  {id:'mq9', pa:28, snap:3, pt:.18, name:'General Atomics MQ\u20119 Reaper', model:buildMQ9(), vapp:46.3, gear:1.75, wheels:{L:v3([-1.28,-1.75,.3]), R:v3([1.28,-1.75,.3]), N:v3([0,-1.75,-3.75])}, tips:[v3([-10,.39,-.4]), v3([10,.39,-.4])], rot:.11,
           roll:.8, decel:2.4, rudMax:25, cam:[3,22,1,40], ref:15},     // 90 kt; long straight wing rolls gently; pusher prop
-  eve:  {id:'eve', name:'VMS Eve with VSS Unity', model:buildEve(), vapp:54, gear:2.9, wheels:{L:v3([-7.5,-2.9,1.5]), R:v3([7.5,-2.9,1.5]), NL:v3([-7.5,-2.9,-8]), NR:v3([7.5,-2.9,-8])}, tips:[v3([-21.5,1.57,-1.3]), v3([21.5,1.57,-1.3])],
+  eve:  {id:'eve', pa:20, snap:2.1, pt:.26, name:'VMS Eve with VSS Unity', model:buildEve(), vapp:54, gear:2.9, wheels:{L:v3([-7.5,-2.9,1.5]), R:v3([7.5,-2.9,1.5]), NL:v3([-7.5,-2.9,-8]), NR:v3([7.5,-2.9,-8])}, tips:[v3([-21.5,1.57,-1.3]), v3([21.5,1.57,-1.3])],
           rot:.13, roll:.5, decel:3.0, rudMax:25, cam:[10,55,3,100], ref:46},       // 105 kt; long wing, slow roll
-  b2:   {id:'b2', name:'Northrop B\u20112 Spirit', model:buildB2(), vapp:72, gear:2.9, wheels:{L:v3([-6.1,-2.9,1.5]), R:v3([6.1,-2.9,1.5]), N:v3([0,-2.9,-4.5])}, tips:[v3([-26.2,0,6.8]), v3([26.2,0,6.8])],
+  b2:   {id:'b2', pa:16, snap:1.8, pt:.3, name:'Northrop B\u20112 Spirit', model:buildB2(), vapp:72, gear:2.9, wheels:{L:v3([-6.1,-2.9,1.5]), R:v3([6.1,-2.9,1.5]), N:v3([0,-2.9,-4.5])}, tips:[v3([-26.2,0,6.8]), v3([26.2,0,6.8])],
           roll:.45, decel:3.3, rudMax:40, cam:[11,68,3,120], ref:50},        // 140 kt; drag rudders at the tips steer it
-  proteus: {id:'proteus', name:'Rutan Proteus', model:buildProteus(), vapp:41.2, gear:1.6, wheels:{L:v3([-1.4,-1.6,.9]), R:v3([1.4,-1.6,.9]), N:v3([0,-1.6,-6.9])},
+  proteus: {id:'proteus', pa:30, snap:3.2, pt:.18, name:'Rutan Proteus', model:buildProteus(), vapp:41.2, gear:1.6, wheels:{L:v3([-1.4,-1.6,.9]), R:v3([1.4,-1.6,.9]), N:v3([0,-1.6,-6.9])},
           tips:[v3([-7.8,-.25,-5.3]), v3([7.8,-.25,-5.3]), v3([-11.85,1.17,4.3]), v3([11.85,1.17,4.3])],
           roll:.9, decel:2.2, rudMax:25, cam:[3.5,25,1,44], ref:17},       // 80 kt; light and slow; either wing's tips can strike
-  concorde: {id:'concorde', name:'Concorde', model:buildConcorde(), vapp:83.3, gear:5.0, wheels:{L:v3([-3.9,-5.0,7]), R:v3([3.9,-5.0,7]), N:v3([0,-5.0,-15])},
+  concorde: {id:'concorde', pa:16, snap:1.8, pt:.3, name:'Concorde', model:buildConcorde(), vapp:83.3, gear:5.0, wheels:{L:v3([-3.9,-5.0,7]), R:v3([3.9,-5.0,7]), N:v3([0,-5.0,-15])},
           tips:[v3([-12.8,-1.35,21]), v3([12.8,-1.35,21])], rot:.14,
           roll:.6, decel:3.4, rudMax:30, cam:[8,80,3,140], ref:55},       // 162 kt; tall gear; ~8° rotation before the nozzles would touch
-  v173: {id:'v173', name:'Vought V-173', model:buildV173(), vapp:18, gear:2.6, wheels:{L:v3([-1.45,-2.6,-1.3]), R:v3([1.45,-2.6,-1.3]), T:v3([0,-2.6,3.55])},
+  v173: {id:'v173', pa:48, snap:5, pt:.13, name:'Vought V-173', model:buildV173(), vapp:18, gear:2.6, wheels:{L:v3([-1.45,-2.6,-1.3]), R:v3([1.45,-2.6,-1.3]), T:v3([0,-2.6,3.55])},
           tips:[v3([-2.9,-1.95,-2.6]), v3([2.9,-1.95,-2.6]), v3([-4.67,-1.22,-2.6]), v3([4.67,-1.22,-2.6])],
           rot:.06, roll:.6, decel:1.8, rudMax:25, cam:[2.5,19,1,30], ref:11},       // 35 kt; the big propellers strike first, ~12° of bank; at 35 kt a crosswind makes a big crab angle
-  stipa: {id:'stipa', name:'Caproni Stipa', model:buildStipa(), vapp:21.6, gear:1.51, wheels:{L:v3([-1.06,-1.51,-.49]), R:v3([1.06,-1.51,-.49]), T:v3([0,-1.51,3.51])}, tips:[v3([-7.17,-.01,.13]), v3([7.17,-.01,.13])],
+  stipa: {id:'stipa', pa:46, snap:5, pt:.13, name:'Caproni Stipa', model:buildStipa(), vapp:21.6, gear:1.51, wheels:{L:v3([-1.06,-1.51,-.49]), R:v3([1.06,-1.51,-.49]), T:v3([0,-1.51,3.51])}, tips:[v3([-7.17,-.01,.13]), v3([7.17,-.01,.13])],
           rot:.06, roll:.8, decel:1.8, rudMax:30, cam:[3.2,16,1,30], ref:11},       // 42 kt, for the 37 kt (68 km/h) landing speed it was known for; slow, very stable; rudder and elevators in the propwash
-  bf109: {id:'bf109', pa:38, snap:6, pt:0.1, name:'Messerschmitt Bf\u00a0109', model:buildBf109(), vapp:50, gear:1.75, wheels:{L:v3([-1.03,-1.75,-.92]), R:v3([1.03,-1.75,-.92]), T:v3([0,-.43,5.32])}, tips:[v3([-4.96,.15,.25]), v3([4.96,.15,.25])],
+  bf109: {id:'bf109', pa:48, snap:7.5, pt:.09, name:'Messerschmitt Bf\u00a0109', model:buildBf109(), vapp:50, gear:1.75, wheels:{L:v3([-1.03,-1.75,-.92]), R:v3([1.03,-1.75,-.92]), T:v3([0,-.43,5.32])}, tips:[v3([-4.96,.15,.25]), v3([4.96,.15,.25])],
           rot:.2, sit:.209, roll:2.0, decel:2.2, rudMax:30, cam:[2.9,16.5,1,32], ref:12},    // 97 kt; sits back 12° on its tailwheel, the tail flies up in the takeoff run; narrow track
-  f82: {id:'f82', pa:32, snap:5.5, pt:0.12, name:'North American F\u201182 Twin\u00a0Mustang', model:buildF82(), vapp:57.6, nmax:7, gear:1.87, wheels:{L:v3([-2.53,-1.87,-.81]), R:v3([2.53,-1.87,-.81]), T:v3([0,-.44,6.37])}, tips:[v3([-7.8,.18,.3]), v3([7.8,.18,.3])],
+  f82: {id:'f82', pa:40, snap:6.8, pt:.1, name:'North American F\u201182 Twin\u00a0Mustang', model:buildF82(), vapp:57.6, nmax:7, gear:1.87, wheels:{L:v3([-2.53,-1.87,-.81]), R:v3([2.53,-1.87,-.81]), T:v3([0,-.44,6.37])}, tips:[v3([-7.8,.18,.3]), v3([7.8,.18,.3])],
           rot:.19, sit:.196, roll:1.6, decel:2.4, rudMax:28, cam:[4,24,1.2,46], ref:18},    // 112 kt, 1.3 × an estimated 86 kt stall; sits back 11° on its two tailwheels; wide track
-  beluga: {id:'beluga', name:'Airbus Beluga', model:buildBeluga(), vapp:69.5, gear:5.2, wheels:{L:v3([-4.8,-5.2,2.6]), R:v3([4.8,-5.2,2.6]), N:v3([0,-5.2,-16.0])},
+  beluga: {id:'beluga', pa:16, snap:1.5, pt:.4, name:'Airbus Beluga', model:buildBeluga(), vapp:69.5, gear:5.2, wheels:{L:v3([-4.8,-5.2,2.6]), R:v3([4.8,-5.2,2.6]), N:v3([0,-5.2,-16.0])},
           tips:[v3([-22.42,.16,6.2]), v3([22.42,.16,6.2]), v3([-9.4,-4.6,-2.5]), v3([9.4,-4.6,-2.5])], rot:.17,
           roll:.4, decel:3.4, rudMax:30, cam:[14,85,5,150], ref:64},       // 135 kt; outsize freighter: slow roll, big side area, engines low under the wing
   coleoptere: {id:'coleoptere', name:'SNECMA Col\u00e9opt\u00e8re', model:buildColeoptere(), vtol:true, vapp:6, gear:4.02, wheels:{R:v3([2.02,0,4.02]), T:v3([0,2.02,4.02]), L:v3([-2.02,0,4.02]), B:v3([0,-2.02,4.02])},
           tips:[], rot:0, roll:1, decel:0, rudMax:0, cam:[9,26,-8,20], ref:9},     // tail-sitter: hovers and lands standing on its tail (stepVTOL)
-  f14:  {id:'f14', pa:30, snap:5, pt:0.12, name:'Grumman F\u201114 Tomcat', model:buildF14(), vapp:68, gear:2.05, wheels:{L:v3([-2.5,-2.05,1.1]), R:v3([2.5,-2.05,1.1]), N:v3([0,-2.05,-5.9])}, tips:[v3([-9.77,.38,1.7]), v3([9.77,.38,1.7])],
+  f14:  {id:'f14', pa:40, snap:6.5, pt:.1, pfast:150, name:'Grumman F\u201114 Tomcat', model:buildF14(), vapp:68, gear:2.05, wheels:{L:v3([-2.5,-2.05,1.1]), R:v3([2.5,-2.05,1.1]), N:v3([0,-2.05,-5.9])}, tips:[v3([-9.77,.38,1.7]), v3([9.77,.38,1.7])],
           rot:.14, roll:2.2, decel:3.2, rudMax:30, cam:[3.4,24,1,48], ref:19},     // 132 kt approach, wings spread; they sweep back with speed (sweep), and the tips go with them
-  f16:  {id:'f16', pa:45, snap:7, pt:0.09, name:'General Dynamics F\u201116 Fighting Falcon', model:buildF16(), vapp:72, nmax:9, pfast:308, gear:1.95, wheels:{L:v3([-1.18,-1.95,1.9]), R:v3([1.18,-1.95,1.9]), N:v3([0,-1.95,-2.2])}, tips:[v3([-4.95,-.07,2.9]), v3([4.95,-.07,2.9])],
+  f16:  {id:'f16', pa:58, snap:8.5, pt:.08, name:'General Dynamics F\u201116 Fighting Falcon', model:buildF16(), vapp:72, nmax:9, pfast:308, gear:1.95, wheels:{L:v3([-1.18,-1.95,1.9]), R:v3([1.18,-1.95,1.9]), N:v3([0,-1.95,-2.2])}, tips:[v3([-4.95,-.07,2.9]), v3([4.95,-.07,2.9])],
           rot:.2, roll:2.6, decel:3.0, rudMax:30, cam:[3.0,21,1,42], ref:15},     // 140 kt approach; 9 g; with the gear up its flight controls let it roll at up to 308°/s (pfast)
-  j3:   {id:'j3', name:'Piper J\u20113 Cub', model:buildJ3(), vapp:25, nmax:3.8, gear:1.25, wheels:{L:v3([-.94,-1.25,-.42]), R:v3([.94,-1.25,-.42]), T:v3([0,-.26,4.95])}, tips:[v3([-5.37,.83,.3]), v3([5.37,.83,.3])],
+  j3:   {id:'j3', pa:52, snap:5.5, pt:.11, name:'Piper J\u20113 Cub', model:buildJ3(), vapp:25, nmax:3.8, gear:1.25, wheels:{L:v3([-.94,-1.25,-.42]), R:v3([.94,-1.25,-.42]), T:v3([0,-.26,4.95])}, tips:[v3([-5.37,.83,.3]), v3([5.37,.83,.3])],
           rot:.18, sit:.182, roll:1.1, decel:1.6, rudMax:25, cam:[2.7,14.5,1,27], ref:11},     // 49 kt approach (56 mph), 38 mph stall; sits back on its tailwheel; a 12 kt crosswind is a quarter of its airspeed
-  wright: {id:'wright', name:'Wright Flyer', model:buildWright(), vapp:13.4, pa:12, pt:.2, nmax:2, gear:1.15, wheels:{L:v3([-.8,-1.15,1.0]), R:v3([.8,-1.15,1.0]), N:v3([0,-1.15,-1.8])}, tips:[v3([-6.1,-.79,.3]), v3([6.1,-.79,.3])],
+  wright: {id:'wright', pa:45, snap:4.5, pt:.13, name:'Wright Flyer', model:buildWright(), vapp:13.4, nmax:2, gear:1.15, wheels:{L:v3([-.8,-1.15,1.0]), R:v3([.8,-1.15,1.0]), N:v3([0,-1.15,-1.8])}, tips:[v3([-6.1,-.79,.3]), v3([6.1,-.79,.3])],
           rot:.1, roll:.8, decel:2.2, rudMax:20, cam:[2.6,15,1,27], ref:11, skids:true, wmax:6},   // 26 kt (30 mph), stalls at 19 kt (lift coefficient 1.2 at 750 lb); wmax: the most wind a restart brings
-  a10:  {id:'a10', pa:28, snap:5, pt:0.12, pfast:130, nmax:7.33, name:'Fairchild A\u201110 Warthog', model:buildA10(), vapp:66.9, gear:2.0, wheels:{L:v3([-2.63,-2.0,.6]), R:v3([2.63,-2.0,.6]), N:v3([.36,-2.0,-4.8])}, tips:[v3([-8.75,-.1,.3]), v3([8.75,-.1,.3])],
+  a10:  {id:'a10', pa:36, snap:6.5, pt:.1, pfast:130, nmax:7.33, name:'Fairchild A\u201110 Warthog', model:buildA10(), vapp:66.9, gear:2.0, wheels:{L:v3([-2.63,-2.0,.6]), R:v3([2.63,-2.0,.6]), N:v3([.36,-2.0,-4.8])}, tips:[v3([-8.75,-.1,.3]), v3([8.75,-.1,.3])],
           roll:1.6, decel:3.0, rudMax:25, cam:[3.6,24,1.2,48], ref:19},    // 130 kt at 30,000 lb; agile but slow
-  t38: {id:'t38', name:'Northrop T\u201138 Talon', model:buildT38(), vapp:79.7, nmax:7.33, pa:40, snap:6, pt:.09, gear:1.54, wheels:{L:v3([-1.59,-1.54,.51]), R:v3([1.59,-1.54,.51]), N:v3([0,-1.54,-5.51])}, tips:[v3([-3.845,-.25,1.2]), v3([3.845,-.25,1.2])],
+  t38: {id:'t38', pa:50, snap:7.5, pt:.08, pfast:240, name:'Northrop T\u201138 Talon', model:buildT38(), vapp:79.7, nmax:7.33, gear:1.54, wheels:{L:v3([-1.59,-1.54,.51]), R:v3([1.59,-1.54,.51]), N:v3([0,-1.54,-5.51])}, tips:[v3([-3.845,-.25,1.2]), v3([3.845,-.25,1.2])],
           rot:.19, roll:2.2, decel:3.0, rudMax:22, cam:[2.7,18.5,1,38], ref:15.5},     // 155 kt with 1,000 lb of fuel left, full flaps
-  f104: {id:'f104', pa:36, snap:6, pt:0.09, name:'Lockheed F\u2011104 Starfighter', model:buildF104(), vapp:100.3, nmax:7.33, pfast:220, gear:1.55, wheels:{L:v3([-1.37,-1.55,.75]), R:v3([1.37,-1.55,.75]), N:v3([0,-1.55,-3.85])}, tips:[v3([-3.31,-.4,.6]), v3([3.31,-.4,.6])],
+  f104: {id:'f104', pa:44, snap:7, pt:.09, name:'Lockheed F\u2011104 Starfighter', model:buildF104(), vapp:100.3, nmax:7.33, pfast:220, gear:1.55, wheels:{L:v3([-1.37,-1.55,.75]), R:v3([1.37,-1.55,.75]), N:v3([0,-1.55,-3.85])}, tips:[v3([-3.31,-.4,.6]), v3([3.31,-.4,.6])],
           rot:.2, roll:2.2, decel:3.6, rudMax:20, cam:[3.0,22,1,44], ref:18},     // 195 kt approach with takeoff flaps (175 kt with full flaps); drag chute on touchdown
   // the orbiter: a glider that comes down a 19° slope at 300 kt, pulls up from 1,750 ft on to a 1.5° slope and lets the speed run off to about
   // 195 kt at the wheels. vapp is the touchdown speed. prof: outer slope °, height (m) where the pull-up starts, height where the inner slope
   // starts, speed on the outer slope; gear comes down at gearFt. polar: best L/D 4.5; the speed brake is the rudder split open
-  shuttle: {id:'shuttle', name:'Space Shuttle orbiter', model:buildShuttle(), vapp:100.3, nmax:2.5, pa:7, pt:.3, gear:5.5, wheels:{L:v3([-3.45,-5.5,2.4]), R:v3([3.45,-5.5,2.4]), N:v3([0,-5.5,-15.9])}, tips:[v3([-11.89,-1.45,7]), v3([11.89,-1.45,7])],
+  shuttle: {id:'shuttle', pa:16, snap:1.8, pt:.28, name:'Space Shuttle orbiter', model:buildShuttle(), vapp:100.3, nmax:2.5, gear:5.5, wheels:{L:v3([-3.45,-5.5,2.4]), R:v3([3.45,-5.5,2.4]), N:v3([0,-5.5,-15.9])}, tips:[v3([-11.89,-1.45,7]), v3([11.89,-1.45,7])],
           rot:.2, roll:.7, decel:2, rudMax:22, cam:[11,60,3,110], ref:44, polar:[.082, .151, .085], prof:{g:19*Math.PI/180, h1:533, h2:18, v:154.3}, gearFt:400},
 };
 for (const a of Object.values(AC)) plane.add(a.model.group);   // roll here only sets how hard it can pull; roll, yaw and slip are in LAT
@@ -3046,6 +3046,9 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (e.key === 'Meta') dropKeys(); else letGo(e.code || e.key.toLowerCase()); });   // a Mac doesn't report keys let go while Cmd is down
 addEventListener('blur', () => { dropKeys(); brkBtn = false; });
+// in another browser tab, or with the window minimised, the game pauses, and stays paused until the player resumes it: closing the
+// aircraft picker won't do it either
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return; dropKeys(); brkBtn = false; picker.stay(); if (!paused) setPause(true); });
 const stickEl = $('stick'); let sx=0, sy=0;
 let bank0 = 0, stickId = null;                                        // the finger or button that started the drag: others are ignored until it is let go
 host.addEventListener('pointerdown', e => { if (e.button || stick.on) return; stickId = e.pointerId; bank0 = cmd.bank; stick.on = true; sx=e.clientX; sy=e.clientY; host.setPointerCapture(e.pointerId); stickEl.style.display='block'; stickEl.style.left=sx+'px'; stickEl.style.top=sy+'px'; moveStick(e); });
@@ -3245,7 +3248,7 @@ const picker = (() => {
   const enter = c => { gearTo(c.a.model, 1); const g = c.a.model.group; c.spin.add(g); g.rotation.set(0, 0, 0); g.position.copy(c.mid).negate(); g.visible = true; for (const s of c.a.model.skins || []) s.visible = true; if (c.a.model.chute) c.a.model.chute.visible = false; if (c.a.model.pogo) c.a.model.pogo.visible = true;
     for (const o of g.children) if (o.isLine && !o.isLineSegments) o.visible = false;                 // no heading line here
     scene2.add(c.spin); c.in = true; c.px = 0; };
-  const P = {open:false,
+  const P = {open:false, stay() { resume = false; },
     show(on, back = true) {
       if (on === P.open) return; P.open = on; $('pick').hidden = !on; document.body.classList.toggle('picking', on); $('acToggle').setAttribute('aria-expanded', on); for (const h of HUDS) $(h).inert = on;
       if (on) { openT = performance.now(); drawn = 0; told = false; lastErr = ''; lastBox = ''; $('pickDiag').hidden = true; resume = !paused; if (resume) setPause(true); dropKeys(); brkBtn = false; const c = cards.find(c => c.a === ac); c.el.focus({preventScroll:true}); c.el.scrollIntoView({block:'nearest'}); return; }
@@ -3326,6 +3329,7 @@ function contact() {                                                 // world he
 // V/(lift slope): about 0.6 s in the Cessna, 1.3 s in the 747. Lift comes from the angle of attack and falls off past the stall.
 // Roll, yaw and sideslip come from the model below, which glide path lock shares.
 const NMAX = () => ac.nmax || 2.5 + 5*lim((ac.roll - .6)/1.6, 0, 1);     // pull limit in g: ~2.5 for heavies, ~7.5 for fighters, or the type's own (nmax)
+const NMIN = () => NMAX() > 5 ? -3 : NMAX() > 3.2 ? -1.5 : -1;   // the negative limit: fighters, light airplanes, transports
 const _m4 = new THREE.Matrix4(), _x = new V3(), _n = new V3(), _u = new V3(), _s = new V3(), _v = new V3(), _Y = new V3(0,1,0), _X = new V3(1,0,0);
 // ---------- roll, yaw and sideslip: the flight model of the Turns demonstrator, for every aircraft ----------
 // Ailerons, rudder, sideslip and the rates of roll and yaw each push the airplane round by the amounts its stability derivatives give,
@@ -3346,7 +3350,7 @@ const LAT = {
   c130: [55000, 162, 40.4, 29.8, .34, .44, -.85, -.13, .11, -.50, -.20, 22, 18, 11, .8, 1],
   f18:  [14500, 37.2, 12.3, 17.1, .24, .50, -.90, -.12, .12, -.35, -.25, 110, 14, 32, .15, 1],
   f15:  [16500, 56.5, 13.05, 19.4, .24, .50, -.90, -.14, .13, -.30, -.30, 100, 14, 30, .2, 1],
-  b747: [255800, 511, 59.6, 70.6, .29, .46, -.96, -.221, .150, -.45, -.30, 17, 18, 8, 0, 1],   // rudder 1.5× the first estimate
+  b747: [255800, 511, 59.6, 70.6, .29, .46, -.96, -.221, .150, -.45, -.30, 23, 18, 11, 0, 1],   // rudder 1.5× the first estimate
   sr71: [30000, 167, 16.94, 32.7, .32, .46, -.50, -.09, .08, -.25, -.25, 60, 12, 22, .1, 1],
   f22:  [22500, 78, 13.56, 18.9, .25, .50, -.90, -.11, .12, -.30, -.28, 110, 14, 32, .1, 1],
   yf23: [18500, 88, 13.3, 20.5, .25, .50, -.80, -.10, .11, -.28, -.28, 105, 14, 31, .1, 1],
@@ -3367,7 +3371,7 @@ const LAT = {
   f16:  [9300, 27.87, 9.45, 15.06, .25, .50, -1.0, -.10, .12, -.35, -.35, 120, 14, 30, .2, 1],   // inertias from NASA TP-1538 (Ixx 12,900, Izz 85,500 kg·m² at 9,300 kg)
   f14:  [20000, 52.5, 19.54, 19.1, .25, .50, -.90, -.12, .12, -.35, -.25, 70, 14, 26, .2, 1],
   coleoptere: [3000, 8, 3.2, 8.02, .3, .45, -.5, -.05, .05, -.3, -.2, 60, 10, 20, .2, 0],   // only for the formulas: it is flown in the hover
-  beluga: [130000, 260, 44.84, 56.15, .30, .45, -1.1, -.12, .13, -.45, -.22, 16, 12, 8, .2, 1],
+  beluga: [130000, 260, 44.84, 56.15, .30, .45, -1.1, -.12, .13, -.45, -.22, 21, 12, 11, .2, 1],
   j3:   [500, 16.6, 10.74, 6.83, .25, .34, -.35, -.07, .05, -.50, -.09, 45, 22, 18, 1, 0],
   wright: [340, 47.4, 12.29, 6.4, .35, .51, -.15, .01, .02, -.50, -.05, 15, 22, 8, 1.5, 0],   // radii of gyration from the inertias published for the 1905 Flyer; the rest est: little fin, drooping wings, strong adverse yaw
   a10:  [13600, 47, 17.53, 16.26, .27, .42, -.90, -.10, .11, -.45, -.20, 65, 16, 25, .2, 1],   // est
@@ -3472,7 +3476,7 @@ function flyFree(dt) {
   // ailerons: a tap rolls gently, holding goes on to full aileron; let go and they hold the bank it has
   const LD = ac.lat, ta = keyAxis('arrowright', 'arrowleft'), V = st.V, q = (V/V_APP)**2, K = A_TRIM + A0, a0 = WG.a0, AS = WG.as, AN = -.8*A_STALL;
   st.rh = ta && !stick.on ? st.rh + dt : 0;
-  const pf = ac.pfast && gearPos < .5 ? Math.min(ac.pfast*KA, LD.pmax*V/V_APP) : LD.pmax*Math.min(1.5, V/V_APP), ramp = lim(st.rh - .5, 0, 1), roll = stick.on ? stick.x*(.35 + .65*Math.abs(stick.x))*pf : ta*(LD.P + Math.max(0, pf - LD.P)*ramp*ramp*(3 - 2*ramp));
+  const pf = ac.pfast && gearPos < .5 ? Math.min(ac.pfast*KA, LD.pmax*V/V_APP) : LD.pmax*Math.min(1.5, V/V_APP), ramp = lim((st.rh - .2)/.5, 0, 1), roll = stick.on ? stick.x*(.35 + .65*Math.abs(stick.x))*pf : ta*(LD.P + Math.max(0, pf - LD.P)*ramp*ramp*(3 - 2*ramp));
   const cg = Math.sqrt(Math.max(0, 1 - fwd.y*fwd.y)), cphi = cg > .05 ? up.y/cg : 1;
   const comp = G*cg/(Math.sign(cphi || 1)*Math.max(Math.abs(cphi), .5)), plain = G*up.y, kb = lim((.6 - Math.abs(cphi))/.35, 0, 1);
   const nSt = q*(AS + a0)/K;                                      // the most g the wing can give at this speed
@@ -3484,19 +3488,18 @@ function flyFree(dt) {
     hold1 = lim(wrap(st.bref - b0)*LD.kb, -LD.P, LD.P) + lim(st.bff || 0, -1, 1); }
   const T = thrustNow()*G, cb = Math.cos(la.beta), sb = Math.sin(la.beta);
   _s.crossVectors(fwd, up); lateral(dt, V, q*(st.alpha + a0)/K, qp, -G*_s.y, T, (roll || hold1)*cb - qp*sb);
-  // elevator → pitch rate: full pull asks for the g limit or just past the stall, whichever comes first; gentle near neutral. The nose
-  // can also swing faster than the path can follow, raising the angle of attack, as far as the type's pitch authority allows: about
-  // 20°/s for a fighter, 12°/s for a light airplane, 4°/s for a heavy (pa: the type's own), slowing as the angle of attack nears the stall
-  const e = inp.p*(.4 + .6*Math.abs(inp.p)), path = G*(Math.min(NMAX(), 1.08*nSt) - 1)/V, ag = lim((ac.roll - .6)/1.6, 0, 1), PA = (ac.pa || 4 + 16*ag)*KA*Math.min(1, q);
-  let full = Math.min(.6, Math.max(.07*Math.min(1, 2*q), path, Math.min(PA, G*(NMAX() - 1)/V, Math.max(0, path) + 3*Math.max(0, AS - st.alpha)))), fullDn = Math.min(.6, Math.max(.6*full, Math.min(PA, 3*Math.max(0, st.alpha - AN))));
-  // snap (the fighters): a powerful tail swings the nose well ahead of the path until the angle of attack for the g limit, or the
-  // stall, is reached; the same downward, to the negative g limit. It quickens with airspeed. Set so the g comes on as fast as the
-  // short-period frequencies measured on the T-38 allow (0.38 Hz at 203 lb/ft² of dynamic pressure, 0.72 at 513; tabled in arXiv 2501.01000)
-  // and worked out for the F-104A from its derivatives in NASA CR-2144 (0.24 Hz at 170 kt, 0.86 at 529); the other types are estimates around those two
-  if (ac.snap) { const aT = Math.min(AS, K*NMAX()/q - a0), aB = Math.max(AN, -K*3/q - a0), kv = Math.min(1, .25 + .39*V/V_APP), k = ac.snap*kv,
-      ap = st.alpha + 1.3*(ac.pt || .12)*(st.pq + (hold - (st.L ?? hold))/V);   // where the angle of attack is heading: eases off before the limit instead of overshooting it
-    full = Math.max(.07*Math.min(1, 2*q), Math.min(PA*kv, Math.max(0, path) + k*Math.max(0, aT - ap))); fullDn = Math.min(PA*kv, Math.max(.05, k*Math.max(0, ap - aB))); }
-  st.pq += ((e < 0 ? e*fullDn : e*full) - st.pq)*Math.min(1, dt/(ac.pt || .12 + .43*lim((1.6 - ac.roll)/1.1, 0, 1)));   // pitch inertia: .12 s fighters, .55 s heavies (pt: the type's own)
+  // elevator → pitch rate: gentle near neutral. A powerful tail swings the nose well ahead of the path until the angle of attack for the g
+  // limit, or just past the stall, is reached; the same downward, to the negative limit. snap: how hard it goes for that angle (1/s), pa: the
+  // most it can swing (°/s), pt: pitch inertia (s); the short-period frequency is about sqrt(snap/pt), and it quickens with airspeed.
+  // Set around measured airplanes, at the lively end since full stick is more than a small step: C172 about 6.6 rad/s (roots
+  // -3.23 ± 5.71i, speed not given, arXiv 2302.10997); T-38 2.4 to 4.5 (arXiv 2501.01000); NASA CR-2144: F-104A 1.5 to 5.4, 747 0.75 on approach to 1.6 at Mach .65, C-5A 0.94 to 2.2.
+  // The types in between are estimates by size and kind
+  const nTop = Math.min(NMAX(), 1.08*nSt), nBot = Math.max(NMIN(), q*(AN + a0)/K), e = inp.p*(.4 + .6*Math.abs(inp.p));
+  const aT = Math.min(AS, K*NMAX()/q - a0), aB = Math.max(AN, K*NMIN()/q - a0), kv = Math.min(1, .25 + .39*V/V_APP), k = ac.snap*kv, PA = ac.pa*KA*Math.min(1, q)*kv,
+    ap = st.alpha + 1.3*ac.pt*(st.pq + (hold - (st.L ?? hold))/V);   // where the angle of attack is heading: eases off before the limit instead of overshooting it
+  const full = Math.max(.07*Math.min(1, 2*q), Math.min(PA, Math.max(0, G*(nTop - 1)/V) + k*Math.max(0, aT - ap)));
+  const fullDn = Math.max(.05, Math.min(PA, Math.max(0, G*(1 - nBot)/V) + k*Math.max(0, ap - aB)));
+  st.pq += ((e < 0 ? e*fullDn : e*full) - st.pq)*Math.min(1, dt/ac.pt);
   const a = st.alpha, past = a > AS ? a - AS : a < AN ? a - AN : 0;
   const cl = past ? ((past > 0 ? AS : AN) + a0)*(1 - .35*Math.min(1, Math.abs(past)/.07)) : a + a0;   // lift fades past the stall
   const L = st.L = G*q*cl/K, n = L/G, Dt = (tw() ? .06*G : 0) + G*Math.sin(GS), D = (ac.polar ? G*(ac.polar[0]*q + ac.polar[1]*n*n/Math.max(q, .1) + ac.polar[2]*(st.ab || 0)*q) : Dt*(.6*WG.cd*q + .4*n*n/Math.max(q, .1))) + la.drag;   // the glider has its own polar, plus airbrakes
@@ -3560,8 +3563,8 @@ function controls(dt) {
     if (cmd.hdg === null) cmd.hdg = gndSpeed() > 2 && !ac.crabGear ? gndTrack() : eul.setFromQuaternion(st.q, 'YXZ').y;   // touchdown: straighten up along the way it is rolling
     cmd.hdg = wrap(cmd.hdg + turnBy); }
   else { cmd.hdg = null; cmd.slip = lim(cmd.slip + turnBy, -ac.lat.bmax, ac.lat.bmax); }
-  const tp = !FREE ? 0 : stick.on ? stick.y : keyAxis('arrowdown', 'arrowup'), rate = (Math.abs(tp) > Math.abs(inp.p) ? 3 : 4)*dt;   // like a yoke: ↓ pulls back (nose up), ↑ pushes (nose down)
-  inp.p += lim(tp - inp.p, -rate, rate);                              // elevator: full travel in ⅓ s, springs back when released
+  const tp = !FREE ? 0 : stick.on ? stick.y : keyAxis('arrowdown', 'arrowup'), rate = 5*dt;   // like a yoke: ↓ pulls back (nose up), ↑ pushes (nose down)
+  inp.p += lim(tp - inp.p, -rate, rate);                              // elevator: full travel in 1/5 s, springs back when released
   // thrust, or a glider's airbrakes and the Shuttle's speed brake (− opens them, + closes them): full travel in 2 s
   if (!FREE) { st.thr = st.ground ? Math.max(0, st.thr - .5*dt) : thr0(); if (ac.polar && !ac.prof && !st.ground) st.ab = ab0(); }   // glide path lock: thrust and airbrakes as the slope needs, idle after touchdown
   else if (ac.polar) st.ab = lim(st.ab - thrustKeys()*.5*dt, 0, 1);

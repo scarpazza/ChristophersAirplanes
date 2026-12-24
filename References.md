@@ -174,8 +174,13 @@ For the jets with an afterburner. 100% on the game's power bar is the thrust wit
 | T-38 Talon, pitch | [arXiv 2501.01000](https://arxiv.org/html/2501.01000v1), citing flight tests by Shepherd et al. | Natural pitch frequency: 0.38 Hz at 203 lb/ft² of air pressure, 0.72 Hz at 513 lb/ft² | ✅ |
 | F-104 Starfighter, pitch | [NASA CR-2144](https://www.robertheffley.com/docs/Data/NASA%20CR-2144--Heffley--Aircraft%20Handling%20Qualities%20Data.pdf) ([NASA record](https://ntrs.nasa.gov/citations/19730003312)) | F-104A stability tables, used to work out 0.24 Hz at 170 kt and 0.86 Hz at 529 kt | ✅ |
 | Boeing 747 | The same NASA report | Approach figures, quoted from memory and not checked against it | |
+| Cessna 172, pitch | [arXiv 2302.10997](https://arxiv.org/abs/2302.10997), Table 4 | Pitch roots −3.23 ± 5.71i, which work out to 6.6 rad/s with 0.49 damping; the paper gives no airspeed for them | ✅ |
+| Boeing 747, pitch | [NASA CR-2144](https://www.robertheffley.com/docs/Data/NASA%20CR-2144--Heffley--Aircraft%20Handling%20Qualities%20Data.pdf), Table IX-5 | Natural pitch frequency at sea level: 0.77 rad/s at Mach 0.198 and 1.63 rad/s at Mach 0.65 | ✅ |
+| | [Cornell MAE 5070 course notes](https://courses.cit.cornell.edu/mae5070/DynamicStability.pdf) | Cross-check: 0.88 rad/s with 0.63 damping at Mach 0.25 | ✅ |
+| Large aircraft, pitch | [NASA CR-2144](https://www.robertheffley.com/docs/Data/NASA%20CR-2144--Heffley--Aircraft%20Handling%20Qualities%20Data.pdf), Table X-6 | C-5A at sea level: 0.94 rad/s at Mach 0.221 and 2.17 rad/s at Mach 0.65 | ✅ |
+| Time to bank | [VPI-Aero-200](https://archive.aoe.vt.edu/mason/Mason_f/VPI-Aero-200.pdf), Tables 6 and 8a, quoting MIL-STD-1797 | Large aircraft: 30° in 2.5 s on approach. Fighters: 30° in 1.1 s on approach, 90° in 1.3 s at medium speed. Used as a guide; not every aircraft in the game meets it | ✅ |
 
-The other fighters' pitch response is estimated around the T-38 and F-104.
+The pitch settings for the Cessna 172, T-38, F-104 and 747 were chosen against the figures above. Every other aircraft's are estimates, by size and type.
 
 ## Airfield and lighting
 
@@ -194,7 +199,7 @@ These layouts follow the published standards from general knowledge. The documen
 - **Speeds:** any approach speed not listed above; all the limits for the Skymaster, T-38, YF-23, X-29, B-2, VMS Eve, Wright Flyer and Space Shuttle. The Twin Mustang's limits are P-51D figures from memory.
 - **Flap speeds:** any aircraft not listed above.
 - **Thrust:** every aircraft not listed under [Engine thrust](#engine-thrust), and the landing weights used there.
-- **Handling:** drag, roll and pitch response, and the effect of flaps on stall speed, unless listed above.
+- **Handling:** drag, roll and pitch response, and the effect of flaps on stall speed, unless listed above. This includes the roll rates of the 747 and Beluga, and the fast-flight roll rates of the F-14, F-117, Harrier and T-38, for which no reliable published figure was found.
 
 ## Consulted, but nothing taken
 
